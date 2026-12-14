@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="hp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiempo para bajar</title>
+<link rel="stylesheet" href="../comun/javi.css">
+<style>
+.cab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cab h1{flex:1 1 240px;min-width:0;font-size:clamp(26px,4.5vw,46px);line-height:1.05}
+.clases{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.clases button{font:800 18px var(--f-sub);padding:9px 16px;border-radius:12px;border:2px solid var(--panel-borde);background:var(--panel);color:var(--tinta);cursor:pointer}
+.clases button[aria-pressed="true"]{background:var(--acento);color:var(--acento-tinta);border-color:var(--acento)}
+.medidor{--c:#2f9a5a;background:var(--panel);border:3px solid var(--c);border-radius:26px;padding:clamp(14px,3vw,30px);display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,20px);text-align:center;transition:border-color .5s;box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}
+.medidor.n1{--c:#d9a21b}.medidor.n2{--c:#e0602f}.medidor.n3{--c:#c23b4a}.medidor.ok{--c:#2f9a5a}.medidor.lluvia{--c:#3a8fd6}.medidor.gris{--c:#6b6b6b}
+.msg{font:900 clamp(22px,4vw,44px)/1.1 var(--f-sub);color:var(--c)}
+.reloj{font:900 clamp(70px,16vw,200px)/1 var(--f-titulo);color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.reloj small{display:block;font:700 clamp(16px,2.2vw,26px) var(--f-sub);color:var(--tinta-suave);margin-top:.3em}
+.barra{position:relative;width:100%;height:clamp(34px,6vh,60px);border-radius:999px;background:rgba(0,0,0,.35);border:2px solid var(--panel-borde);overflow:hidden}
+.barra i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2f9a5a,#d9a21b 50%,#e0602f 75%,#c23b4a);background-size:var(--tam,100%) 100%;background-repeat:no-repeat;transition:width .4s}
+.barra .marca{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.5)}
+.barra .marca span{position:absolute;top:50%;transform:translate(-50%,-50%);left:1px;font:800 13px system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap;padding:0 6px}
+.limites{display:flex;justify-content:space-between;width:100%;font:700 15px var(--f-sub);color:var(--tinta-suave)}
+.grande{font:900 clamp(24px,4vw,42px) var(--f-sub);padding:.55em 1.4em;border-radius:22px;border:3px solid #2f9a5a;background:#2f9a5a;color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.grande[hidden],.fin[hidden],.peq button[hidden]{display:none}
+.peq{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.peq button,.peq a{font:700 16px var(--f-sub);padding:8px 14px;border-radius:12px;border:2px solid var(--panel-borde);background:rgba(0,0,0,.25);color:var(--tinta);cursor:pointer;text-decoration:none}
+.fin{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fin .ic{font-size:clamp(50px,8vw,90px);line-height:1}
+.fin .peq a,.fin .peq button{font-size:20px;border-color:var(--acento);background:var(--acento);color:var(--acento-tinta)}
+.nota{font-size:14px;color:var(--tinta-suave);margin-top:12px;line-height:1.45}
+body.temblor .medidor{animation:tiembla .5s 3}
+@keyframes tiembla{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+</style>
+</head>
+<body>
+<div class="j-envoltorio">
+  <header class="cab">
+    <h1 class="j-titulo">⏳ Tiempo para bajar</h1>
+    <button class="j-icono" id="bPant" type="button" title="Pantalla completa">⛶</button>
+    <a class="j-icono" href="./" data-volver="./" style="font-family:inherit;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;padding:0 14px;width:auto">← Volver</a>
+  </header>
+  <div class="clases" id="clases"></div>
+  <section class="medidor" id="med">
+    <div class="msg" id="msg"></div>
+    <div class="reloj" id="reloj">--:--<small></small></div>
+    <div class="barra" id="barra"><i id="relleno"></i></div>
+    <div class="limites"><span id="limIni"></span><span id="limTxt"></span></div>
+    <button class="grande" id="bBajamos" type="button">✅ ¡Bajamos!</button>
+    <div class="fin" id="fin" hidden>
+      <span class="ic" id="finIc">📚</span>
+      <div class="msg" id="finTxt"></div>
+      <div class="peq"><a id="aTeoria" href="teoria/">📚 Ir a la Teoría</a><a href="aula.html">🏃 Juegos en el aula</a><button type="button" id="bDiario">📓 Apuntarlo en el diario</button></div>
+    </div>
+    <div class="peq">
+      <button type="button" id="bDeshacer" hidden>↺ Deshacer «Bajamos»</button>
+      <button type="button" id="bLluvia">🌧️ Hoy llueve: nos quedamos en el aula</button>
+      <button type="button" id="bSinLluvia" hidden>↺ Quitar el día de lluvia</button>
+      <button type="button" id="bAhora">▶ La clase empieza ahora</button>
+      <button type="button" id="bHorario" hidden>🕘 Volver a la hora del horario</button>
+      <button type="button" id="bApuntar">💾 Apuntar en la Hoja</button>
+    </div>
+  </section>
+  <p class="nota"><b>Regla de Javi:</b> el reloj empieza solo a la hora de la clase en el horario y no se para. Si a los <b>30 minutos</b> no habéis podido bajar, ese día no se baja: toca teoría. Cuando bajéis, pulsa «✅ ¡Bajamos!». Si la clase empieza a otra hora (un cambio, una excursión…), «▶ La clase empieza ahora». Si llueve, «🌧️ Hoy llueve»: el reloj se para y no cuenta como tiempo perdido.</p>
+</div>
+
+<script src="../comun/javi.js"></script>
+<script>
+(function(){
+'use strict';
+/* TIEMPO PARA BAJAR A EF (regla de Javi, 23/10/2026). La cuenta la lleva JAVI.tiempoClase (comun/javi.js):
+   desde la hora de inicio del horario; 3º 20 min, 4º 30 min; al pasar el límite sin bajar → teoría.
+   «Apuntar en la Hoja» (con código): Alumno «TIEMPO · 3ºA», Acción «TiempoPerdido», CartaId = fecha, Tipo = minutos. */
+function $(id){ return document.getElementById(id); }
+var U = JAVI.util, hoy = U.clave(new Date()), grupo = null, visto = {};
+var q = (location.search.match(/[?&]grupo=([^&#]+)/)||[])[1];
+function mmss(s){ s = Math.max(0, Math.floor(s)); return U.pad(Math.floor(s/60))+':'+U.pad(s%60); }
+function hhmm(ms){ var d = new Date(ms); return d.getHours()+':'+U.pad(d.getMinutes()); }
+function efecto(k){ try{ if(window.JAVI_EFECTOS) JAVI_EFECTOS.tocar(k); }catch(e){} }
+function clasesEF(){
+  var H = JAVI.horario(), l = [];
+  (H ? H.sesiones : []).forEach(function(s){ if(s.asig==='EF' && l.indexOf(s.grupo)<0) l.push(s.grupo); });
+  /* sin horario todavía: las clases de EF de la lista de alumnos */
+  if(!l.length) JAVI.gruposVisibles().forEach(function(g){ var r = JAVI.grupo(g); if(r && (r.asignaturas||[]).indexOf('EF')>=0 && l.indexOf(g)<0) l.push(g); });
+  return l.sort(function(a, b){ return a.charAt(0)===b.charAt(0) ? a.localeCompare(b) : b.localeCompare(a); });
+}
+function claseAhora(){
+  var d = new Date(), m = d.getHours()*60+d.getMinutes(), r = null;
+  JAVI.sesionesDelDia(hoy).forEach(function(s){ if(s.asig!=='EF') return; var a = s.ini.split(':'), b = s.fin.split(':'); if(m >= +a[0]*60 + +a[1] - 10 && m < +b[0]*60 + +b[1]) r = s.grupo; });
+  return r;
+}
+function elegir(g){
+  grupo = g;
+  try{ localStorage.setItem('tiempo-grupo', g); }catch(e){}
+  $('aTeoria').href = 'teoria/?grupo='+encodeURIComponent(g);
+  Array.prototype.forEach.call($('clases').children, function(b){ b.setAttribute('aria-pressed', String(b.dataset.g===g)); });
+  var L = JAVI.limiteBajar(g), B = $('barra');
+  Array.prototype.forEach.call(B.querySelectorAll('.marca'), function(x){ x.remove(); });
+  [.5, .75].forEach(function(p){ var mk = document.createElement('div'); mk.className = 'marca'; mk.style.left = (p*100)+'%'; mk.innerHTML = '<span>'+Math.round(L*p)+' min</span>'; B.appendChild(mk); });
+  pintar();
+}
+function pintar(){
+  var t = JAVI.tiempoClase(grupo), n = t.estado==='corre' ? (t.fraccion>=.75 ? 2 : t.fraccion>=.5 ? 1 : 0) : t.estado==='teoria' ? 3 : 0;
+  $('med').className = 'medidor'+(t.estado==='lluvia' ? ' lluvia' : t.estado==='bajada' ? ' ok' : t.estado==='sinclase' || t.estado==='antes' ? ' gris' : n ? ' n'+n : '');
+  $('limIni').textContent = t.inicio ? 'Empieza: '+hhmm(t.inicio)+(t.aMano ? ' (a mano)' : '') : '';
+  $('limTxt').textContent = t.fin ? 'Límite: '+hhmm(t.fin)+' ('+t.limite+' min)' : 'Límite: '+t.limite+' min';
+  $('relleno').style.width = (t.fraccion*100)+'%'; $('relleno').style.setProperty('--tam', (t.fraccion ? Math.max(100, 100/t.fraccion) : 100)+'%');
+  var R = $('reloj'), sm = R.querySelector('small');
+  if(t.estado==='sinclase'){ $('msg').textContent = 'Hoy no hay EF con '+grupo+' en el horario'; R.firstChild.nodeValue = '--:--'; sm.textContent = 'Si hoy hay clase, pulsa «▶ La clase empieza ahora»'; }
+  else if(t.estado==='antes'){ $('msg').textContent = 'La clase empieza a las '+hhmm(t.inicio); R.firstChild.nodeValue = mmss(t.limite*60); sm.textContent = 'para bajar desde que empiece'; }
+  else if(t.estado==='corre'){ $('msg').textContent = ['¡A bajar! 👟', '¡Cuidado! Ya ha pasado la mitad', '¡Se acaba el tiempo para bajar!'][n]; R.firstChild.nodeValue = mmss(t.quedan); sm.textContent = 'quedan para bajar (hasta las '+hhmm(t.fin)+')'; }
+  else if(t.estado==='bajada'){ $('msg').textContent = '✅ ¡Habéis bajado a tiempo!'; R.firstChild.nodeValue = hhmm(t.bajada); sm.textContent = 'bajasteis a las '+hhmm(t.bajada)+' · '+t.perdidos+' min desde que empezó la clase'; }
+  else if(t.estado==='lluvia'){ $('msg').textContent = '🌧️ Día de lluvia'; R.firstChild.nodeValue = '🌧️'; sm.textContent = 'el reloj está parado: hoy EF en el aula'; }
+  else { $('msg').textContent = '¡Se acabó el tiempo!'; R.firstChild.nodeValue = '00:00'; sm.textContent = 'no se ha podido bajar a tiempo'; }
+  $('bBajamos').hidden = t.estado!=='corre';
+  $('bDeshacer').hidden = !t.bajada;
+  $('bHorario').hidden = !t.aMano;
+  var ll = t.estado==='lluvia';
+  $('fin').hidden = t.estado!=='teoria' && !ll;
+  $('finIc').textContent = ll ? '🏃' : '📚';
+  $('finTxt').textContent = ll ? 'Hoy no se baja por la lluvia: juegos en el aula o teoría.' : 'Hoy no se baja: toca teoría.';
+  $('bLluvia').hidden = ll || t.estado==='bajada';
+  $('bSinLluvia').hidden = !ll;
+  $('bAhora').hidden = ll;
+  if(ll) $('bHorario').hidden = true;
+  /* avisos al cruzar la mitad, tres cuartos y el límite (solo los que se ven pasar en esta pantalla) */
+  var k = grupo+'|'+hoy, nv = t.estado==='teoria' ? 3 : n;
+  if(visto[k]==null || t.estado!=='corre' && t.estado!=='teoria') visto[k] = nv;
+  else if(nv>visto[k]){
+    visto[k] = nv;
+    if(nv===3){ efecto('triste'); document.body.classList.remove('temblor'); void document.body.offsetWidth; document.body.classList.add('temblor'); }
+    else efecto('gong');
+  }
+}
+$('bBajamos').addEventListener('click', function(){ JAVI.bajamos(grupo); efecto('fanfarria'); pintar(); });
+$('bDeshacer').addEventListener('click', function(){ JAVI.deshacerBajada(grupo); pintar(); });
+$('bAhora').addEventListener('click', function(){ if(!confirm('¿La clase de '+grupo+' empieza ahora? El reloj contará '+JAVI.limiteBajar(grupo)+' minutos desde este momento.')) return; JAVI.empezarAhora(grupo); visto = {}; pintar(); });
+$('bLluvia').addEventListener('click', function(){ JAVI.diaDeLluvia(grupo); visto = {}; pintar(); });
+$('bSinLluvia').addEventListener('click', function(){ JAVI.quitarLluvia(grupo); visto = {}; pintar(); });
+$('bHorario').addEventListener('click', function(){ JAVI.inicioDelHorario(grupo); visto = {}; pintar(); });
+$('bApuntar').addEventListener('click', function(){
+  var t = JAVI.tiempoClase(grupo);
+  if(t.estado==='sinclase' || t.estado==='antes'){ alert('Todavía no hay nada que apuntar de '+grupo+' hoy.'); return; }
+  if(!JAVI.llaveAbierta()){ JAVI.pedirCodigo({ texto:'Escribe el código y, cuando la página vuelva, pulsa otra vez «Apuntar en la Hoja».' }); return; }
+  JAVI.escribir({ alumno:'TIEMPO · '+grupo, accion:'TiempoPerdido', cartaId:hoy, tipo:String(t.perdidos), carta:JSON.stringify({ estado:t.estado, bajada:t.bajada ? hhmm(t.bajada) : '', inicio:hhmm(t.inicio) }) });
+  alert('Apuntado: '+grupo+(t.estado==='bajada' ? ' bajó a las '+hhmm(t.bajada)+' ('+t.perdidos+' min).' : (t.estado==='lluvia' ? ': día de lluvia, en el aula.' : ' no pudo bajar: teoría.')));
+});
+$('bDiario').addEventListener('click', function(){
+  try{ localStorage.setItem('jef-diario-borrador|'+grupo+'|'+hoy+'|EF', JSON.stringify({ dado:false, hecho:JAVI.tiempoClase(grupo).estado==='lluvia' ? 'Día de lluvia: EF en el aula.' : 'Teoría: no se pudo bajar a la pista en los '+JAVI.limiteBajar(grupo)+' minutos.', pendiente:'', deberes:'' })); }catch(e){}
+  JAVI.abrirDiario({ grupo:grupo, fecha:hoy, asig:'EF' });
+});
+$('bPant').addEventListener('click', JAVI.pantallaCompleta);
+JAVI.listo(function(){
+  JAVI.avisoPrueba();
+  var cs = clasesEF();
+  $('clases').innerHTML = cs.map(function(g){ return '<button type="button" data-g="'+g+'">'+g+'</button>'; }).join('');
+  $('clases').addEventListener('click', function(e){ var b = e.target.closest('[data-g]'); if(b) elegir(b.dataset.g); });
+  var g = q ? decodeURIComponent(q).replace(/o/i, 'º').toUpperCase() : null, guardado = null;
+  try{ guardado = localStorage.getItem('tiempo-grupo'); }catch(e){}
+  /* la que llega en la dirección si hoy tiene EF; si no, la clase de EF de ahora */
+  var ahora = claseAhora(), conEF = function(x){ return x && cs.indexOf(x)>=0 && JAVI.tiempoClase(x).estado!=='sinclase'; };
+  elegir(conEF(g) ? g : ahora || (cs.indexOf(g)>=0 ? g : cs.indexOf(guardado)>=0 ? guardado : cs[0]));
+  setInterval(pintar, 1000);
+});
+})();
+</script>
+</body>
+</html>

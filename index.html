@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="hp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Javificación</title>
+<link rel="stylesheet" href="comun/javi.css">
+<style>
+/* ---------- cabecera ---------- */
+.cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.cab .marca{flex:1 1 230px;min-width:0}
+.cab h1{font-size:clamp(30px,7vw,80px);line-height:1}
+.cab .lema{font-family:var(--f-sub);color:var(--tinta-suave);font-size:clamp(15px,1.8vw,20px);margin-top:6px;letter-spacing:.06em}
+.botones{display:flex;gap:8px;align-items:center}
+.volver{font-family:var(--f-sub);font-weight:700;font-size:17px;text-decoration:none;padding:9px 16px;border-radius:999px;
+  background:linear-gradient(180deg,#f3d27a,#c9972e);color:#2b1c05;border:2px solid #fff1b8;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.volver[hidden]{display:none}
+
+/* ---------- las tres puertas ---------- */
+.puertas{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:22px}
+@media (max-width:1100px){ .puertas{grid-template-columns:repeat(2,1fr)} }
+.puerta.lengua{background:linear-gradient(160deg,#4a1c24,#1f0d12);border-color:#c9a34a}
+.temaL{margin:18px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.temaL h3{font-family:var(--f-titulo);color:var(--titulo-color);text-shadow:var(--titulo-sombra);font-size:clamp(22px,2.8vw,32px)}
+.temaL span{font-family:var(--f-sub);color:var(--tinta-suave);font-size:15px}
+.temaL .ahora{background:var(--acento);color:var(--acento-tinta);font-family:var(--f-sub);font-weight:700;font-size:12px;padding:3px 9px;border-radius:8px;letter-spacing:.08em}
+.puerta.bano{background:linear-gradient(160deg,#3a1d1d,#1a1010);border-color:#c95a4a}
+@media (max-width:820px){ .puertas{grid-template-columns:1fr} }
+.puerta{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:clamp(200px,34vh,340px);padding:22px;border-radius:26px;
+  text-decoration:none;color:var(--tinta);background:var(--panel);border:3px solid var(--panel-borde);box-shadow:0 14px 30px rgba(0,0,0,.35);overflow:hidden;
+  transition:transform .15s, box-shadow .15s, border-color .15s}
+.puerta:hover,.puerta:focus-visible{transform:translateY(-4px);border-color:var(--acento);box-shadow:0 18px 36px rgba(0,0,0,.45),0 0 0 4px var(--brillo)}
+.puerta .ic{position:absolute;top:18px;right:20px;font-size:clamp(56px,8vw,96px);line-height:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.puerta h2{font-family:var(--f-titulo);color:var(--titulo-color);text-shadow:var(--titulo-sombra);text-transform:var(--titulo-transform);font-size:clamp(30px,3.6vw,44px);line-height:1.05}
+.puerta .gr{font-family:var(--f-sub);font-weight:700;color:var(--acento-2);font-size:18px;letter-spacing:.04em}
+.puerta p{color:var(--tinta-suave);font-size:16px;line-height:1.3}
+.puerta.tutoria{background:linear-gradient(160deg,#123a33,#0b1f22);border-color:#c9a34a}
+.puerta.plan{background:linear-gradient(160deg,#2a2440,#141228);border-color:#8a7ac8;color:#e9e2ff}
+.puerta.plan h2{color:#e9e2ff;text-shadow:0 2px 12px rgba(138,122,200,.6);font-family:'Cinzel',Georgia,serif;text-transform:none}
+.puerta.plan .gr{color:#c9bfff}
+.puerta.plan p{color:#bdb4e0}
+
+/* ---------- sección ---------- */
+.titSec{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.titSec h2{font-family:var(--f-titulo);color:var(--titulo-color);text-shadow:var(--titulo-sombra);text-transform:var(--titulo-transform);font-size:clamp(28px,4vw,48px)}
+.titSec .gr{font-family:var(--f-sub);font-weight:700;color:var(--acento-2);font-size:18px}
+.multi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 16px}
+.mundo{position:relative;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radio);border:2px dashed var(--panel-borde);
+  background:rgba(0,0,0,.18);color:var(--tinta-suave);font-family:var(--f-sub);font-weight:700;font-size:clamp(14px,1.6vw,18px)}
+.mundo .ic{font-size:26px;filter:grayscale(.8);opacity:.6}
+.mundo small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.mundo.ahora{border-style:solid;border-color:var(--acento);background:var(--panel);color:var(--tinta);box-shadow:0 0 0 4px var(--brillo)}
+.mundo.ahora .ic{filter:none;opacity:1}
+.mundo.ahora::after{content:'AHORA';position:absolute;top:-10px;right:12px;background:var(--acento);color:var(--acento-tinta);font-size:11px;padding:2px 8px;border-radius:8px;letter-spacing:.08em}
+@media (max-width:620px){ .multi{grid-template-columns:1fr} }
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:12px}
+.mod{position:relative;display:flex;flex-direction:column;gap:6px;min-height:140px;padding:16px;text-decoration:none;color:var(--tinta);
+  background:var(--panel);border:2px solid var(--panel-borde);border-radius:var(--radio);box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .15s, border-color .15s}
+a.mod:hover,a.mod:focus-visible{transform:translateY(-3px);border-color:var(--acento)}
+.mod .ic{font-size:40px;line-height:1}
+.mod h3{font-family:var(--f-titulo);text-transform:var(--titulo-transform);color:var(--titulo-color);font-size:clamp(20px,2.3vw,26px);line-height:1.1}
+.mod p{color:var(--tinta-suave);font-size:16px;line-height:1.3}
+.mod.pronto{opacity:.55;border-style:dashed;box-shadow:none}
+.mod.pronto::after{content:'Próximamente';position:absolute;top:12px;right:12px;font-family:var(--f-sub);font-size:12px;font-weight:700;background:rgba(0,0,0,.25);color:var(--tinta-suave);padding:3px 8px;border-radius:8px}
+.mod.profe{border-color:var(--acento)}
+.vista[hidden],.puerta[hidden]{display:none}
+
+/* ---------- pestañas (como el resto de páginas) ---------- */
+.pestanas{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.pestanas a{font-family:var(--f-sub);font-weight:700;font-size:17px;padding:10px 18px;border-radius:12px;border:2px solid var(--panel-borde);background:var(--panel);color:var(--tinta);text-decoration:none}
+.pestanas a[aria-selected="true"]{background:var(--acento);color:var(--acento-tinta);border-color:var(--acento)}
+.pestanas a[hidden]{display:none}
+.pronto{margin-top:14px;font-size:15px;color:var(--tinta-suave)}
+.pronto b{font-family:var(--f-sub)}
+
+/* ---------- Hoy (solo profe) ---------- */
+.hoyCab{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 10px}
+.hoyCab h2{font-family:var(--f-titulo);color:var(--titulo-color);text-shadow:var(--titulo-sombra);font-size:clamp(24px,3vw,34px)}
+.hoyCab span{font-family:var(--f-sub);color:var(--tinta-suave);font-size:16px}
+.clasesHoy{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.cHoy{position:relative;background:linear-gradient(180deg,#f6ead0,#ead7a8);color:#3a2a16;border:3px solid #b8934f;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.cHoy.ahora{border-color:#f3d27a;box-shadow:0 0 0 4px rgba(243,210,122,.45)}
+.cHoy.ahora::after{content:'AHORA';position:absolute;top:-11px;right:14px;background:#7a2030;color:#fff;font:700 12px/1 'Cinzel',serif;padding:5px 9px;border-radius:8px;letter-spacing:.1em}
+.cHoy.pasada{opacity:.65}
+.cHoy .arr{display:flex;align-items:center;gap:8px}
+.cHoy .gr{font-family:var(--f-sub);font-weight:800;font-size:14px;padding:2px 9px;border-radius:8px}
+.cHoy.EF .gr{background:#d7ece6;color:#1d6b5a}
+.cHoy.LCL .gr{background:#f6dcdc;color:#a3392f}
+.cHoy .h{margin-left:auto;font-size:13px;color:#6b5732}
+.cHoy h3{font-family:'Cinzel',Georgia,serif;font-size:18px;line-height:1.2}
+.cHoy h3.vacio{font-family:inherit;font-style:italic;font-weight:400;color:#8a7650;font-size:16px}
+.cHoy .sdaT{font-size:13px;color:#6b5732}
+.cHoy .sdaT a{color:#14403a}
+.cHoy .diarioT{font:600 13.5px/1.35 Georgia,serif;color:#3a2a16;background:rgba(184,147,79,.15);border-left:4px solid #b8934f;border-radius:8px;padding:5px 8px}
+.cHoy .diarioT.recu{border-left-color:#7a2030;background:rgba(122,32,48,.07)}
+.bt.diario{cursor:pointer;font:inherit}
+.bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.bt{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:10px;padding:6px 10px;font-family:var(--f-sub);font-weight:700;font-size:14px;line-height:1.2}
+.bt.prin{background:#14403a;color:#f6e3a1;border:2px solid #2d6b47}
+.bt.sec{background:#fffaf0;color:#3a2a16;border:2px solid #d9c08a}
+.bt.juego{background:#fff;color:#7a2030;border:2px solid #d9c08a}
+.sinClase{color:var(--tinta-suave);font-size:17px;padding:12px 0}
+#hoy .hoyCab{margin-top:14px}
+.puertas.bajas .puerta{min-height:clamp(120px,18vh,180px);padding:16px 18px}
+.puertas.bajas .puerta .ic{font-size:clamp(40px,5vw,60px)}
+.puertas.bajas .puerta h2{font-size:clamp(24px,2.8vw,34px)}
+.pie{margin-top:28px;text-align:center;color:var(--tinta-suave);font-size:15px}
+</style>
+</head>
+<body>
+<div class="j-envoltorio">
+  <header class="cab">
+    <div class="marca">
+      <h1 class="j-titulo">Javificación</h1>
+      <div class="lema" id="lema">Educación Física</div>
+    </div>
+    <div class="botones">
+      <a class="volver" id="bVolver" href="#" hidden>← Volver</a>
+      <button class="j-icono" id="bPantalla" type="button" aria-label="Pantalla completa" title="Pantalla completa">⛶</button>
+    </div>
+  </header>
+
+  <nav class="pestanas" id="pestanas" aria-label="Secciones">
+    <a href="#" data-v="inicio">🏠 Inicio</a>
+    <a href="#ef" data-v="ef">🤸 Educación Física</a>
+    <a href="#planificacion" data-v="planificacion" id="pestPlan">📅 Planificación</a>
+  </nav>
+
+  <!-- PUERTAS -->
+  <main class="vista" id="v-inicio">
+    <nav class="puertas" aria-label="Secciones">
+      <a class="puerta ef" href="#ef" id="puertaEF">
+        <span class="ic" aria-hidden="true">🤸</span>
+        <h2>Educación Física</h2><span class="gr">5ºA · 6ºA</span>
+        <p>Coevaluación, Mercader de EF, Bóveda y sorteos.</p>
+      </a>
+      <a class="puerta plan" href="#planificacion" id="puertaPlan">
+        <span class="ic" aria-hidden="true">📅</span>
+        <h2>Planificación</h2><span class="gr">Todas las clases</span>
+        <p>La semana, las situaciones de aprendizaje y las sesiones.</p>
+      </a>
+    </nav>
+    <section id="hoy" hidden>
+      <div class="hoyCab"><h2>Hoy</h2><span id="hoyFecha"></span><a class="bt sec" href="resumen/" style="margin-left:auto">📊 Resumen de la semana</a></div>
+      <div class="clasesHoy" id="clasesHoy"></div>
+    </section>
+  </main>
+
+  <!-- SECCIONES -->
+  <section class="vista" id="v-ef" hidden></section>
+  <section class="vista" id="v-planificacion" hidden></section>
+
+  <p class="pie" id="pie"></p>
+</div>
+
+<script src="comun/javi.js"></script>
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   SECCIONES DE LA PORTADA
+   url: dirección del módulo · listo:false = «Próximamente»
+   profe:true = solo con ?profe · alumnos:true = también lo ven los alumnos
+   ambito: los módulos abiertos desde la sección solo muestran sus clases
+   ============================================================ */
+var SECCIONES = {
+  ef: { t:'Educación Física', gr:'5ºA · 6ºA', ambito:'ef', multiverso:true, mods:[
+    { ic:'🧹', n:'El Campo de Quidditch', d:'Coevaluación, Compi del día, la clase y el Mercader de EF.', url:'ef/', profe:true },
+    { ic:'🏦', n:'Bóveda de Gringotts', d:'Autoevaluación de la clase, galeones de todos y recompensas.', url:'boveda/', alumnos:true, nombreBoveda:true },
+    { ic:'🎲', n:'Responsables y capitanes', d:'Responsable del día y capitanes de pichi, sin repetir.', url:'sorteos/', profe:true },
+    { ic:'📋', n:'Sesión y Ruleta', d:'Plan de la sesión y Ruleta de preguntas con puntos automáticos.', url:'sesion/', profe:true },
+    { ic:'⚡', n:'El Maleficio de la Discordia', d:'Situación de aprendizaje de juegos cooperativos (CE 3): breakout, Medidor del Maleficio, rúbricas por tercios y notas para Séneca.', url:'sda/?id=maleficio-ef', profe:true },
+    { ic:'🏃', n:'EF en el aula', d:'Días de lluvia o sin bajar: dados del movimiento, estatuas y Simón dice, mímica deportiva y pasapalabra de EF.', url:'ef/aula.html', profe:true },
+    { ic:'🧪', n:'Experimento del azúcar', d:'Refresco de cola, zumo y agua: ¿cuántas cucharillas de azúcar llevan? Con hoja para los alumnos.', url:'ef/azucar.html', profe:true },
+    { ic:'⏳', n:'Tiempo para bajar', d:'Cuenta atrás para la pizarra desde que empieza la clase: si no se ha podido bajar a tiempo, hoy toca teoría.', url:'ef/tiempo.html', profe:true },
+    { ic:'📚', n:'Teoría de EF', d:'Días de lluvia o en el aula: salud, alimentación, higiene, hábitos… con juegos y pruebas evaluables por criterios.', url:'ef/teoria/', profe:true },
+    { ic:'🚦', n:'Semáforo de contenidos', d:'Autoevaluación y heteroevaluación por tercios, exportable para Séneca.', listo:false }
+  ]},
+  planificacion: { t:'Planificación', gr:'Todas las clases', mods:[
+    { ic:'📅', n:'La semana', d:'Tu horario con cada sesión: tócala para planificarla.', url:'planificacion/', profe:true },
+    { ic:'📊', n:'Resumen de la semana', d:'Para el viernes: por clase, quién ha sumado y restado más, faltas, logros y cómo han ido las sesiones según el diario.', url:'resumen/', profe:true },
+    { ic:'📚', n:'Situaciones de aprendizaje', d:'Con criterios de la Orden de 30 de mayo de 2023 y sesiones repartidas solas.', url:'planificacion/#sda', profe:true },
+    { ic:'🏖️', n:'Días sin clase', d:'Festivos y vacaciones que se saltan al repartir.', url:'planificacion/#festivos', profe:true },
+    { ic:'📋', n:'Sesión y Ruleta', d:'Planificar una sesión concreta de cualquier clase.', url:'sesion/', profe:true },
+    { ic:'📖', n:'Biblioteca', d:'Materiales y recursos: breakouts, lecturas, fichas…', listo:false },
+    { ic:'🗝️', n:'Panel del profe', d:'Alumnos (altas, bajas, cambios), tema del trimestre y enlaces para Google Sites.', url:'profe/', profe:true }
+  ]}
+};
+
+function $(id){ return document.getElementById(id); }
+var profe = JAVI.ES_PROFE;
+function esc(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+/* añade ?profe, ?prueba y el ámbito de la sección a los enlaces de los módulos */
+function enlace(url, ambito){
+  var extra = [];
+  if(profe) extra.push('profe');
+  if(/[?&]prueba/.test(location.search)) extra.push('prueba');
+  if(ambito) extra.push('ambito='+ambito);
+  if(!extra.length) return url;
+  var p = url.split('#');
+  return p[0]+(p[0].indexOf('?')>=0 ? '&' : '?')+extra.join('&')+(p[1] ? '#'+p[1] : '');
+}
+
+function pintarSeccion(clave){
+  var S = SECCIONES[clave], box = $('v-'+clave), h = '';
+  h += '<div class="titSec"><h2>'+esc(S.t)+'</h2><span class="gr">'+esc(S.gr)+'</span></div>';
+  if(S.multiverso) h += '<p class="lema" style="font-family:var(--f-sub);color:var(--tinta-suave)">El mundo cambia con el trimestre:</p><nav class="multi" id="multi" aria-label="Mundos del curso"></nav>';
+  h += '<div class="temas"></div>'+(S.titMods ? '<div class="temaL"><h3>'+esc(S.titMods)+'</h3></div>' : '')+'<div class="mods"></div>';
+  /* lo que aún no está hecho va en una sola línea, para no llenar la pantalla */
+  var pronto = profe ? S.mods.filter(function(m){ return m.listo===false; }) : [];
+  if(pronto.length) h += '<p class="pronto"><b>Próximamente:</b> '+pronto.map(function(m){ return m.ic+' '+esc(m.n); }).join(' · ')+'</p>';
+  box.innerHTML = h;
+  var g = box.querySelector('.mods');
+  S.mods.filter(function(m){ return m.listo!==false && (profe || m.alumnos); }).forEach(function(m){
+    var listo = m.listo!==false && m.url;
+    var el = document.createElement(listo ? 'a' : 'div');
+    el.className = 'mod'+(listo ? '' : ' pronto')+(m.profe ? ' profe' : '');
+    if(listo) el.href = enlace(m.url, S.ambito);
+    el.innerHTML = '<span class="ic" aria-hidden="true"></span><h3></h3><p></p>';
+    el.querySelector('.ic').textContent = m.ic; el.querySelector('h3').textContent = m.n; el.querySelector('p').textContent = m.d;
+    g.appendChild(el);
+  });
+  if(S.multiverso) pintarMundos();
+}
+function pintarMundos(){
+  var t = JAVI.temaActual(), box = $('multi'); if(!box) return; box.innerHTML = '';
+  ['hp','vengadores','pokemon'].forEach(function(k){
+    var m = JAVI.TEMAS[k], d = document.createElement('div');
+    d.className = 'mundo'+(k===t ? ' ahora' : '');
+    d.innerHTML = '<span class="ic" aria-hidden="true">'+m.icono+'</span><span><span class="nm"></span><small></small></span>';
+    d.querySelector('.nm').textContent = m.n; d.querySelector('small').textContent = m.trimestre+'º trimestre · '+m.mundo;
+    box.appendChild(d);
+  });
+}
+
+/* navegación por secciones con #: así «← Volver» y el botón atrás del navegador funcionan */
+var dentro = false;
+function mostrar(){
+  var v = (location.hash||'').replace('#','');
+  if(!SECCIONES[v]) v = 'inicio';
+  ['inicio','ef','planificacion'].forEach(function(k){ $('v-'+k).hidden = k!==v; });
+  Array.prototype.forEach.call(document.querySelectorAll('#pestanas a'), function(a){ a.setAttribute('aria-selected', a.dataset.v===v ? 'true' : 'false'); });
+  $('bVolver').hidden = v==='inicio';
+  /* Tutoría: siempre Harry Potter. EF: el mundo del trimestre */
+  var tEF = JAVI.temaActual();
+  document.documentElement.setAttribute('data-tema', tEF);
+  $('puertaEF').setAttribute('data-tema', tEF);
+  var t = JAVI.TEMAS[tEF];
+  $('lema').textContent = t.trimestre+'º trimestre · '+t.mundo+' · Educación Física';
+  window.scrollTo(0, 0);
+}
+$('bVolver').addEventListener('click', function(e){
+  e.preventDefault();
+  if(dentro) history.back(); else location.hash = '';
+});
+window.addEventListener('hashchange', function(){ dentro = !!location.hash.replace('#',''); mostrar(); });
+
+$('bPantalla').addEventListener('click', JAVI.pantallaCompleta);
+if(!profe) $('puertaPlan').hidden = $('pestPlan').hidden = true;   /* los alumnos no ven la planificación */
+$('pestanas').querySelector('[data-v=inicio]').addEventListener('click', function(e){ e.preventDefault(); if(location.hash) location.hash = ''; });
+
+/* ---------- Hoy: las clases del día con sus botones (solo profe) ---------- */
+var DIAS_L = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+var MESES_L = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var NOMBRE_ASIG = { EF:'EF', LCL:'Lengua', MAT:'Matemáticas' };
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('[data-dg]'); if(!b) return;
+  JAVI.abrirDiario({ grupo:b.dataset.dg, fecha:JAVI.util.clave(new Date()), asig:b.dataset.da, alGuardar:pintarHoy });
+});
+function pintarHoy(){
+  if(!profe || !JAVI.horario()) return;
+  var hoy = JAVI.util.clave(new Date()), p = hoy.split('-'), ahora = new Date(), min = ahora.getHours()*60+ahora.getMinutes();
+  $('hoy').hidden = false;
+  /* para el profe, «Hoy» va primero y las puertas se hacen más bajas */
+  var vi = $('v-inicio'); vi.insertBefore($('hoy'), vi.firstChild); vi.querySelector('.puertas').classList.add('bajas');
+  $('hoyFecha').textContent = DIAS_L[JAVI.diaSemana(hoy)]+' '+(+p[2])+' de '+MESES_L[+p[1]-1];
+  var ses = JAVI.festivos().indexOf(hoy)>=0 ? [] : JAVI.sesionesDelDia(hoy).slice().sort(function(a,b){ return a.ini.localeCompare(b.ini); });
+  if(!ses.length){ $('clasesHoy').innerHTML = '<p class="sinClase">Hoy no tienes clases en el horario. <a href="'+enlace('planificacion/')+'" style="color:inherit">📅 Ver la semana</a></p>'; return; }
+  function aMin(h){ var x = h.split(':'); return +x[0]*60 + +x[1]; }
+  $('clasesHoy').innerHTML = ses.map(function(s){
+    var g = encodeURIComponent(s.grupo).replace('%C2%BA','o'), amb = 'ef';
+    var plan = JAVI.planDe(s.grupo, hoy, s.asig), sd = JAVI.sdaDeSesion(s.grupo, hoy, s.asig);
+    var tit = plan && plan.titulo || sd && sd.sesion.titulo || '';
+    var est = min>=aMin(s.ini) && min<aMin(s.fin) ? ' ahora' : min>=aMin(s.fin) ? ' pasada' : '';
+    var h = '<article class="cHoy '+s.asig+est+'"><div class="arr"><span class="gr">'+esc(s.grupo)+' · '+(NOMBRE_ASIG[s.asig]||s.asig)+'</span><span class="h">'+s.ini+'–'+s.fin+'</span></div>'+
+      (tit ? '<h3>'+esc(tit)+'</h3>' : '<h3 class="vacio">Sin planificar</h3>');
+    if(sd) h += '<div class="sdaT">📚 '+(sd.sda.pagina ? '<a href="'+sd.sda.pagina+'&profe#semana">'+esc(sd.sda.titulo)+'</a>' : esc(sd.sda.titulo))+' · sesión '+(sd.i+1)+' de '+sd.sda.sesiones.length+'</div>';
+    /* diario: lo de hoy si ya está apuntado; si no, lo que quedó pendiente y los deberes del último día */
+    var di = JAVI.diarioDe(s.grupo, hoy, s.asig), ant = di ? null : JAVI.diarioAnterior(s.grupo, hoy, s.asig);
+    if(di) h += '<div class="diarioT">📓 '+esc(JAVI.textoDiario(di))+'</div>';
+    else if(ant && (ant.pendiente || ant.deberes)){ var pa = ant.fecha.split('-'); h += '<div class="diarioT recu">📓 Del último día ('+(+pa[2])+'/'+(+pa[1])+'): '+esc([ant.pendiente ? '⏳ Pendiente: '+ant.pendiente : '', ant.deberes ? '🏠 Deberes: '+ant.deberes : ''].filter(Boolean).join(' · '))+'</div>'; }
+    h += '<div class="bts"><a class="bt prin" href="'+enlace('sesion/?grupo='+g+'&fecha='+hoy+'&asig='+s.asig+'#clase', amb)+'">🎬 Sesión</a>';
+    h += '<button type="button" class="bt sec diario" data-dg="'+esc(s.grupo)+'" data-da="'+s.asig+'">📓 '+(di ? 'Diario' : 'Diario de hoy')+'</button>';
+    if(s.asig==='EF') h += '<a class="bt sec" href="'+enlace('boveda/?grupo='+g, amb)+'">🏦 '+esc((JAVI.TEMAS[JAVI.temaDe(s.grupo)] || JAVI.TEMAS.hp).lugar.replace(/^el /, ''))+'</a><a class="bt sec" href="'+enlace('sorteos/?grupo='+g, amb)+'">👑 Sorteos</a>';
+    if(s.asig==='EF') h += '<a class="bt sec" href="'+enlace('ef/', amb)+'">🤝 Coevaluación</a>';
+    if(s.asig==='EF') h += '<a class="bt sec" href="'+enlace('ef/tiempo.html?grupo='+g, amb)+'">⏳ Tiempo para bajar</a>';
+    if(sd && sd.sesion.interactivas) (sd.sesion.interactivas.split(/,\s*(?=I-)/)).forEach(function(x){
+      var m = x.trim().match(/^(I-\d+)\s+(.*?)\s*(?:\(([^)]*)\))?$/), u = m && sd.sda.enlaces && sd.sda.enlaces[m[1]];
+      if(u) h += '<a class="bt juego" href="sda/'+u+'?profe&grupo='+encodeURIComponent(s.grupo)+'">'+(((sd.sda.iconos||{})[m[1]])||'🎮')+' '+esc(m[2])+'</a>';
+    });
+    return h+'</div></article>';
+  }).join('');
+}
+Object.keys(SECCIONES).forEach(pintarSeccion);
+mostrar();
+$('pie').innerHTML = JAVI.DEMO ? '👀 Se puede ver y probar todo. Para que se guarde, toca <b>🔓 Código</b> (abajo a la derecha).' : '';
+JAVI.listo(function(){
+  /* el apartado de EF se llama como el mundo del trimestre */
+  var ne = JAVI.nombreEF(), bv = JAVI.TEMAS[JAVI.temaActual()] || JAVI.TEMAS.hp;
+  SECCIONES.ef.mods.forEach(function(m){ if(m.url==='ef/'){ m.n = ne.n; m.ic = ne.ic; } if(m.nombreBoveda) m.n = bv.boveda; }); pintarSeccion('ef');
+  pintarMundos(); pintarHoy(); mostrar(); JAVI.avisoPrueba(); });
+})();
+</script>
+</body>
+</html>

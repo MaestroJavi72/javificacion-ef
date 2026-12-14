@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javificación · EF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Cinzel+Decorative:wght@700&family=Bangers&family=Barlow+Condensed:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Paleta y tipografía: las mismas de Javificación (verde noche y oro) */
+:root{
+  --fondo:#08201b; --panel:#123a33; --panel2:#0c2a25; --oro:#e8c872; --oroClaro:#ffe9a6; --crema:#f3e6bf;
+  --texto2:#cdb987; --apagado:#a08a5a; --verde:#2f9a5a; --rojo:#c23b4a; --verdeT:#8be29a; --rojoT:#ffb3c0;
+  --comun:#3f9a6a; --especial:#3d6fb6; --legendaria:#d6a443;
+  --disp:'Cinzel Decorative','Cinzel',Georgia,serif; --tit:'Cinzel',Georgia,serif; --cuerpo:Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{min-height:100%;background:var(--fondo)}
+body{font-family:var(--cuerpo);color:var(--crema);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,#10403a 0%,#0c2c26 45%,#08201b 100%) fixed}
+button{font-family:inherit;color:inherit}
+.app{max-width:1180px;margin:0 auto;padding:10px 16px 40px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:4px 0 12px}
+.marca{font:700 clamp(24px,4vw,34px) var(--disp);background:linear-gradient(180deg,#fff4c8,#e8c872 55%,#b8862e);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));letter-spacing:.02em}
+.marca small{font:800 13px var(--tit);letter-spacing:.3em;color:var(--oro);-webkit-text-fill-color:var(--oro);margin-left:8px;vertical-align:middle}
+.grupos{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.sonPuntos{width:40px;height:40px;border-radius:50%;border:1px solid var(--borde,#ccc);background:transparent;font-size:18px;cursor:pointer}
+.sonPuntos[aria-pressed="true"]{background:rgba(194,59,74,.18)}
+.grupo{cursor:pointer;padding:.55em 1.1em;border-radius:99px;border:1px solid rgba(232,200,114,.45);background:rgba(0,0,0,.35);font:800 15px var(--tit);letter-spacing:.06em;color:#e8d7a4}
+.grupo[aria-selected="true"]{background:linear-gradient(180deg,#ffe9a6,#d9a94a);color:#2a1d05;border-color:#f6dc95}
+nav.tabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.tab{cursor:pointer;flex:1;min-width:150px;padding:.7em 1em;border-radius:14px;border:2px solid rgba(232,200,114,.4);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.3));
+  font:800 17px var(--tit);letter-spacing:.03em;color:#e8d7a4}
+nav.atajos{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px;font:13px var(--cuerpo);color:var(--texto2)}
+.atajo{cursor:pointer;padding:.45em .9em;border-radius:99px;border:1px dashed rgba(232,200,114,.5);background:rgba(0,0,0,.25);font:700 14px var(--tit);color:#e8d7a4}
+.atajo:hover{background:rgba(232,200,114,.15)}
+.atajo[hidden]{display:none}
+[data-tema="pokemon"] .atajo{background:rgba(18,58,107,.82);border-color:rgba(255,203,5,.55);color:#fff}
+[data-tema="vengadores"] .atajo{border-color:rgba(255,74,74,.55);color:#dfe4f3}
+.tab[aria-selected="true"]{background:linear-gradient(180deg,#ffe9a6,#d9a94a);color:#2a1d05;border-color:#f6dc95}
+h2.sec{font:800 clamp(13px,1.8vw,15px) var(--tit);letter-spacing:.22em;text-transform:uppercase;color:var(--oro);margin:18px 0 12px;display:flex;align-items:center;gap:12px}
+h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,200,114,.55),transparent)}
+.aviso{font:14px var(--cuerpo);color:var(--texto2)}
+.fila{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fila .aviso{flex:1;min-width:200px}
+.ghost{cursor:pointer;background:rgba(0,0,0,.35);border:1px solid rgba(232,200,114,.45);color:#e8d7a4;padding:.65em 1.3em;border-radius:99px;font:700 12px var(--tit);letter-spacing:.1em;text-transform:uppercase}
+.ghost.inicio{text-decoration:none;display:inline-flex;align-items:center;font-size:14px}
+.ghost:hover{background:rgba(232,200,114,.15)}
+.go{cursor:pointer;border:1px solid #f6dc95;border-radius:99px;padding:.7em 1.6em;font:800 13px var(--tit);letter-spacing:.12em;text-transform:uppercase;color:#2a1d05;
+  background:linear-gradient(180deg,#ffe9a6,#d9a94a);box-shadow:0 4px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+.go:disabled,.ghost:disabled{filter:grayscale(.6) brightness(.7);cursor:default}
+.rojo{border-color:rgba(238,74,104,.7)!important;color:var(--rojoT)!important}
+/* tarjetas de alumno */
+.alumnos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,112px),1fr));gap:8px}
+.cam{--c:#a8a08a;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 6px 8px;border-radius:12px;
+  border:1px solid rgba(232,200,114,.28);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.35));text-align:center;transition:transform .12s}
+.cam:hover:not(:disabled){transform:translateY(-2px)}
+.cam:disabled{cursor:default;opacity:.42}
+.cam .avatar{display:block;width:100%;height:104px}
+.cam .avatar svg{display:block;width:100%;height:100%}
+.cam .nom{font:800 13px var(--tit);line-height:1.15;overflow-wrap:anywhere}
+.cam .sub{font:11px var(--cuerpo);color:var(--c)}
+.cam .puntos{position:absolute;top:5px;left:5px;min-width:24px;padding:.15em .45em;border-radius:99px;background:var(--verde);color:#fff;font:800 12px/1.2 var(--cuerpo);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.cam .puntos.neg{background:var(--rojo)}
+.cam .marca2{position:absolute;top:5px;right:5px;padding:.15em .5em;border-radius:99px;font:800 10px/1.3 var(--tit);letter-spacing:.04em;background:rgba(0,0,0,.55);border:1px solid rgba(232,200,114,.5);color:var(--oroClaro)}
+.cam.hecho{border-color:rgba(139,226,154,.55)}
+.cam.hecho .marca2{background:var(--verde);border-color:#bdf3cc;color:#fff}
+.cam[aria-pressed="true"]{border:2px solid var(--oro);box-shadow:0 0 18px -4px var(--oro)}
+/* coevaluación */
+.coevTop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(232,200,114,.4);
+  background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.coevTop .contador{font:800 22px var(--tit);color:var(--oroClaro)}
+.coevTop .aviso{flex:1;min-width:180px}
+.progreso{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;flex-basis:100%}
+.progreso i{display:block;height:100%;background:linear-gradient(90deg,#e8c872,#ffe9a6);border-radius:9px;transition:width .4s}
+.lista{list-style:none;font:14px var(--cuerpo);line-height:1.4}
+.lista li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(232,200,114,.16)}
+.lista li.anulado span{text-decoration:line-through;opacity:.5}
+.lista .vacio{color:var(--apagado);border:0}
+.mas{color:var(--verdeT);font-weight:700}.menos{color:var(--rojoT);font-weight:700}
+/* ventanas */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.caja{position:relative;width:min(100%,720px);max-height:100%;overflow:auto;background:linear-gradient(180deg,#123a33,#0a211d);border:1px solid var(--oro);border-radius:16px;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.caja.peq{width:min(100%,460px)}
+.cerrar{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(232,200,114,.5);background:rgba(0,0,0,.35);color:var(--crema);font:22px/1 var(--cuerpo);cursor:pointer}
+.caja h3{font:800 17px var(--tit);letter-spacing:.08em;color:var(--oroClaro);margin:0 44px 12px 0}
+.caja p{line-height:1.45;margin-bottom:8px}
+.todosFal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.todosFal button{font:600 15px var(--cuerpo,Georgia),serif;padding:6px 11px;border-radius:999px;border:1px solid rgba(232,200,114,.45);background:rgba(255,255,255,.08);color:inherit;cursor:pointer}
+.todosFal button[aria-pressed="true"]{background:#7a2a22;border-color:#b6493f;color:#fff;text-decoration:line-through}
+.motivos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;margin-top:6px}
+.motivo{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:1px solid rgba(232,200,114,.3);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.25));font:700 14px var(--cuerpo);text-align:center}
+.motivo:hover{background:linear-gradient(180deg,rgba(232,200,114,.2),rgba(0,0,0,.2))}
+.motivo .ic{width:52px;height:52px}
+.tituloFicha{grid-column:1/-1;font:800 15px var(--tit);letter-spacing:.08em;margin:8px 0 0}
+.tituloFicha.pos{color:var(--verdeT)}.tituloFicha.neg{color:var(--rojoT)}
+.motivo.neg{border-color:rgba(238,74,104,.45)}
+.motivo:disabled{opacity:.4;cursor:default}
+.motivo .ic svg{width:100%;height:100%}
+.motivo.neg .ic circle:first-child{fill:var(--rojo)}
+.perfilHead{display:flex;gap:16px;align-items:flex-end;margin-bottom:10px}
+.perfilHead .av{flex:none;width:120px;height:140px}
+.perfilHead .av svg{width:100%;height:100%;display:block}
+.perfilHead .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.perfilHead h3{margin:0}
+.barra{height:8px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.barra i{display:block;height:100%;border-radius:9px}
+.nums{display:flex;gap:14px;flex-wrap:wrap;font:13px var(--cuerpo);color:var(--texto2)}
+.nums b{font:800 18px var(--tit);color:var(--oroClaro)}
+h4{font:800 12px var(--tit);letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin:16px 0 6px}
+.misCartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.miCarta{display:flex;flex-direction:column;gap:6px;align-items:center}
+.miCarta img{width:100%;border-radius:8px;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.miCarta.usada img{filter:grayscale(1) brightness(.55)}
+.miCarta small{font:11px var(--cuerpo);color:var(--apagado)}
+/* mercader */
+.compras{display:flex;flex-direction:column;gap:6px}
+.compras .fila2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;border-radius:12px;border:1px solid rgba(232,200,114,.3);background:rgba(0,0,0,.25)}
+.compras .fila2 img{width:34px;height:auto;border-radius:4px}
+.compras .fila2 .q{flex:1;min-width:180px}
+.compras .fila2 .q b{color:var(--acento-2,#f3d27a)}
+.compras .fila2 small{opacity:.8}
+.compras .fila2 .ok{font-weight:700;color:#9be3b0}
+.compras .fila2 .x2{font-weight:700;color:#ffd36b}
+.tienda{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px}
+.prod{display:flex;flex-direction:column;gap:8px;align-items:center;padding:10px 10px 12px;border-radius:14px;border:1px solid rgba(232,200,114,.3);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.3))}
+.prod img{width:100%;border-radius:10px;box-shadow:0 8px 18px rgba(0,0,0,.5);cursor:zoom-in}
+.prod.agotado img{filter:grayscale(1) brightness(.5)}
+.precio{display:flex;align-items:center;gap:6px;font:800 22px var(--tit);color:var(--oroClaro)}
+.precio i{font:700 11px var(--tit);letter-spacing:.12em;color:var(--texto2);font-style:normal;text-transform:uppercase}
+.quedan{font:12px var(--cuerpo);color:var(--texto2)}
+/* ofertas (14/12/2026, Javi: «recompensas no muy caras o con ofertas por momentos») */
+.ofertas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.oDia,.oRel{padding:8px 14px;border-radius:12px;font:700 15px var(--cuerpo);background:rgba(76,196,106,.15);border:1px solid rgba(76,196,106,.5)}
+.oRel{background:rgba(255,196,0,.18);border-color:#ffd36b;animation:latido 1s ease-in-out infinite}
+.oRel b{font:800 20px var(--tit);color:#ffd36b}
+@keyframes latido{50%{transform:scale(1.03)}}
+.oBotones{display:flex;gap:6px;align-items:center;margin-left:auto}
+.oBotones select{padding:6px;border-radius:10px}
+.precio s{font-size:15px;opacity:.6}
+.prod.enOferta{border-color:#ffd36b;box-shadow:0 0 0 2px rgba(255,211,107,.5)}
+.prod .etq{font:800 12px var(--cuerpo);color:#1b1200;background:#ffd36b;border-radius:999px;padding:2px 10px}
+.prod .go{width:100%}
+.raridad{font:800 10px var(--tit);letter-spacing:.16em;text-transform:uppercase;padding:.25em .8em;border-radius:99px;color:#fff}
+.r-comun{background:var(--comun)}.r-especial{background:var(--especial)}.r-legendaria{background:var(--legendaria);color:#2a1d05}
+select,input{padding:.55em .7em;border-radius:8px;border:1px solid rgba(232,200,114,.5);background:rgba(0,0,0,.4);color:var(--crema);font:15px var(--cuerpo)}
+.caja select{width:100%}
+.revelar{display:flex;flex-direction:column;align-items:center;gap:14px;perspective:1200px}
+.flip{width:min(78vw,300px);aspect-ratio:455/641;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.75,.25,1)}
+.flip.vuelta{transform:rotateY(180deg)}
+.flip img{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.flip img.frente{transform:rotateY(180deg)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;max-width:min(92vw,560px);padding:14px 22px;border-radius:16px;text-align:center;
+  font:700 17px/1.4 var(--cuerpo);color:#2a1d05;background:linear-gradient(180deg,#fff2c2,#d9ab4a);border:1px solid #fff2c2;box-shadow:0 0 40px rgba(232,200,114,.55),0 12px 30px rgba(0,0,0,.6)}
+.flota{position:fixed;z-index:130;pointer-events:none;font:800 34px var(--tit);color:var(--verdeT);text-shadow:0 2px 8px rgba(0,0,0,.7);animation:flota 1.3s ease-out forwards}
+@keyframes flota{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-60px)}}
+.compi{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.compi .av{width:150px;height:170px}
+.compi .av svg{width:100%;height:100%}
+.etiq{font:12px var(--cuerpo);color:var(--apagado);margin-top:-2px}
+.bvTop{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:16px;border-radius:16px;border:1px solid rgba(232,200,114,.45);background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.cofre{position:relative;width:110px;height:110px;border-radius:50%;overflow:hidden;border:3px solid var(--oro);background:rgba(0,0,0,.45);box-shadow:0 0 30px rgba(232,200,114,.25)}
+.cofre .llenado{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ffe9a6,#c9973a);transition:height .6s}
+.cofre .monedaC{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 44px var(--disp);color:#2a1d05;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.bvInfo{flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px}
+.bvGrupo{font:800 14px var(--tit);letter-spacing:.2em;text-transform:uppercase;color:var(--oro)}
+.bvSaldo{font:15px var(--cuerpo);color:var(--texto2)}
+.bvSaldo b{font:800 46px var(--tit);color:var(--oroClaro);margin-right:6px;font-variant-numeric:tabular-nums}
+.aspectos{display:flex;flex-direction:column;gap:10px}
+.asp{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid rgba(232,200,114,.18)}
+.aspN{flex:1;min-width:180px;font:700 15px var(--cuerpo)}
+.notas{display:flex;gap:5px;flex-wrap:wrap}
+.nota{cursor:pointer;width:38px;height:38px;border-radius:50%;border:1px solid rgba(232,200,114,.45);background:rgba(0,0,0,.35);font:800 15px var(--cuerpo);color:var(--crema)}
+.nota[aria-pressed="true"]{background:linear-gradient(180deg,#ffe9a6,#d9a94a);color:#2a1d05;border-color:#f6dc95}
+.nota:disabled{opacity:.45;cursor:default}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.rec{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid rgba(232,200,114,.4);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.25))}
+.rec.lejos{border-color:rgba(232,200,114,.15)}
+.recN{font:700 15px var(--cuerpo);grid-column:1/-1}
+.recP{font:13px var(--cuerpo);color:var(--texto2)}
+.recP b{font:800 18px var(--tit);color:var(--oroClaro)}
+.recF{font:12px var(--cuerpo);color:var(--apagado);text-align:right}
+.rec:not(.lejos) .recF{color:var(--verdeT)}
+.rec .go{grid-column:1/-1;padding:.55em 1em}
+.ajuste{margin-top:14px}
+.ajuste input[type=number]{width:5em}
+.ajuste input[type=text]{flex:1;min-width:150px}
+@media (max-width:520px){.notas{gap:3px}.nota{width:27px;height:27px;font-size:12px}.asp{padding:10px 8px}.cofre{width:84px;height:84px}}
+@media (max-width:520px){.cam .avatar{height:84px}.perfilHead .av{width:96px;height:112px}.grupos{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}.flota{animation:none}}
+
+/* ============ MUNDO DE HÉROES (Vengadores, 2º trimestre) ============ */
+[data-tema="vengadores"]{
+  --fondo:#0a1026; --panel:#18224a; --panel2:#0f1636; --oro:#ff4a4a; --oroClaro:#f5c518; --crema:#f2f4fa;
+  --texto2:#b8c1dc; --apagado:#8a93b3;
+  --disp:'Bangers',Impact,sans-serif; --tit:'Barlow Condensed','Arial Narrow',sans-serif; --cuerpo:'Barlow Condensed','Arial Narrow',sans-serif;
+}
+[data-tema="vengadores"] body{background:radial-gradient(circle at 50% 120%,rgba(214,40,40,.5),transparent 55%),radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1.6px) 0 0/14px 14px,linear-gradient(180deg,#0a1026,#1a2350 70%,#3a1424) fixed}
+[data-tema="vengadores"] .marca{background:none;color:#ff4a4a;-webkit-text-fill-color:#ff4a4a;text-shadow:3px 3px 0 #0a1026;letter-spacing:.04em}
+[data-tema="vengadores"] .marca small{color:#f5c518;-webkit-text-fill-color:#f5c518}
+[data-tema="vengadores"] :is(.grupo,.tab,.ghost,.cam,.coevTop,.motivo,.prod,.cerrar,.lista li,select,input,.cam .marca2){border-color:rgba(255,74,74,.45)}
+[data-tema="vengadores"] :is(.grupo,.tab,.ghost){color:#dfe4f3}
+[data-tema="vengadores"] :is(.grupo[aria-selected="true"],.tab[aria-selected="true"],.go){background:linear-gradient(180deg,#ff5a5a,#b8202a);color:#fff;border-color:#ff8a8a}
+[data-tema="vengadores"] .tab,[data-tema="vengadores"] .go{letter-spacing:.06em;font-size:15px}
+[data-tema="vengadores"] .caja{background:linear-gradient(180deg,#1a2452,#0c1330)}
+[data-tema="vengadores"] h2.sec::after{background:linear-gradient(90deg,rgba(255,74,74,.6),transparent)}
+[data-tema="vengadores"] .progreso i{background:linear-gradient(90deg,#b8202a,#f5c518)}
+[data-tema="vengadores"] .toast{background:linear-gradient(180deg,#f5c518,#e0a800);border-color:#fff3b0;color:#14193a}
+
+/* ============ MUNDO DE CRIATURAS (Pokémon, 3er trimestre) ============ */
+[data-tema="pokemon"]{
+  --fondo:#4fb6f5; --panel:#1f5aa0; --panel2:#163f73; --oro:#ffcb05; --oroClaro:#fff1a8; --crema:#ffffff;
+  --texto2:#d8ecff; --apagado:#a9c8ea;
+  --disp:'Fredoka',sans-serif; --tit:'Fredoka',sans-serif; --cuerpo:'Fredoka','Segoe UI',sans-serif;
+}
+[data-tema="pokemon"] body{background:radial-gradient(ellipse 60% 22% at 20% 102%,#5cbf55 60%,transparent 61%),radial-gradient(ellipse 70% 26% at 85% 104%,#49a845 60%,transparent 61%),linear-gradient(180deg,#3a9ee0,#7fcaf5 75%,#bfe8ff) fixed}
+[data-tema="pokemon"] .marca{background:none;color:#ffcb05;-webkit-text-fill-color:#ffcb05;text-shadow:0 3px 0 #1f4f8f,0 6px 12px rgba(0,0,0,.25)}
+[data-tema="pokemon"] .marca small{color:#fff;-webkit-text-fill-color:#fff}
+[data-tema="pokemon"] :is(.grupo,.tab,.ghost,.cam,.motivo,.prod){background:rgba(18,58,107,.82);border-color:rgba(255,203,5,.55);color:#fff}
+[data-tema="pokemon"] :is(.grupo[aria-selected="true"],.tab[aria-selected="true"],.go){background:linear-gradient(180deg,#ffe066,#ffcb05);color:#1d2a44;border-color:#fff1a8}
+[data-tema="pokemon"] :is(.grupo,.tab,.cam,.prod,.caja,.coevTop,.motivo){border-radius:20px}
+[data-tema="pokemon"] .caja{background:linear-gradient(180deg,#1f5aa0,#123a6b);border-color:#ffcb05}
+[data-tema="pokemon"] h2.sec{color:#123a6b;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+[data-tema="pokemon"] h2.sec::after{background:linear-gradient(90deg,rgba(18,58,107,.6),transparent)}
+[data-tema="pokemon"] .progreso i{background:linear-gradient(90deg,#ffcb05,#fff1a8)}
+[data-tema="pokemon"] .toast{background:linear-gradient(180deg,#fff1a8,#ffcb05);border-color:#fff;color:#1d2a44}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <a class="ghost inicio" id="bInicio" href="../?profe#ef" data-volver="../?profe#ef" title="Volver a la pantalla anterior">← Volver</a>
+    <div class="marca">Javificación<small>EF</small></div>
+    <div class="grupos" id="grupos" role="tablist" aria-label="Grupo"></div>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button class="tab" id="t_coev" role="tab" type="button">🤝 Coevaluación</button>
+    <button class="tab" id="t_clase" role="tab" type="button">👥 La clase</button>
+    <button class="tab" id="t_merc" role="tab" type="button">🛒 El Mercader</button>
+  </nav>
+  <nav class="atajos" aria-label="Otras herramientas de EF">
+    <span>Abrir:</span>
+    <button class="atajo" id="t_bov" type="button">🏦 Bóveda</button>
+    <button class="atajo" id="t_ses" type="button">📋 Sesión y Ruleta</button>
+    <button class="atajo" id="t_sor" type="button">👑 Responsable y capitanes</button>
+    <button class="atajo" id="t_tie" type="button">⏳ Tiempo para bajar</button>
+    <button class="atajo" id="t_teo" type="button">📚 Teoría (días de lluvia)</button>
+    <button class="atajo" id="t_aula" type="button">🏃 EF en el aula (juegos)</button>
+    <button class="atajo" id="t_azu" type="button">🧪 Experimento del azúcar</button>
+    <button class="atajo" id="t_mal" type="button">⚡ Medidor del Maleficio</button>
+    <button class="atajo" id="t_sda" type="button">🎩 SA: El Maleficio</button>
+    <button class="atajo" id="t_copia" type="button" hidden>✍️ Copia del pichi</button>
+  </nav>
+
+  <!-- COEVALUACIÓN -->
+  <section id="v_coev">
+    <div class="coevTop">
+      <span class="contador" id="cCont">0 / 0</span>
+      <span class="aviso" id="cAviso">Cada alumno toca su nombre y da su ficha a un compañero.</span>
+      <button class="ghost" id="cTodos" type="button">👥 Puntos a toda la clase</button>
+      <button class="go" id="cCerrar" type="button">Cerrar sesión · Compi del día</button>
+      <div class="progreso"><i id="cProg" style="width:0%"></i></div>
+    </div>
+    <div class="alumnos" id="cAlumnos"></div>
+    <h2 class="sec">Fichas de hoy</h2>
+    <ul class="lista" id="cLista"></ul>
+  </section>
+
+  <!-- LA CLASE -->
+  <section id="v_clase" hidden>
+    <div class="fila"><span class="aviso" id="estado">Cargando…</span><button class="go" id="bTodos" type="button">👥 Toda la clase</button><button class="ghost" id="bAct" type="button">Actualizar</button></div>
+    <h2 class="sec">Alumnos</h2>
+    <div class="alumnos" id="aAlumnos"></div>
+  </section>
+
+  <!-- MERCADER -->
+  <section id="v_merc" hidden>
+    <div class="fila"><span class="aviso" id="mAviso"></span></div>
+    <div class="ofertas" id="ofertas">
+      <div class="oDia" id="oDia"></div>
+      <div class="oRel" id="oRel" hidden></div>
+      <div class="oBotones"><select id="oMin" aria-label="Minutos de la oferta relámpago"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option></select>
+        <button type="button" class="go" id="oLanzar">⚡ Oferta relámpago</button></div>
+    </div>
+    <h2 class="sec">Cartas de Educación Física</h2>
+    <div class="tienda" id="tienda"></div>
+    <h2 class="sec">🧾 Cartas compradas</h2>
+    <p class="aviso" style="margin-bottom:8px">Todas las cartas de esta clase, de la más nueva a la más antigua. «Usar» la gasta. Aurum Quintus da +5 al momento. Duplex/Triplex conviene usarlas <b>al final de la clase</b>, si ha ido bien: multiplican ×2/×3 todo lo que ha ganado ese día (y lo que gane después).</p>
+    <div class="compras" id="compras"></div>
+  </section>
+
+  <!-- BÓVEDA -->
+  <section id="v_bov" hidden>
+    <div class="bvTop">
+      <div class="cofre" id="bvCofre" aria-hidden="true"><div class="llenado" id="bvLlenado"></div><div class="monedaC">G</div></div>
+      <div class="bvInfo">
+        <div class="bvGrupo" id="bvGrupo">Bóveda</div>
+        <div class="bvSaldo"><b id="bvSaldo">0</b> galeones de la clase</div>
+        <div class="aviso">Se ganan con la autoevaluación de la clase y se gastan entre todos en recompensas.</div>
+      </div>
+    </div>
+    <h2 class="sec">Autoevaluación de la clase</h2>
+    <div class="aspectos" id="bvAspectos"></div>
+    <div class="fila" style="margin-top:12px">
+      <span class="aviso" id="bvMedia"></span>
+      <button class="ghost" id="bvRehacer" type="button" hidden>Anular y repetir</button>
+      <button class="go" id="bvGuardar" type="button">Guardar autoevaluación</button>
+    </div>
+    <h2 class="sec">Recompensas</h2>
+    <div id="bvRecompensas"></div>
+    <h2 class="sec">Movimientos</h2>
+    <ul class="lista" id="bvHist"></ul>
+    <div class="fila ajuste">
+      <span class="aviso">Ajustar galeones a mano (por ejemplo, los que ya tenía la clase):</span>
+      <input id="bvAjN" type="number" min="1" max="999" inputmode="numeric" placeholder="Nº" aria-label="Galeones">
+      <input id="bvAjM" type="text" maxlength="60" placeholder="Motivo (opcional)" aria-label="Motivo">
+      <button class="ghost" id="bvAjDar" type="button">Añadir</button>
+      <button class="ghost rojo" id="bvAjQuitar" type="button">Quitar</button>
+    </div>
+  </section>
+</div>
+<div class="modal" id="mCanje" role="dialog" aria-modal="true" aria-labelledby="bvCanjeTit" hidden>
+  <div class="caja peq">
+    <h3 id="bvCanjeTit">Canjear recompensa</h3>
+    <p id="bvCanjeTxt"></p>
+    <div class="fila" style="justify-content:flex-end">
+      <button class="ghost" type="button" data-cierra="mCanje">Cancelar</button>
+      <button class="go" id="bvCanjeSi" type="button">Sí, canjear</button>
+    </div>
+  </div>
+</div>
+
+<!-- dar ficha -->
+<div class="modal" id="mFicha" role="dialog" aria-modal="true" aria-labelledby="fTit" hidden>
+  <div class="caja">
+    <button class="cerrar" type="button" data-cierra="mFicha" aria-label="Cerrar">×</button>
+    <h3 id="fTit"></h3>
+    <div id="fPaso1">
+      <p class="aviso">Toca al compañero o compañera que se merece tu ficha.</p>
+      <div class="alumnos" id="fAlumnos"></div>
+    </div>
+    <div id="fPaso2" hidden>
+      <p class="aviso" id="fQuien"></p>
+      <div class="motivos" id="fMotivos"></div>
+      <div class="fila" style="margin-top:12px"><button class="ghost" id="fAtras" type="button">Cambiar compañero</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- compi del día -->
+<div class="modal" id="mCompi" role="dialog" aria-modal="true" aria-labelledby="kTit" hidden>
+  <div class="caja">
+    <button class="cerrar" type="button" data-cierra="mCompi" aria-label="Cerrar">×</button>
+    <h3 id="kTit">Compi del día</h3>
+    <div class="compi" id="kElige"></div>
+    <div class="alumnos" id="kAlumnos" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- toda la clase (pedido por Javi, 26/10/2026) -->
+<div class="modal" id="mTodos" role="dialog" aria-modal="true" aria-labelledby="tTit" hidden>
+  <div class="caja">
+    <button class="cerrar" type="button" data-cierra="mTodos" aria-label="Cerrar">×</button>
+    <h3 id="tTit">👥 Toda la clase</h3>
+    <p class="aviso" id="tAviso"></p>
+    <div class="todosFal" id="tFaltan"></div>
+    <h4>Puntos del profe para todos</h4>
+    <div class="motivos" id="tMotivos"></div>
+  </div>
+</div>
+
+<!-- perfil -->
+<div class="modal" id="mPerfil" role="dialog" aria-modal="true" aria-labelledby="pNom" hidden>
+  <div class="caja">
+    <button class="cerrar" type="button" data-cierra="mPerfil" aria-label="Cerrar">×</button>
+    <div class="perfilHead">
+      <div class="av" id="pAv"></div>
+      <div class="info">
+        <h3 id="pNom"></h3>
+        <div class="aviso" id="pNiv"></div>
+        <div class="barra"><i id="pBarra"></i></div>
+        <div class="nums" id="pNums"></div>
+        <div class="etiq" id="pSig"></div>
+      </div>
+    </div>
+    <h4>Logros</h4>
+    <div id="pLogros"></div>
+    <h4>Puntos del profe</h4>
+    <div class="motivos" id="pMotivos"></div>
+    <h4>Sus cartas</h4>
+    <div class="misCartas" id="pCartas"></div>
+    <h4>Últimos movimientos</h4>
+    <ul class="lista" id="pHist"></ul>
+  </div>
+</div>
+
+<!-- compra -->
+<div class="modal" id="mCompra" role="dialog" aria-modal="true" aria-labelledby="bTit" hidden>
+  <div class="caja peq">
+    <button class="cerrar" type="button" data-cierra="mCompra" aria-label="Cerrar">×</button>
+    <h3 id="bTit"></h3>
+    <label class="aviso" for="bAlumno">¿Quién la compra?</label>
+    <select id="bAlumno"></select>
+    <p class="aviso" id="bNota" style="margin-top:10px"></p>
+    <div class="fila" style="justify-content:flex-end;margin-top:10px">
+      <button class="ghost" type="button" data-cierra="mCompra">Cancelar</button>
+      <button class="go" id="bSi" type="button">Comprar</button>
+    </div>
+  </div>
+</div>
+
+<!-- revelar carta -->
+<div class="modal" id="mCarta" role="dialog" aria-modal="true" aria-label="Carta" hidden>
+  <div class="caja peq revelar">
+    <div class="flip" id="rFlip"><img class="dorso" src="../img/cartas-ef/ef-reverso.webp" alt=""><img class="frente" id="rImg" alt=""></div>
+    <p class="aviso" id="rTxt" style="text-align:center"></p>
+    <button class="go" type="button" data-cierra="mCarta">Cerrar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="../comun/javi.js"></script>
+<script>
+(window.JAVI ? JAVI.listo : function(f){ f(); })(function(){
+'use strict';
+/* ============================================================
+   CONFIGURACIÓN  (puedes tocar estos valores)
+   ============================================================ */
+var EF = {
+  /* las listas están en data/alumnos.json y en el panel del profe (apodos, nunca nombres reales) */
+  grupos: { '5ºA': [], '6ºA': [] },
+  chicas: [],
+  /* puntos de partida: todos empiezan en 0 */
+  inicio: { '5ºA': {}, '6ºA': {} },
+  /* mismo Formulario y Hoja que Javificación; los alumnos se guardan como «3ºA · Nombre» */
+  registro: {
+    formAction: 'https://docs.google.com/forms/d/e/1FAIpQLSfpTIv0C7Ev2R6tyH6uG0fzPKd9PvaO16K8jiGSaIhrcKkeSQ/formResponse',
+    entradas: { alumno:'entry.1643177071', accion:'entry.1324105340', cartaId:'entry.2081350872', tipo:'entry.1036866207', carta:'entry.704758731' },
+    csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTqvaJdKAq60j6XzXrRiIs6YXXZwQk0nAAY7cugwTGSM4auRpCBOjJVWdVKgjXmfSj6BWaZNOeik46V/pub?gid=1106512276&single=true&output=csv'
+  },
+  /* coevaluación: cada alumno da 1 ficha por sesión, que puede SUMAR (+1) o QUITAR (−1).
+     Nadie recibe más de «tope» fichas positivas ni más de «topeNeg» negativas al día.
+     Las cartas ×2/×3 solo multiplican lo que se gana, nunca lo que se quita. */
+  fichaValor: 1, tope: 3, topeNeg: 3, compiDia: 2,
+  motivosCoev: ['Juego limpio','Ayuda a compañeros','Esfuerzo','Anima al equipo','Buen compañero'],
+  motivosCoevNeg: ['No respeta las normas','Juego sucio','No coopera','Falta de respeto','No escucha'],
+  motivosProfe: [
+    { n:'Reto superado', g:1 }, { n:'Esfuerzo extra', g:1 },   /* ser responsable o capitán NO da puntos (Javi, 8/10) */
+    { n:'No respeta las normas', g:-1 }, { n:'No realiza el calentamiento', g:-1 }, { n:'Falta de juego limpio', g:-2 }
+  ],
+  /* niveles: puntos acumulados (las compras no bajan el nivel) */
+  niveles: [
+    { min:0,  n:'Muggle curioso',          f:'Muggle curiosa',           c:'#a8a08a' },
+    { min:2,  n:'Carta de Hogwarts',       f:'Carta de Hogwarts',        c:'#c9b27a' },
+    { min:3,  n:'Aprendiz de varita',      f:'Aprendiz de varita',       c:'#4cc46a' },
+    { min:5, n:'Alumno de primer año',    f:'Alumna de primer año',     c:'#2fe0c0' },
+    { min:8, n:'Explorador del castillo', f:'Exploradora del castillo', c:'#45c4e8' },
+    { min:11, n:'Experto en pociones',     f:'Experta en pociones',      c:'#6aa8ff' },
+    { min:14, n:'Prefecto',                f:'Prefecta',                 c:'#8a8cff' },
+    { min:18, n:'Duelista',                f:'Duelista',                 c:'#b07aff' },
+    { min:23, n:'Auror',                   f:'Auror',                    c:'#ee4a68' },
+    { min:28, n:'Profesor de Hogwarts',    f:'Profesora de Hogwarts',    c:'#ff8f2e' },
+    { min:33, n:'Miembro del Wizengamot',  f:'Miembro del Wizengamot',   c:'#f2c14e' },
+    { min:39, n:'Gran Hechicero',          f:'Gran Hechicera',           c:'#ffe066' },
+    { min:45, n:'Leyenda de Hogwarts',     f:'Leyenda de Hogwarts',      c:'#f6e7a4' }
+  ],
+  /* nombres de nivel de los otros mundos (mismos puntos que arriba). [chico, chica] */
+  nombresNivel: {
+    vengadores: [['Civil curioso','Civil curiosa'],['Recluta','Recluta'],['Cadete del Cuartel','Cadete del Cuartel'],['Aprendiz de héroe','Aprendiz de heroína'],
+      ['Agente en prácticas','Agente en prácticas'],['Agente de campo','Agente de campo'],['Guardián del barrio','Guardiana del barrio'],['Protector de la ciudad','Protectora de la ciudad'],
+      ['Héroe con capa','Heroína con capa'],['Capitán de escuadrón','Capitana de escuadrón'],['Defensor de la Tierra','Defensora de la Tierra'],['Héroe galáctico','Heroína galáctica'],
+      ['Leyenda del multiverso','Leyenda del multiverso']],
+    pokemon: [['Novato del pueblo','Novata del pueblo'],['Aprendiz de entrenador','Aprendiz de entrenadora'],['Entrenador con mochila','Entrenadora con mochila'],
+      ['Rastreador de hierba alta','Rastreadora de hierba alta'],['Entrenador de ruta','Entrenadora de ruta'],['Coleccionista de medallas','Coleccionista de medallas'],
+      ['Retador de gimnasio','Retadora de gimnasio'],['Experto en criaturas','Experta en criaturas'],['Líder de gimnasio','Líder de gimnasio'],['Aspirante a la Liga','Aspirante a la Liga'],
+      ['Finalista de la Liga','Finalista de la Liga'],['Campeón de la Liga','Campeona de la Liga'],['Maestro legendario','Maestra legendaria']]
+  },
+  /* cartas: existencias por grupo y trimestre según rareza */
+  existencias: { comun:2, especial:1, legendaria:1 },
+  diasMercader: [],   /* vacío = abierto todos los días; ej. [5] = solo viernes (0 domingo … 6 sábado) */
+  cartas: [
+    { id:1,  r:'comun',      n:'Ordo Primus',       e:'Corresponsable de la fila',               p:2 },
+    { id:2,  r:'comun',      n:'Melodia Motrix',    e:'Elige la música del calentamiento',       p:2 },
+    { id:3,  r:'comun',      n:'Dux Equipus',       e:'Capitán: elige su equipo',                p:3 },
+    { id:4,  r:'comun',      n:'Iterum Saltus',     e:'Segundo intento en una prueba',           p:3 },
+    { id:5,  r:'comun',      n:'Auxilium Magistri', e:'Ayudante del profe en la sesión',         p:2 },
+    { id:6,  r:'especial',   n:'Aurum Quintus',     e:'+5 galeones hoy',                         p:6, efecto:'oro5' },
+    { id:7,  r:'especial',   n:'Ludus Electus',     e:'Elige el juego final de la sesión',       p:4 },
+    { id:8,  r:'especial',   n:'Scutum Invictus',   e:'Inmunidad en un juego de pillar',         p:4 },
+    { id:9,  r:'especial',   n:'Gradus Ascendo',    e:'+1 en un ítem de su autoevaluación',      p:4 },
+    { id:10, r:'legendaria', n:'Duplex Aurum',      e:'Sus galeones valen ×2 durante una sesión',p:7, efecto:'x2' },
+    { id:11, r:'legendaria', n:'Triplex Aurum',     e:'Sus galeones valen ×3 durante una sesión',p:9, efecto:'x3' },
+    { id:12, r:'legendaria', n:'Tempus Liberum',    e:'30 minutos libres al final de la clase',  p:8 },
+    { id:13, r:'legendaria', n:'Magister Diei',     e:'¡Maestro por un día!',                    p:11 }
+  ]
+};
+var RAREZAS = { comun:'Común', especial:'Especial', legendaria:'Legendaria' };
+/* mundo del trimestre (Javificación): moneda y estilo. 4ºA no está aquí: vive siempre en Harry Potter. */
+var MON = 'galeones';
+var ESTILO = 'hp', NIVELES_HP = null;
+function ponerTema(){
+  if(!window.JAVI) return;
+  var t = JAVI.temaDe(grupo), w = JAVI.TEMAS[t];
+  document.documentElement.setAttribute('data-tema', t);
+  /* el apartado se llama como el mundo (26/10/2026): El Campo de Quidditch · El Cuartel de los Héroes · El Gimnasio de Entrenadores */
+  if(w && w.boveda) $('t_bov').textContent = '🏦 '+w.boveda;
+  if(w && w.ef){ var mk = document.querySelector('header.top .marca small'); if(mk) mk.textContent = w.efIc+' '+w.ef; document.title = w.ef+' · Javificación'; }
+  MON = w ? w.moneda : 'galeones';
+  /* niveles y personajes del mundo */
+  ESTILO = t;
+  if(!NIVELES_HP) NIVELES_HP = EF.niveles;
+  var nom = EF.nombresNivel[t];
+  EF.niveles = nom ? NIVELES_HP.map(function(x, i){ return { min:x.min, c:x.c, n:nom[i][0], f:nom[i][1] }; }) : NIVELES_HP;
+  G.niveles = EF.niveles;
+}
+function textoHuevo(){ return ESTILO==='vengadores' ? 'dentro de la cápsula' : 'dentro del huevo'; }
+function conMoneda(txt){ return String(txt).replace(/galeones/g, MON); }
+
+/* Las listas de alumnos y quién es chica se editan ahora en el PANEL DEL PROFE (Javificación ?profe → Alumnos).
+   Las de arriba solo se usan si no se puede leer data/alumnos.json. */
+EF.alias = {};
+EF.hogwarts = {};   /* clases cuyos puntos van a Hogwarts (4ºA): clave = nombre tal cual, sin «4ºA · » */
+(function(){
+  if(!window.JAVI) return;
+  /* las clases de EF de Javi: 3ºA, 3ºB, 4ºB y también 4ºA (que guarda sus puntos en Hogwarts) */
+  var gs = JAVI.grupos().filter(function(g){ var r = JAVI.grupo(g); return r && (r.sistema==='ef' || (r.asignaturas||[]).indexOf('EF')>=0); });
+  if(!gs.length) return;
+  var grupos = {}, chicas = [], pers = {};
+  gs.forEach(function(g){ var r = JAVI.grupo(g); grupos[g] = r.nombres; EF.alias[g] = r.alias || {}; if(r.sistema==='hogwarts') EF.hogwarts[g] = true;
+    r.chicas.forEach(function(n){ if(chicas.indexOf(n)<0) chicas.push(n); });
+    for(var k in r.personajes) pers[k] = r.personajes[k]; });
+  EF.grupos = grupos; EF.chicas = chicas; EF.personajes = pers;
+})();
+
+/* ---------- utilidades ---------- */
+function $(id){ return document.getElementById(id); }
+function normal(n){ return String(n||'').trim().toLowerCase(); }
+function numero(v){ var x = parseFloat(String(v||'').replace(',', '.')); return isFinite(x) ? Math.round(x) : 0; }
+function pad(n){ return n<10 ? '0'+n : ''+n; }
+function clave(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function hhmm(d){ return pad(d.getHours())+':'+pad(d.getMinutes()); }
+function rnd(){ try{ var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0]/4294967296; }catch(e){ return Math.random(); } }
+function xmur3(str){ var h=1779033703^str.length, i; for(i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=(h<<13)|(h>>>19); } return function(){ h=Math.imul(h^(h>>>16),2246822507); h=Math.imul(h^(h>>>13),3266489909); h^=h>>>16; return h>>>0; }; }
+function fechaFila(t){
+  var m = String(t||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m) return m[3]+'-'+pad(+m[2])+'-'+pad(+m[1]);
+  m = String(t||'').match(/(\d{4})-(\d{2})-(\d{2})/);
+  return m ? m[0] : '';
+}
+function inicioTrimestre(){
+  var d = new Date(), m = d.getMonth(), y = d.getFullYear();
+  if(m>=8) return y+'-09-01';
+  if(m<3) return y+'-01-01';
+  return y+'-04-01';
+}
+function leerCSV(texto){
+  var filas=[], fila=[], cur='', q=false, i, c;
+  for(i=0;i<texto.length;i++){
+    c=texto[i];
+    if(q){ if(c==='"'){ if(texto[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=c; }
+    else if(c==='"'){ q=true; }
+    else if(c===','){ fila.push(cur); cur=''; }
+    else if(c==='\n'||c==='\r'){ if(c==='\r'&&texto[i+1]==='\n') i++; fila.push(cur); cur=''; filas.push(fila); fila=[]; }
+    else cur+=c;
+  }
+  if(cur!==''||fila.length){ fila.push(cur); filas.push(fila); }
+  return filas;
+}
+var toastT = 0;
+function aviso(txt){ var el = $('toast'); el.textContent = txt; el.hidden = false; el.style.animation='none'; void el.offsetWidth; el.style.animation=''; clearTimeout(toastT); toastT = setTimeout(function(){ el.hidden = true; }, 4800); }
+(function(){ var g = $('grupos'); if(g) g.parentNode.insertBefore(JAVI.botonSonidoPuntos('sonPuntos'), g.nextSibling); })();
+function flotar(txt, neg, el){
+  var r = el ? el.getBoundingClientRect() : { left:innerWidth/2, top:innerHeight/2, width:0 };
+  var f = document.createElement('span'); f.className = 'flota'; f.textContent = txt; if(neg) f.style.color = 'var(--rojoT)';
+  f.style.left = (r.left + r.width/2)+'px'; f.style.top = (r.top + 20)+'px';
+  document.body.appendChild(f); setTimeout(function(){ f.remove(); }, 1300);
+  try{ var v = parseInt(String(txt).replace('−','-'), 10); if(v) JAVI.sonarPuntos(neg ? -Math.abs(v) : v); }catch(e){}   /* sonido al dar o quitar puntos */
+}
+
+/* ---------- compatibilidad con el dibujo de personajes de Javificación ---------- */
+var CONFIG = { alumnos: [] };
+var G = { chicas: EF.chicas, personajes: EF.personajes || {}, niveles: EF.niveles };
+
+/* ---------- personajes: chicos y chicas magos que evolucionan con el nivel ----------
+   Con puntuación negativa, el personaje está dentro de un huevo mágico.
+   Al subir de nivel crece y gana complementos:
+   cada nivel crece un poco y, cada dos niveles, gana un complemento: bufanda, varita,
+   sombrero e insignia, capa, libro de hechizos y, al final, aura y estrellas */
+var PIELES = ['#f7d5b8','#eab68f','#c98d62','#8d5a3b','#f2c7a2'];
+var PELOS  = ['#4a2c18','#22191a','#8a5226','#c98a3a','#e6c46c','#a83d22'];
+var ROPAS  = ['#3d6fb6','#c2496b','#3f9a6a','#d9862e','#7a5bc2','#2f8fa6'];
+var IRIS   = ['#6b4423','#3b6fb0','#3f8a4f','#8a6a2a'];
+var ESTILOS = { chica:['coletas','melena','moño'], chico:['corto','rizado','pincho'] };
+var COLOR_PELO = { 'moreno':'#2a1d17', 'castaño':'#6e4328', 'rubio':'#e3c26a', 'pelirrojo':'#b2462a' };
+var COLOR_PIEL = { 'clara':'#f7d5b8', 'media':'#e6b48c', 'morena':'#c48a5c', 'oscura':'#8d5a3b' };
+var OL = '#3a2620';
+function mezcla(a, b, t){
+  function h(x){ return [parseInt(x.substr(1,2),16), parseInt(x.substr(3,2),16), parseInt(x.substr(5,2),16)]; }
+  var A = h(a), B = h(b), r = '#';
+  for(var i=0;i<3;i++){ var v = Math.round(A[i]+(B[i]-A[i])*t); r += (v<16?'0':'')+v.toString(16); }
+  return r;
+}
+function aspectoDe(nombre){
+  var i = CONFIG.alumnos.indexOf(nombre); if(i<0) i = xmur3(nombre)() % 97;
+  var chica = (G.chicas||[]).indexOf(nombre) >= 0;
+  var a = { n:nombre, chica:chica,
+            pelo: ESTILOS[chica?'chica':'chico'][Math.floor(i/2) % 3],
+            colorPelo: PELOS[(i*5+1) % PELOS.length],
+            piel: PIELES[(i*3) % PIELES.length],
+            ropa: ROPAS[(i*7+2) % ROPAS.length],
+            ojos: IRIS[(i*3+1) % IRIS.length] };
+  var o = G.personajes && G.personajes[nombre];
+  if(o){
+    if(o.pelo) a.pelo = o.pelo;
+    if(typeof o.colorPelo === 'number') a.colorPelo = PELOS[o.colorPelo % PELOS.length];
+    else if(COLOR_PELO[normal(o.colorPelo)]) a.colorPelo = COLOR_PELO[normal(o.colorPelo)];
+    if(typeof o.piel === 'number') a.piel = PIELES[o.piel % PIELES.length];
+    else if(COLOR_PIEL[normal(o.piel)]) a.piel = COLOR_PIEL[normal(o.piel)];
+    a.gafas = !!o.gafas; a.mecha = !!o.mecha;
+    if(typeof o.ropa === 'number') a.ropa = ROPAS[o.ropa % ROPAS.length];
+  }
+  return a;
+}
+function estrella(x, y, r, f, extra){
+  var p = [], i, ang, rr;
+  for(i=0;i<10;i++){ ang = Math.PI/5*i - Math.PI/2; rr = i%2 ? r*.45 : r; p.push((x+Math.cos(ang)*rr).toFixed(1)+','+(y+Math.sin(ang)*rr).toFixed(1)); }
+  return '<polygon points="'+p.join(' ')+'" fill="'+f+'"'+(extra||'')+'/>';
+}
+var ESCALAS = [0.64, 0.71, 0.78, 0.85, 0.91, 0.97, 1.02];
+var UIDP = 0;
+/* criatura compañera de los entrenadores (diseño original de Javificación): crece con el nivel */
+function criatura(esc, evolucionada){
+  var t = 'translate(100 128) scale('+esc+') translate(-100 -128)';
+  var o = ' stroke="'+OL+'" stroke-width="1.5" stroke-linejoin="round"';
+  return '<g transform="'+t+'">'+
+    '<ellipse cx="100" cy="129" rx="13" ry="2.6" fill="rgba(0,0,0,.3)"/>'+
+    '<path d="M110 118 Q122 112 118 100 Q126 108 120 120 Q116 126 110 124Z" fill="#ffb347"'+o+'/>'+                      /* cola */
+    '<path d="M89 104 L84 86 L95 98Z" fill="#ffb347"'+o+'/><path d="M111 104 L116 86 L105 98Z" fill="#ffb347"'+o+'/>'+   /* orejas */
+    '<path d="M86.5 92 L88 97 M113.5 92 L112 97" stroke="#8a4b10" stroke-width="2.2"/>'+
+    '<ellipse cx="100" cy="114" rx="15" ry="14" fill="#ffb347"'+o+'/>'+
+    '<ellipse cx="100" cy="119" rx="8.5" ry="7.5" fill="#ffe2b0"/>'+
+    '<circle cx="94.5" cy="110" r="2.8" fill="#2b2230"/><circle cx="105.5" cy="110" r="2.8" fill="#2b2230"/>'+
+    '<circle cx="95.4" cy="109" r="1" fill="#fff"/><circle cx="106.4" cy="109" r="1" fill="#fff"/>'+
+    '<path d="M97 115 Q100 117.5 103 115" fill="none" stroke="#8a4b10" stroke-width="1.4" stroke-linecap="round"/>'+
+    '<ellipse cx="90" cy="114.5" rx="2.4" ry="1.6" fill="#ff7f97" opacity=".6"/><ellipse cx="110" cy="114.5" rx="2.4" ry="1.6" fill="#ff7f97" opacity=".6"/>'+
+    (evolucionada ? '<path d="M94 100 L97 92 L100 99 L103 92 L106 100Z" fill="#ffcb05"'+o+'/>' : '')+                 /* cresta al evolucionar */
+    '</g>';
+}
+function personajeSVG(a, lv, huevo){
+  var u = 'p'+(++UIDP), g = '', P = a.piel, H = a.colorPelo, R = a.ropa, Hd = mezcla(H,'#000000',.35), Hl = mezcla(H,'#ffffff',.35);
+  var st = ' stroke="'+OL+'" stroke-width="1.6" stroke-linejoin="round"';
+  var ini = '<svg viewBox="4 -22 112 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">';
+  var defs = '<defs>'+
+    '<radialGradient id="'+u+'s" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="'+mezcla(P,'#ffffff',.25)+'"/><stop offset="1" stop-color="'+mezcla(P,'#7a3b2e',.12)+'"/></radialGradient>'+
+    '<linearGradient id="'+u+'r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+mezcla(R,'#ffffff',.18)+'"/><stop offset="1" stop-color="'+mezcla(R,'#000000',.22)+'"/></linearGradient>'+
+    '<linearGradient id="'+u+'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3d8a"/><stop offset="1" stop-color="#271f52"/></linearGradient>'+
+    '<linearGradient id="'+u+'c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4fa8"/><stop offset="1" stop-color="#1c2766"/></linearGradient>'+
+    '<radialGradient id="'+u+'a"><stop offset="0" stop-color="#fff2c2" stop-opacity=".85"/><stop offset=".6" stop-color="#ffd76a" stop-opacity=".3"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>'+
+    '<radialGradient id="'+u+'b"><stop offset="0" stop-color="#d8f6ff" stop-opacity=".9"/><stop offset=".6" stop-color="#5fd0ff" stop-opacity=".35"/><stop offset="1" stop-color="#5fd0ff" stop-opacity="0"/></radialGradient>'+
+    '<radialGradient id="'+u+'e" cx="38%" cy="30%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9d6a6"/></radialGradient>'+
+    '</defs>';
+  if(huevo && ESTILO==='vengadores'){
+    /* cápsula de energía */
+    g += '<ellipse cx="60" cy="132" rx="30" ry="5" fill="rgba(0,0,0,.35)"/>'+
+         '<defs><linearGradient id="'+u+'v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fd0ff" stop-opacity=".55"/><stop offset=".5" stop-color="#d8f6ff" stop-opacity=".35"/><stop offset="1" stop-color="#3a8fe0" stop-opacity=".6"/></linearGradient></defs>'+
+         '<rect x="34" y="56" width="52" height="70" rx="24" fill="url(#'+u+'v)"'+st+'/>'+
+         '<path d="M62 66 L52 90 L60 90 L54 114 L70 84 L61 84 L68 66Z" fill="#fff6a8" stroke="#c79a00" stroke-width="1.4" stroke-linejoin="round"/>'+
+         '<rect x="31" y="50" width="58" height="11" rx="5" fill="#8e97ad"'+st+'/><rect x="31" y="122" width="58" height="11" rx="5" fill="#8e97ad"'+st+'/>'+
+         '<circle cx="40" cy="55.5" r="2" fill="#ff4a4a"/><circle cx="80" cy="127.5" r="2" fill="#5fd0ff"/>'+
+         '<ellipse cx="46" cy="76" rx="4" ry="12" fill="#fff" opacity=".45"/>';
+    return ini+defs+g+'</svg>';
+  }
+  if(huevo && ESTILO==='pokemon'){
+    /* huevo de criatura con manchas */
+    g += '<ellipse cx="60" cy="132" rx="30" ry="5" fill="rgba(0,0,0,.35)"/>'+
+         '<path d="M60 52 C80 52 90 82 90 102 C90 122 76 133 60 133 C44 133 30 122 30 102 C30 82 40 52 60 52Z" fill="url(#'+u+'e)"'+st+'/>'+
+         '<ellipse cx="48" cy="82" rx="7" ry="5" fill="#7cc576"/><ellipse cx="74" cy="96" rx="9" ry="6" fill="#4fb6f5"/><ellipse cx="52" cy="116" rx="8" ry="5" fill="#7cc576"/><ellipse cx="73" cy="70" rx="4.5" ry="3.5" fill="#4fb6f5"/>'+
+         '<ellipse cx="50" cy="68" rx="6" ry="10" fill="#fff" opacity=".6" transform="rotate(-20 50 68)"/>';
+    return ini+defs+g+'</svg>';
+  }
+  if(huevo){
+    g += '<ellipse cx="60" cy="132" rx="30" ry="5" fill="rgba(0,0,0,.35)"/>'+
+         '<path d="M60 52 C80 52 90 82 90 102 C90 122 76 133 60 133 C44 133 30 122 30 102 C30 82 40 52 60 52Z" fill="url(#'+u+'e)"'+st+'/>'+
+         estrella(47, 80, 6, R)+estrella(73, 116, 7, R)+estrella(75, 78, 4.5, R)+estrella(46, 118, 4, R)+
+         '<path d="M31 98 l7 7 l7 -8 l7 8 l7 -8 l7 8 l7 -8 l7 8 l7 -7" fill="none" stroke="'+OL+'" stroke-width="2.2" stroke-linejoin="round"/>'+
+         '<ellipse cx="50" cy="68" rx="6" ry="10" fill="#fff" opacity=".6" transform="rotate(-20 50 68)"/>';
+    return ini+defs+g+'</svg>';
+  }
+  var tot = Math.max(1, (G.niveles||[]).length-1), idx = Math.max(0, Math.min(tot, lv));
+  /* complementos: uno nuevo en cada nivel (decisión de Javi): Nv2 bufanda · Nv3 varita · Nv4 sombrero · Nv5 insignia · Nv6 capa · Nv7 libro · Nv8+ aura y estrellas */
+  var cmp = Math.min(7, idx); lv = cmp<=3 ? cmp : cmp-1;
+  var s = 0.64 + 0.38*idx/tot;                 /* y crece un poco en cada nivel */
+  var HP = ESTILO==='hp' || !ESTILO, HE = ESTILO==='vengadores', PK = ESTILO==='pokemon';
+  var TRAJE = mezcla(R,'#000000',.15), TRAJEOSC = mezcla(R,'#000000',.45), CHAQ = '#2a75bb';
+  g += '<g transform="translate(60 132) scale('+s+') translate(-60 -132)">';
+  if(lv>=6) g += HE ? '<circle cx="60" cy="72" r="64" fill="url(#'+u+'b)"/>'
+                    : '<circle cx="60" cy="72" r="64" fill="url(#'+u+'a)"/>';
+  g += '<ellipse cx="60" cy="132" rx="28" ry="5" fill="rgba(0,0,0,.35)"/>';
+  if(HP && lv>=4) g += '<path d="M36 84 Q60 76 84 84 L100 128 Q60 136 20 128Z" fill="url(#'+u+'c)"'+st+'/>'+
+                 '<path d="M36 84 Q60 76 84 84 L86 90 Q60 82 34 90Z" fill="#c9a34a"/>';
+  if(HE && lv>=4) g += '<path d="M38 82 Q60 76 82 82 L100 130 Q80 124 60 132 Q40 124 20 130Z" fill="#c8313a"'+st+'/>'+
+                 '<path d="M46 96 L40 126 M74 96 L80 126" stroke="#8f1f27" stroke-width="2"/>';
+  if(PK && lv>=3) g += '<rect x="35" y="80" width="50" height="30" rx="8" fill="#2f8f5b"'+st+'/><rect x="38" y="99" width="12" height="9" rx="3" fill="#3fae70"'+st+'/>';
+  /* pelo largo por detrás */
+  if(a.pelo==='melena') g += '<path d="M31 48 Q26 96 40 104 L80 104 Q94 96 89 48Z" fill="'+Hd+'"'+st+'/>';
+  if(a.pelo==='cola') g += '<path d="M84 40 Q108 46 104 74 Q101 92 92 90 Q99 72 86 54Z" fill="'+H+'"'+st+'/><circle cx="87" cy="46" r="4" fill="'+R+'"'+st+'/>';   /* una sola cola */
+  if(a.pelo==='coletas') g += '<path d="M30 54 Q16 62 20 82 Q24 92 30 88 Q26 74 34 62Z" fill="'+H+'"'+st+'/><path d="M90 54 Q104 62 100 82 Q96 92 90 88 Q94 74 86 62Z" fill="'+H+'"'+st+'/>'+
+                            '<circle cx="31" cy="56" r="4" fill="'+R+'"'+st+'/><circle cx="89" cy="56" r="4" fill="'+R+'"'+st+'/>';
+  if(a.pelo==='moño') g += '<circle cx="60" cy="16" r="11" fill="'+H+'"'+st+'/><path d="M54 12 Q60 8 66 12" fill="none" stroke="'+Hl+'" stroke-width="2" stroke-linecap="round"/>';
+  /* piernas, calcetines y zapatos */
+  g += '<rect x="50" y="108" width="8.5" height="20" rx="3" fill="'+P+'"'+st+'/><rect x="61.5" y="108" width="8.5" height="20" rx="3" fill="'+P+'"'+st+'/>'+
+       (HE ? '<rect x="50" y="108" width="8.5" height="20" rx="3" fill="'+TRAJE+'"'+st+'/><rect x="61.5" y="108" width="8.5" height="20" rx="3" fill="'+TRAJE+'"'+st+'/>'+
+         '<rect x="49.5" y="115" width="9.5" height="10" rx="2" fill="#c8313a"'+st+'/><rect x="61" y="115" width="9.5" height="10" rx="2" fill="#c8313a"'+st+'/>'
+       : '<rect x="50" y="118" width="8.5" height="7" fill="#f4f0e6"/><rect x="61.5" y="118" width="8.5" height="7" fill="#f4f0e6"/>')+
+       '<path d="M46 129 Q46 123 54 123 Q60 124 60 129 Q53 132 46 129Z" fill="'+(HE ? '#c8313a' : PK ? '#d94141' : '#2b2230')+'"'+st+'/><path d="M60 129 Q60 124 66 123 Q74 123 74 129 Q67 132 60 129Z" fill="'+(HE ? '#c8313a' : PK ? '#d94141' : '#2b2230')+'"'+st+'/>'+
+       (PK ? '<path d="M47 128 Q53 130 59 128 M61 128 Q67 130 73 128" stroke="#fff" stroke-width="1.6" fill="none"/>' : '')+
+       '<path d="M49 126 Q52 124.5 55 125" fill="none" stroke="#6b6080" stroke-width="1.4" stroke-linecap="round"/><path d="M65 125 Q68 124.5 71 126" fill="none" stroke="#6b6080" stroke-width="1.4" stroke-linecap="round"/>';
+  /* falda o pantalón */
+  var FALDA = HE ? TRAJEOSC : PK ? '#2f5fa3' : '#3b3550';
+  if(a.chica) g += '<path d="M42 100 L78 100 L85 116 Q60 121 35 116Z" fill="'+FALDA+'"'+st+'/>'+(HP ? '<path d="M50 101 L47 117 M60 101 L60 119 M70 101 L73 117" stroke="#2a2440" stroke-width="1.2"/>' : '');
+  else g += '<path d="M43 100 H77 L78 114 H62.5 L60 106 L57.5 114 H42Z" fill="'+FALDA+'"'+st+'/>';
+  /* brazos */
+  g += '<path d="M45 86 Q34 92 33 104" fill="none" stroke="'+OL+'" stroke-width="11" stroke-linecap="round"/><path d="M45 86 Q34 92 33 104" fill="none" stroke="url(#'+u+'r)" stroke-width="8" stroke-linecap="round"/>'+
+       '<path d="M75 86 Q86 92 87 104" fill="none" stroke="'+OL+'" stroke-width="11" stroke-linecap="round"/><path d="M75 86 Q86 92 87 104" fill="none" stroke="url(#'+u+'r)" stroke-width="8" stroke-linecap="round"/>'+
+       '<circle cx="33" cy="106" r="5" fill="'+P+'"'+st+'/><circle cx="87" cy="106" r="5" fill="'+P+'"'+st+'/>';
+  if(PK && lv>=4) g += '<path d="M45 86 Q34 92 33.5 101" fill="none" stroke="'+CHAQ+'" stroke-width="8.4" stroke-linecap="round"/><path d="M75 86 Q86 92 86.5 101" fill="none" stroke="'+CHAQ+'" stroke-width="8.4" stroke-linecap="round"/>'+
+                      '<path d="M29.5 99 h8 M82.5 99 h8" stroke="#ffcb05" stroke-width="2.4"/>';
+  if(HE && lv>=2) g += '<rect x="28" y="95" width="11" height="7" rx="2" fill="#f5c518"'+st+'/><rect x="81" y="95" width="11" height="7" rx="2" fill="#f5c518"'+st+'/>';
+  /* cuerpo: camisa con cuello y jersey */
+  if(HE){
+    /* traje de héroe con cinturón */
+    g += '<path d="M44 84 Q60 79 76 84 L79 104 Q60 108 41 104Z" fill="url(#'+u+'r)"'+st+'/>'+
+         '<path d="M48 83 Q60 90 72 83" fill="none" stroke="'+TRAJEOSC+'" stroke-width="2"/>'+
+         '<rect x="41.5" y="99" width="37" height="5.5" rx="1.5" fill="#f5c518"'+st+'/><rect x="56.5" y="98.2" width="7" height="7" rx="1.2" fill="#c79a00"'+st+'/>';
+  } else if(PK){
+    /* camiseta con una franja */
+    g += '<path d="M44 84 Q60 79 76 84 L79 104 Q60 108 41 104Z" fill="url(#'+u+'r)"'+st+'/>'+
+         '<path d="M43 93 Q60 96 77 93 L77.6 97 Q60 100 42.4 97Z" fill="#fff" opacity=".85"/>'+
+         '<path d="M53 82.5 Q60 87 67 82.5" fill="none" stroke="'+OL+'" stroke-width="1.4"/>';
+  } else {
+    g += '<path d="M44 84 Q60 79 76 84 L79 104 Q60 108 41 104Z" fill="url(#'+u+'r)"'+st+'/>'+
+       '<path d="M52 82 L60 92 L68 82 Z" fill="#f7f3ea"'+st+'/><path d="M58 88 L60 98 L62 88 Z" fill="#7a2030"/>';
+  }
+  /* Pokémon: chaqueta de la Liga, tirantes de la mochila y cinturón de medallas */
+  if(PK && lv>=4) g += '<path d="M44 84 Q51 81 55 82.5 L54 106 Q47 106 41 104Z" fill="'+CHAQ+'"'+st+'/><path d="M76 84 Q69 81 65 82.5 L66 106 Q73 106 79 104Z" fill="'+CHAQ+'"'+st+'/>'+
+                      '<path d="M55 83 L54 106 M65 83 L66 106" stroke="#ffcb05" stroke-width="2"/>';
+  if(PK && lv>=3) g += '<path d="M47 83 L45 104 M73 83 L75 104" stroke="#1f6b43" stroke-width="3.4" stroke-linecap="round"/>';
+  if(PK && lv>=5){
+    g += '<rect x="41.5" y="100" width="37" height="5" rx="1.5" fill="#3b3550"'+st+'/>';
+    ['#ffcb05','#e8504a','#4fb6f5','#7cc576','#b07aff'].forEach(function(c, i){ g += '<circle cx="'+(46+i*7)+'" cy="102.5" r="2.4" fill="'+c+'" stroke="'+OL+'" stroke-width=".8"/>'; });
+  }
+  /* trenzas por delante de los hombros */
+  if(a.pelo==='trenzas'){
+    [[30,1],[90,-1]].forEach(function(t){
+      var x = t[0], d = t[1];
+      for(var k=0;k<5;k++){ var y = 62+k*8.5, xx = x + d*(k*0.6); g += '<ellipse cx="'+xx.toFixed(1)+'" cy="'+y+'" rx="5.6" ry="5.4" fill="'+(k%2?Hd:H)+'"'+st+'/>'; }
+      var xf = x + d*3; g += '<rect x="'+(xf-4)+'" y="101" width="8" height="4" rx="1.5" fill="'+R+'"'+st+'/>'+
+           '<path d="M'+(xf-3)+' 105 Q'+xf+' 113 '+(xf+3)+' 105Z" fill="'+H+'"'+st+'/>';
+    });
+  }
+  /* cabeza */
+  g += '<path d="M52 76 Q60 84 68 76 L68 82 Q60 86 52 82Z" fill="'+mezcla(P,'#7a3b2e',.25)+'"/>'+
+       '<ellipse cx="31.5" cy="54" rx="5" ry="6" fill="'+P+'"'+st+'/><ellipse cx="88.5" cy="54" rx="5" ry="6" fill="'+P+'"'+st+'/>'+
+       '<circle cx="60" cy="50" r="29" fill="url(#'+u+'s)"'+st+'/>';
+  /* pelo por delante */
+  if(a.pelo==='corto') g += '<path d="M31 52 Q28 20 60 20 Q92 20 89 52 Q86 38 76 35 Q70 41 62 36 Q52 42 44 37 Q35 41 31 52Z" fill="'+H+'"'+st+'/>'+
+                            '<path d="M44 27 Q56 22 70 26" fill="none" stroke="'+Hl+'" stroke-width="2.4" stroke-linecap="round"/>';
+  else if(a.pelo==='rizado') g += '<g'+st+' fill="'+H+'"><circle cx="38" cy="38" r="9"/><circle cx="34" cy="49" r="6.5"/><circle cx="86" cy="49" r="6.5"/><circle cx="82" cy="37" r="9"/>'+
+                                '<circle cx="49" cy="29" r="10"/><circle cx="71" cy="28" r="10"/><circle cx="60" cy="25" r="10"/></g>'+
+                                '<path d="M52 24 Q58 20 64 22" fill="none" stroke="'+Hl+'" stroke-width="2.2" stroke-linecap="round"/>';
+  else if(a.pelo==='pincho') g += '<path d="M31 50 L33 30 L40 35 L43 19 L51 30 L60 14 L68 30 L77 19 L80 35 L87 30 L89 50 Q80 36 60 37 Q40 36 31 50Z" fill="'+H+'"'+st+'/>'+
+                                '<path d="M50 28 L54 33 M64 24 L66 31" stroke="'+Hl+'" stroke-width="2" stroke-linecap="round"/>';
+  else g += '<path d="M30 56 Q26 20 60 20 Q94 20 90 56 Q86 40 76 35 Q66 46 48 38 Q36 42 30 56Z" fill="'+H+'"'+st+'/>'+
+            '<path d="M42 28 Q54 22 68 25" fill="none" stroke="'+Hl+'" stroke-width="2.4" stroke-linecap="round"/>';
+  /* antifaz de héroe (los ojos se ven por encima) */
+  if(HE && lv>=1) g += '<path d="M33 49 Q46 41 60 47 Q74 41 87 49 Q86 60 72 61 Q64 61 60 56 Q56 61 48 61 Q34 60 33 49Z" fill="'+TRAJEOSC+'"'+st+'/>'+
+                       '<path d="M33 49 L26 45 M87 49 L94 45" stroke="'+TRAJEOSC+'" stroke-width="2.4" stroke-linecap="round"/>';
+  /* cara */
+  [[49,1],[71,-1]].forEach(function(e){
+    var x = e[0];
+    g += '<path d="M'+(x-6)+' '+(43+e[1]*0)+' Q'+x+' 39.5 '+(x+6)+' 43" fill="none" stroke="'+Hd+'" stroke-width="2.2" stroke-linecap="round"/>'+
+         '<ellipse cx="'+x+'" cy="53" rx="6" ry="7" fill="#fff"'+st+'/>'+
+         '<ellipse cx="'+x+'" cy="54" rx="4.4" ry="5.2" fill="'+a.ojos+'"/>'+
+         '<circle cx="'+x+'" cy="54.5" r="2.4" fill="#120c10"/>'+
+         '<circle cx="'+(x+1.8)+'" cy="51.6" r="1.6" fill="#fff"/><circle cx="'+(x-1.6)+'" cy="56.6" r=".8" fill="#fff"/>';
+    if(a.chica) g += '<path d="M'+(x-6)+' 50 l-2.5 -2 M'+(x-4.5)+' 47.8 l-1.6 -2.4" stroke="'+OL+'" stroke-width="1.4" stroke-linecap="round"/>';
+  });
+  g += '<ellipse cx="42" cy="63" rx="5" ry="3" fill="#ff7f97" opacity=".45"/><ellipse cx="78" cy="63" rx="5" ry="3" fill="#ff7f97" opacity=".45"/>'+
+       '<path d="M58.5 60 Q60 62 61.5 60" fill="none" stroke="'+mezcla(P,'#7a3b2e',.45)+'" stroke-width="1.5" stroke-linecap="round"/>'+
+       '<path d="M53 65 Q60 66.5 67 65 Q66 73 60 73 Q54 73 53 65Z" fill="#8a2a33"'+st+'/><path d="M56 70.5 Q60 68 64 70.5 Q62 72.6 60 72.6 Q58 72.6 56 70.5Z" fill="#ff8a8a"/>'+
+       '<path d="M54.5 65.6 Q60 67 65.5 65.6 L65 67.4 Q60 68.4 55 67.4Z" fill="#fff"/>';
+  if(a.mecha) g += '<path d="M51 22 Q58 26 55 37 Q55 43 63 42 Q69 33 64 21Z" fill="#f4f0e6" stroke="'+OL+'" stroke-width="1.2" stroke-linejoin="round"/>';
+  if(a.gafas) g += '<g fill="rgba(200,230,255,.18)" stroke="#2b2230" stroke-width="2.2"><rect x="40.5" y="45.5" width="17" height="14" rx="4.5"/><rect x="62.5" y="45.5" width="17" height="14" rx="4.5"/></g>'+
+                   '<path d="M57.5 51 Q60 49 62.5 51 M40.5 50 L33 48 M79.5 50 L87 48" fill="none" stroke="#2b2230" stroke-width="2"/>';
+  /* complementos de cada mundo */
+  if(HE){
+    if(lv>=3 && cmp>=4) g += estrella(60, 91, 6.5, '#f5c518', st);                                         /* insignia */
+    if(lv>=5) g += '<circle cx="24" cy="104" r="14" fill="#8e97ad"'+st+'/><circle cx="24" cy="104" r="10.5" fill="#5a6380"/>'+
+                   estrella(24, 104, 7, '#f5c518', st)+'<circle cx="33" cy="106" r="5" fill="'+P+'"'+st+'/>';   /* escudo redondo */
+    if(lv>=6) g += '<path d="M14 30 L20 40 L16 40 L22 52" fill="none" stroke="#5fd0ff" stroke-width="2.4" stroke-linejoin="round"/>'+
+                   '<path d="M104 26 L98 38 L103 38 L97 50" fill="none" stroke="#5fd0ff" stroke-width="2.4" stroke-linejoin="round"/>'+
+                   estrella(16, 70, 3.4, '#d8f6ff')+estrella(106, 62, 3, '#d8f6ff');
+    g += '</g>';
+    return ini+defs+g+'</svg>';
+  }
+  if(PK){
+    if(lv>=1){                                                                                 /* gorra */
+      g += '<path d="M30 42 Q30 14 60 14 Q90 14 90 42 Q60 35 30 42Z" fill="#2a75bb"'+st+'/>'+
+           '<path d="M45 18 Q60 13 75 18 L72 36 Q60 33 48 36Z" fill="#fff"'+st+'/>'+
+           estrella(60, 26, 5, '#ffcb05', st)+
+           '<path d="M30 42 Q60 35 90 42 Q92 48 84 49 Q60 43 36 49 Q28 48 30 42Z" fill="#1f5aa0"'+st+'/>';
+    }
+    if(lv>=2) g += criatura(lv>=6 ? 1 : lv>=4 ? .82 : .64, lv>=6);                              /* criatura compañera */
+    if(lv>=6) g += estrella(18, 24, 5, '#ffcb05', st)+estrella(104, 30, 4.4, '#ffcb05', st)+estrella(12, 62, 3.2, '#fff6cf');
+    g += '</g>';
+    return ini+defs+g+'</svg>';
+  }
+  if(lv>=1) g += '<path d="M42 79 Q60 89 78 79 L79 87 Q60 97 41 87Z" fill="#c9a34a"'+st+'/>'+
+                 '<path d="M48 82.5 L48 90.5 M56 85 L56 93 M64 85 L64 93 M72 82.5 L72 90.5" stroke="'+R+'" stroke-width="2.6"/>'+
+                 '<path d="M64 88 L74 88 L76 110 L66 110Z" fill="#c9a34a"'+st+'/><path d="M65 95 L75 95 M65.6 102 L75.6 102" stroke="'+R+'" stroke-width="2.6"/>'+
+                 '<path d="M66 110 L67 114 M70 110 L71 114 M74 110 L75 114" stroke="#c9a34a" stroke-width="1.6" stroke-linecap="round"/>';
+  if(lv>=2) g += '<path d="M88 104 L108 72" stroke="'+OL+'" stroke-width="5.4" stroke-linecap="round"/><path d="M88 104 L108 72" stroke="#7a4b26" stroke-width="3.4" stroke-linecap="round"/>'+
+                 '<path d="M90 100.5 L94 94" stroke="#a8763f" stroke-width="3.6" stroke-linecap="round"/>'+
+                 '<circle cx="109" cy="70" r="'+(lv>=6?9:6)+'" fill="#ffe9a6" opacity=".35"/>'+estrella(109, 70, lv>=6 ? 7 : 5, '#fff3c4', st)+
+                 '<circle cx="87" cy="106" r="5" fill="'+P+'"'+st+'/>';
+  if(lv>=3) g += (cmp>=4 ? '<path d="M53 92 h9 v5 q0 5 -4.5 7 q-4.5 -2 -4.5 -7z" fill="#e8c872"'+st+'/><path d="M57.5 95 v6" stroke="#8a6a1e" stroke-width="1.4"/>' : '')+   /* insignia en Nv5; el sombrero ya en Nv4 */
+                 '<g transform="translate(0 -6)"><path d="M36 34 Q48 6 62 -12 Q70 -18 78 -10 Q72 -10 70 -4 Q74 16 84 34Z" fill="url(#'+u+'h)"'+st+'/>'+
+                 '<path d="M38 30 Q60 36 82 30 L83 35 Q60 41 37 35Z" fill="#c9a34a"'+st+'/><rect x="56" y="31" width="8" height="7" rx="1.2" fill="none" stroke="#7a5a1a" stroke-width="1.6"/>'+
+                 '<path d="M26 36 Q60 46 94 36 Q96 41 90 43 Q60 51 30 43 Q24 41 26 36Z" fill="#2b2250"'+st+'/>'+
+                 (lv>=5 ? estrella(52, 16, 3.6, '#ffe9a6')+estrella(66, 6, 3, '#ffe9a6')+estrella(70, 22, 2.6, '#ffe9a6') : '')+'</g>';
+  if(lv>=5) g += '<g transform="rotate(-8 26 100)"><rect x="16" y="90" width="18" height="22" rx="2.5" fill="#8f2b2b"'+st+'/><rect x="31" y="91.5" width="3" height="19" fill="#f2e6c4"/>'+
+                 '<path d="M20 97 h10 M20 101 h8" stroke="#e8c872" stroke-width="1.6"/>'+estrella(25, 106, 3, '#e8c872')+'</g>'+
+                 '<circle cx="33" cy="106" r="5" fill="'+P+'"'+st+'/>';
+  if(lv>=6) g += estrella(20, 22, 6, '#ffe9a6', st)+estrella(102, 28, 5, '#ffe9a6', st)+estrella(13, 60, 3.6, '#fff6cf')+estrella(106, 50, 3, '#fff6cf');
+  if(window.JAVI && JAVI.disfrazSVG) g += JAVI.disfrazSVG(a, st);   /* 🎃 disfraz de Halloween (solo ese día) */
+  g += '</g>';
+  return ini+defs+g+'</svg>';
+}
+
+
+/* ---------- datos (Hoja de Google + movimientos aún no publicados) ---------- */
+var grupo = '6ºA';
+try{ var gq = new URLSearchParams(location.search).get('grupo'); if(gq && EF.grupos[gq.replace('o','º')]) grupo = gq.replace('o','º'); }catch(e){}
+try{ var gl = localStorage.getItem('ef-grupo'); if(gl && EF.grupos[gl]) grupo = gl; }catch(e){}
+var filas = [], cargado = false, horaCarga = null;
+var CLAVE_PEND = 'jef-'+(window.JAVI && JAVI.PRUEBA ? 'prueba-' : '')+'ef-pendientes', pendientes = [];   /* sin código (demostración) no se mezcla con lo de verdad */
+try{ pendientes = JSON.parse(localStorage.getItem(CLAVE_PEND)||'[]') || []; }catch(e){ pendientes = []; }
+function guardarPend(){ try{ localStorage.setItem(CLAVE_PEND, JSON.stringify(pendientes)); }catch(e){} }
+function idMov(){ return '#g'+Date.now().toString(36)+Math.floor(rnd()*1e8).toString(36); }
+function esHog(){ return !!EF.hogwarts[grupo]; }
+function clv(nombre){ return esHog() ? nombre : grupo+' · '+nombre; }
+function enviarForm(d){
+  if(window.JAVI && JAVI.PRUEBA){ console.info('[modo prueba] no se envía', d); return; }
+  var e = EF.registro.entradas, body = new URLSearchParams();
+  body.set(e.alumno, d.alumno); body.set(e.accion, d.accion); body.set(e.cartaId, d.cartaId); body.set(e.tipo, d.tipo||''); body.set(e.carta, d.carta||'');
+  fetch(EF.registro.formAction, { method:'POST', mode:'no-cors', body:body }).catch(function(){});
+}
+/* mov: {alumno(clave completa), accion, n, motivo, extra} */
+function registrar(alumnoClave, accion, n, motivo, extra, cartaId){
+  var foto = null; if(/^galeon/i.test(accion) && n>0) try{ foto = JAVI.fotoLogros(grupo); }catch(e){}   /* logros: para avisar de los nuevos */
+  var p = { id:idMov(), alumno:alumnoClave, accion:accion, n:n, motivo:motivo||'', extra:extra||'', cartaId:cartaId||'', t:Date.now() };
+  pendientes.push(p); guardarPend();
+  if(esHog()){   /* que se vea ya también en Hogwarts */
+    var kh = (window.JAVI && JAVI.PRUEBA ? 'prueba-' : '')+'gringotts-pendientes', lh = [];
+    try{ lh = JSON.parse(localStorage.getItem(kh)||'[]') || []; }catch(e){ lh = []; }
+    lh.push(p); try{ localStorage.setItem(kh, JSON.stringify(lh)); }catch(e){}
+  }
+  enviarForm({ alumno:alumnoClave, accion:accion, cartaId: cartaId ? String(cartaId) : String(n), tipo:p.motivo, carta:p.id+(extra?' · '+extra:'') });
+  if(foto) try{ JAVI.anunciarLogros(JAVI.logrosNuevos(grupo, foto)); }catch(e){}
+  return p;
+}
+/* todas las filas como movimientos homogéneos */
+function movimientos(){
+  var out = [], vistos = {};
+  filas.forEach(function(f){
+    var m = String(f[5]||'').match(/#g[a-z0-9]+/), id = m ? m[0] : '';
+    if(id) vistos[id] = 1;
+    out.push({ id:id, alumno:f[1]||'', accion:normal(f[2]), n:numero(f[3]), cartaId:String(f[3]||'').trim(), motivo:f[4]||'', extra:String(f[5]||''), dia:fechaFila(f[0]), t:f[0] });
+  });
+  pendientes.forEach(function(p){
+    if(vistos[p.id]) return;
+    out.push({ id:p.id, alumno:p.alumno, accion:normal(p.accion), n:p.n, cartaId:String(p.cartaId||p.n), motivo:p.motivo, extra:p.id+(p.extra?' · '+p.extra:''), dia:clave(new Date(p.t)), t:hhmm(new Date(p.t)), nuevo:true });
+  });
+  return out;
+}
+function delGrupo(){
+  if(esHog()){   /* 4ºA: filas con el nombre tal cual */
+    var set = {}; (EF.grupos[grupo]||[]).forEach(function(n){ set[normal(n)] = 1; }); for(var k in (EF.alias[grupo]||{})) set[k] = 1;
+    return movimientos().filter(function(m){ var a = normal(m.alumno); return a.indexOf(' · ')<0 && set[a]; });
+  }
+  var pre = normal(grupo+' · '); return movimientos().filter(function(m){ return normal(m.alumno).indexOf(pre)===0; });
+}
+function nombreDe(m){
+  var n = esHog() ? String(m.alumno).trim() : String(m.alumno).split(' · ').slice(1).join(' · ').trim(), al = EF.alias[grupo] || {};
+  return al[normal(n)] || n;
+}
+function limpiarPend(){
+  var v = {}; filas.forEach(function(f){ var m = String(f[5]||'').match(/#g[a-z0-9]+/); if(m) v[m[0]] = 1; });
+  var ahora = Date.now(); pendientes = pendientes.filter(function(p){ return !v[p.id] && (ahora-p.t) < 36*3600*1000; }); guardarPend();
+}
+function cargar(){
+  $('estado').textContent = cargado ? 'Actualizando…' : 'Cargando…';
+  return fetch(EF.registro.csvUrl, { cache:'no-store' }).then(function(r){ return r.text(); }).then(function(t){
+    filas = leerCSV(t).slice(1); cargado = true; horaCarga = new Date(); limpiarPend(); pintarTodo();
+  }).catch(function(){ $('estado').textContent = 'No se ha podido leer la Hoja. Comprueba la conexión y pulsa «Actualizar».'; pintarTodo(); });
+}
+
+/* ---------- cuentas ---------- */
+function anulados(ms){ var a = {}; ms.forEach(function(m){ var k = String(m.extra).match(/anula (#g[a-z0-9]+)/); if(k) a[k[1]] = 1; }); return a; }
+function cuentas(){
+  var out = {}, ms = delGrupo();
+  var ini = {}, al = EF.alias[grupo] || {}, i0 = EF.inicio[grupo] || {};
+  Object.keys(i0).forEach(function(n){ ini[al[normal(n)] || n] = i0[n]; });   /* también con nombres cambiados */
+  CONFIG.alumnos.forEach(function(n){ out[n] = { acum:numero(ini[n]), gast:0 }; });
+  ms.forEach(function(m){
+    var nm = nombreDe(m); if(!out[nm]) return;
+    if(m.accion.indexOf('galeon')===0) out[nm].acum += m.n;
+    else if(m.accion.indexOf('compra')===0) out[nm].gast += m.n;
+  });
+  Object.keys(out).forEach(function(k){ out[k].saldo = out[k].acum - out[k].gast; });
+  return out;
+}
+function nivelDe(acum){
+  var nv = EF.niveles, i, r = { i:0, n:'', f:'', c:'#a8a08a', min:0, sig:null };
+  for(i=0;i<nv.length;i++){ if(acum>=nv[i].min) r = { i:i, n:nv[i].n, f:nv[i].f, c:nv[i].c, min:nv[i].min, sig:nv[i+1]||null }; }
+  return r;
+}
+function esChica(n){ return EF.chicas.indexOf(n)>=0; }
+function nomNivel(n, nv){ return esChica(n) ? nv.f : nv.n; }
+function avatar(n, cs){ var c = (cs||cuentas())[n]; return personajeSVG(aspectoDe(n), nivelDe(c.acum).i, c.acum<0); }
+
+/* ---------- coevaluación de hoy ---------- */
+var HOY = clave(new Date());
+function coev(){
+  var ms = delGrupo(), an = anulados(ms), hoy = [], antes = {};
+  ms.forEach(function(m){
+    if(m.accion.indexOf('galeon')!==0) return;
+    var k = String(m.extra).match(/Coevaluación · de ([^·#]+)/);
+    if(!k || an[m.id] || /anula/.test(m.extra)) return;
+    var r = { id:m.id, de:k[1].trim(), para:nombreDe(m), n:m.n, motivo:m.motivo, dia:m.dia, t:m.t };
+    if(m.dia===HOY) hoy.push(r);
+    else if(!antes[r.de] || antes[r.de].dia < r.dia) antes[r.de] = r;
+  });
+  var dado = {}, recibido = {}, recibidoNeg = {};
+  hoy.forEach(function(r){ dado[r.de] = r; if(r.n<0) recibidoNeg[r.para] = (recibidoNeg[r.para]||0) + 1; else recibido[r.para] = (recibido[r.para]||0) + 1; });
+  var compi = ms.filter(function(m){ return m.dia===HOY && normal(m.motivo).indexOf('compi del día')===0 && m.n>0 && !an[m.id]; })[0];
+  return { hoy:hoy, ultimo:antes, dado:dado, recibido:recibido, recibidoNeg:recibidoNeg, compi:compi };
+}
+function multiplicadorHoy(nombre){
+  var mult = 1;
+  delGrupo().forEach(function(m){
+    if(nombreDe(m)!==nombre || m.dia!==HOY || m.accion.indexOf('uso')!==0) return;
+    var c = cartaPorId(String(m.cartaId).replace(/\D/g,''));
+    if(c && c.efecto==='x2') mult = Math.max(mult, 2);
+    if(c && c.efecto==='x3') mult = Math.max(mult, 3);
+  });
+  return mult;
+}
+
+/* ---------- pintar ---------- */
+var vista = (/^#(coev|clase|merc)$/.exec(location.hash)||[])[1] || 'coev';   /* pestaña directa con #coev, #clase o #merc */
+function tarjeta(n, cs, extra){
+  var c = cs[n], nv = nivelDe(c.acum), huevo = c.acum<0;
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'cam'; b.style.setProperty('--c', nv.c);
+  if(esHog())   /* 4ºA: sus galeones y su nivel están en Hogwarts; aquí solo personaje y nombre */
+    b.innerHTML = (extra||'')+'<span class="avatar">'+personajeSVG(aspectoDe(n), 0, false)+'</span><span class="nom"></span><span class="sub">Hogwarts</span>';
+  else
+  b.innerHTML = '<span class="puntos'+(c.saldo<0?' neg':'')+'">'+c.saldo+'</span>'+(extra||'')+'<span class="avatar">'+avatar(n, cs)+'</span><span class="nom"></span><span class="sub">'+(huevo ? 'Nv. 0' : 'Nv. '+(nv.i+1))+'</span>';
+  b.querySelector('.nom').textContent = n;
+  return b;
+}
+function pintarCoev(){
+  var cs = cuentas(), co = coev(), box = $('cAlumnos'); box.innerHTML = '';
+  var hechos = Object.keys(co.dado).length, tot = CONFIG.alumnos.length;
+  $('cCont').textContent = hechos+' / '+tot;
+  $('cProg').style.width = (tot ? hechos/tot*100 : 0)+'%';
+  $('cAviso').textContent = co.compi ? 'Sesión cerrada: '+nombreDe(co.compi)+' es el Compi del día.' : (hechos<tot ? 'Cada alumno toca su nombre y da su ficha a un compañero: +1 o −1.' : '¡Todos han dado su ficha! Ya puedes cerrar la sesión.');
+  $('cCerrar').disabled = !!co.compi || !co.hoy.length;
+  $('cCerrar').textContent = co.compi ? 'Sesión cerrada' : 'Cerrar sesión · Compi del día';
+  CONFIG.alumnos.forEach(function(n){
+    var dio = co.dado[n];
+    var rec = (co.recibido[n] ? '+'+co.recibido[n] : '')+(co.recibidoNeg[n] ? (co.recibido[n] ? ' ' : '')+'−'+co.recibidoNeg[n] : '');
+    var b = tarjeta(n, cs, '<span class="marca2">'+(dio ? '✓ dio' : rec)+'</span>');
+    if(!dio && !rec) b.querySelector('.marca2').remove();
+    if(dio) b.classList.add('hecho');
+    b.setAttribute('aria-label', n+(dio ? ', ya ha dado su ficha' : ', dar ficha'));
+    b.addEventListener('click', function(){ if(dio) aviso(n+' ya ha dado su ficha hoy a '+dio.para+'.'); else abrirFicha(n); });
+    box.appendChild(b);
+  });
+  var ul = $('cLista'); ul.innerHTML = '';
+  if(!co.hoy.length){ ul.innerHTML = '<li class="vacio">Todavía no se ha dado ninguna ficha hoy.</li>'; }
+  co.hoy.slice().reverse().forEach(function(r){
+    var li = document.createElement('li'), sp = document.createElement('span');
+    sp.innerHTML = '<b></b> → <b></b> <span class="'+(r.n<0 ? 'menos">−'+(-r.n) : 'mas">+'+r.n)+'</span> · <i></i>';
+    sp.querySelectorAll('b')[0].textContent = r.de; sp.querySelectorAll('b')[1].textContent = r.para; sp.querySelector('i').textContent = r.motivo;
+    var u = document.createElement('button'); u.type = 'button'; u.className = 'ghost'; u.textContent = 'Anular';
+    u.addEventListener('click', function(){ anular(r); });
+    li.appendChild(sp); li.appendChild(u); ul.appendChild(li);
+  });
+}
+function pintarClase(){
+  var cs = cuentas(), box = $('aAlumnos'); box.innerHTML = '';
+  $('estado').textContent = cargado ? 'Datos de las '+hhmm(horaCarga)+(pendientes.length ? ' · '+pendientes.length+' movimiento(s) esperando a la Hoja' : '') : 'Cargando…';
+  CONFIG.alumnos.forEach(function(n){
+    var b = tarjeta(n, cs); b.addEventListener('click', function(){ abrirPerfil(n); }); box.appendChild(b);
+  });
+}
+function cartaPorId(id){ id = +id; for(var i=0;i<EF.cartas.length;i++) if(EF.cartas[i].id===id) return EF.cartas[i]; return null; }
+function img(c){ return '../img/cartas-ef/ef-'+pad(c.id)+'.webp'; }
+function vendidas(){
+  var v = {}, ini = inicioTrimestre();
+  delGrupo().forEach(function(m){ if(m.accion.indexOf('reg')===0 && /^EF\d+/i.test(m.cartaId) && m.dia>=ini){ var id = +m.cartaId.replace(/\D/g,''); v[id] = (v[id]||0)+1; } });
+  return v;
+}
+/* ---------- ofertas (14/12/2026, Javi: «voy a estar con ellos poco tiempo: recompensas no muy caras o con ofertas por momentos») ----------
+   · Oferta del día: cada día y clase, una carta al azar (fija ese día) con −1 (mínimo 1).
+   · ⚡ Oferta relámpago: el profe la lanza; una carta al azar de las que quedan a MITAD de precio durante 5/10/15 min, con cuenta atrás.
+     Se guarda en este aparato (localStorage oferta-rel|clase): es para la pizarra, donde se compra. */
+function hoyK(){ return clave(new Date()); }
+function ofertaDia(){
+  /* fija todo el día: se elige entre TODAS las cartas; si esa está agotada, hoy no hay oferta del día */
+  var c = EF.cartas[xmur3("oferta|"+grupo+"|"+hoyK())() % EF.cartas.length];
+  return EF.existencias[c.r]-(vendidas()[c.id]||0) > 0 ? c : null;
+}
+function relampago(){
+  var o = null; try{ o = JSON.parse(localStorage.getItem("oferta-rel|"+grupo)); }catch(e){}
+  return o && o.fin > Date.now() ? o : null;
+}
+function precio(c){
+  var r = relampago(); if(r && r.id===c.id) return Math.max(1, Math.ceil(c.p/2));
+  var d = ofertaDia(); if(d && d.id===c.id) return Math.max(1, c.p-1);
+  return c.p;
+}
+function pintarOfertas(){
+  var d = ofertaDia(), r = relampago(), cr = r && cartaPorId(r.id);
+  $("oDia").innerHTML = d ? "🏷️ Oferta del día: <b>"+d.n+"</b> a "+precio(d)+" "+MON+" (antes "+d.p+")" : "";
+  $("oDia").hidden = !d || (cr && cr.id===d.id);
+  if(cr){
+    var s = Math.max(0, Math.round((r.fin-Date.now())/1000));
+    $("oRel").innerHTML = "⚡ ¡OFERTA RELÁMPAGO! <b>"+cr.n+"</b> a <b>"+precio(cr)+"</b> "+MON+" (antes "+cr.p+") · quedan <b>"+Math.floor(s/60)+":"+pad(s%60)+"</b>";
+    $("oRel").hidden = false; $("oLanzar").textContent = "✖ Acabar la oferta";
+  } else { $("oRel").hidden = true; $("oLanzar").textContent = "⚡ Oferta relámpago"; }
+}
+var relTimer = null, relAntes = "";
+function vigilarRelampago(){
+  clearInterval(relTimer);
+  relTimer = setInterval(function(){
+    var r = relampago(), k = r ? grupo+"|"+r.id : "";
+    if(r) pintarOfertas();
+    if(relAntes && relAntes.split("|")[0]===grupo && !k){ pintarMercader(); aviso("Se ha acabado la oferta relámpago."); }
+    relAntes = k;
+    if(compraCarta && !$("mCompra").hidden && precio(compraCarta)!==compraPrecio){ compraPrecio = precio(compraCarta); $("bTit").textContent = compraCarta.n+" · "+compraPrecio+" "+MON; revisar(); }
+  }, 1000);
+}
+function lanzarRelampago(){
+  if(relampago()){ try{ localStorage.removeItem("oferta-rel|"+grupo); }catch(e){} pintarMercader(); return; }
+  var v = vendidas(), d = ofertaDia(), ok = EF.cartas.filter(function(c){ return EF.existencias[c.r]-(v[c.id]||0) > 0 && (!d || c.id!==d.id); });
+  if(!ok.length){ aviso("No quedan cartas para la oferta."); return; }
+  var c = ok[Math.floor(rnd()*ok.length)], min = +$("oMin").value || 10;
+  try{ localStorage.setItem("oferta-rel|"+grupo, JSON.stringify({ id:c.id, fin:Date.now()+min*60000 })); }catch(e){}
+  relAntes = grupo+"|"+c.id; pintarMercader();
+  if(window.JAVI && JAVI.sonido) try{ JAVI.sonido("fanfarria"); }catch(e){}
+  aviso("⚡ ¡Oferta relámpago! "+c.n+" a mitad de precio durante "+min+" minutos.");
+}
+function mercaderAbierto(){ return !EF.diasMercader.length || EF.diasMercader.indexOf(new Date().getDay())>=0; }
+function pintarMercader(){
+  var v = vendidas(), box = $('tienda'), abierto = mercaderAbierto(); box.innerHTML = '';
+  var DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  $('mAviso').textContent = abierto ? 'Existencias de este trimestre para '+grupo+'. Cuando una carta se agota, no vuelve hasta el trimestre siguiente.'
+    : 'El Mercader está cerrado hoy. Abre el '+EF.diasMercader.map(function(d){ return DIAS[d]; }).join(' y ')+'.';
+  pintarOfertas();
+  EF.cartas.forEach(function(c){
+    var max = EF.existencias[c.r], quedan = Math.max(0, max-(v[c.id]||0)), p = precio(c), rel = relampago();
+    var d = document.createElement('div'); d.className = 'prod'+(quedan ? '' : ' agotado')+(quedan && p<c.p ? ' enOferta' : '');
+    d.innerHTML = '<img src="'+img(c)+'" alt="" loading="lazy"><span class="raridad r-'+c.r+'">'+RAREZAS[c.r]+'</span>'+
+      (quedan && p<c.p ? '<span class="etq">'+(rel && rel.id===c.id ? '⚡ RELÁMPAGO' : '🏷️ OFERTA DEL DÍA')+'</span>' : '')+
+      '<div class="precio">'+(quedan && p<c.p ? '<s>'+c.p+'</s> ' : '')+p+' <i>'+MON+'</i></div><div class="quedan">'+(quedan ? 'Quedan '+quedan+' de '+max : 'Agotada este trimestre')+'</div>'+
+      '<button class="go" type="button">'+(quedan ? 'Comprar' : 'Agotada')+'</button>';
+    d.querySelector('img').alt = c.n+': '+conMoneda(c.e);
+    d.querySelector('img').addEventListener('click', function(){ verCarta(c, false); });
+    var b = d.querySelector('button'); b.disabled = !quedan || !abierto;
+    b.addEventListener('click', function(){ abrirCompra(c); });
+    box.appendChild(d);
+  });
+}
+/* lista de cartas compradas de la clase (Registro EF…), con su uso */
+function pintarCompras(){
+  var box = $('compras'); if(!box) return;
+  var regs = [], porAlumno = {};
+  delGrupo().forEach(function(m){
+    if(!/^EF\d+/i.test(m.cartaId)) return;
+    var n = nombreDe(m), id = +m.cartaId.replace(/\D/g,'');
+    if(m.accion.indexOf('reg')===0){ var r = { n:n, id:id, dia:m.dia, t:m.t, usada:null }; regs.push(r); (porAlumno[n] = porAlumno[n] || []).push(r); }
+    if(m.accion.indexOf('uso')===0) (porAlumno['uso|'+n] = porAlumno['uso|'+n] || []).push({ id:id, dia:m.dia });
+  });
+  Object.keys(porAlumno).forEach(function(k){
+    if(k.indexOf('uso|')!==0) return;
+    var mis = porAlumno[k.slice(4)] || [];
+    porAlumno[k].forEach(function(u){ for(var i=0;i<mis.length;i++){ if(mis[i].id===u.id && !mis[i].usada){ mis[i].usada = u.dia; break; } } });
+  });
+  if(!regs.length){ box.innerHTML = '<p class="aviso">Todavía nadie de '+grupo+' ha comprado cartas.</p>'; return; }
+  box.innerHTML = '';
+  regs.slice().reverse().forEach(function(r){
+    var c = cartaPorId(r.id); if(!c) return;
+    var d = document.createElement('div'); d.className = 'fila2';
+    var hoyX = r.usada===HOY && (c.efecto==='x2' || c.efecto==='x3');
+    d.innerHTML = '<img src="'+img(c)+'" alt=""><span class="q"><b></b> · <span class="cn"></span> <small>('+RAREZAS[c.r]+', '+c.p+' '+MON+')</small><br><small>Comprada el '+r.dia.split('-').reverse().slice(0,2).join('/')+'</small></span>'+
+      (r.usada ? '<span class="'+(hoyX ? 'x2' : 'ok')+'">'+(hoyX ? '⚡ Activa hoy: ×'+(c.efecto==='x2' ? 2 : 3) : '✔ Usada el '+r.usada.split('-').reverse().slice(0,2).join('/'))+'</span>' : '');
+    d.querySelector('b').textContent = r.n; d.querySelector('.cn').textContent = c.n;
+    if(!r.usada){
+      var u = document.createElement('button'); u.type = 'button'; u.className = 'ghost'; u.textContent = '✨ Usar';
+      u.addEventListener('click', function(){ if(confirm('¿'+r.n+' usa «'+c.n+'» ahora? '+conMoneda(c.e)+'.')) usarCarta(r.n, c); });
+      d.appendChild(u);
+    }
+    box.appendChild(d);
+  });
+}
+/* PUNTOS A TODA LA CLASE (pedido por Javi, 26/10/2026): los mismos motivos del profe, a todos los que han venido.
+   Quién falta: la misma lista que la Sesión y las actividades (localStorage «faltan|grupo|fecha»); se toca el nombre para quitarlo. */
+function claveFaltan(){ return 'faltan|'+grupo+'|'+HOY; }
+function faltanHoy(){ try{ return JSON.parse(localStorage.getItem(claveFaltan())) || []; }catch(e){ return []; } }
+function abrirTodos(){ pintarTodos(); $('mTodos').hidden = false; }
+function pintarTodos(){
+  var todos = (CONFIG.alumnos || []).slice(), fl = faltanHoy(), van = todos.filter(function(n){ return fl.indexOf(n)<0; });
+  $('tTit').textContent = '👥 Toda la clase · '+grupo;
+  $('tAviso').textContent = van.length+' de '+todos.length+' reciben los puntos. Toca a quien no ha venido para quitarlo.';
+  var fb = $('tFaltan'); fb.innerHTML = '';
+  todos.forEach(function(n){
+    var b = document.createElement('button'), f = fl.indexOf(n)>=0; b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(f));
+    b.title = f ? 'Falta hoy: toca si ha venido' : 'Toca si no ha venido';
+    b.addEventListener('click', function(){ var l = faltanHoy(), i = l.indexOf(n); if(i>=0) l.splice(i, 1); else l.push(n); try{ localStorage.setItem(claveFaltan(), JSON.stringify(l)); }catch(e){} pintarTodos(); });
+    fb.appendChild(b);
+  });
+  var box = $('tMotivos'); box.innerHTML = '';
+  EF.motivosProfe.forEach(function(m){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'motivo'+(m.g<0 ? ' neg' : '');
+    b.innerHTML = '<span class="ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="'+(m.g<0 ? '#c23b4a' : '#2f9a5a')+'"/><text x="24" y="31" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="20" fill="#fff">'+(m.g>0?'+':'−')+Math.abs(m.g)+'</text></svg></span><span></span>';
+    b.lastChild.textContent = m.n;
+    b.addEventListener('click', function(){
+      var lista = (CONFIG.alumnos || []).filter(function(n){ return faltanHoy().indexOf(n)<0; });
+      if(!lista.length){ aviso('No hay nadie para darle puntos.'); return; }
+      if(!confirm((m.g>0 ? '¿Dar ' : '¿Quitar ')+Math.abs(m.g)+' a '+lista.length+' alumnos por «'+m.n+'»?')) return;
+      lista.forEach(function(n){
+        var mult = m.g>0 ? multiplicadorHoy(n) : 1, v = m.g*mult;
+        registrar(clv(n), 'Galeones', v, m.n+(mult>1 ? ' (×'+mult+')' : ''), 'Profe · toda la clase');
+      });
+      flotar((m.g>0 ? '+' : '−')+Math.abs(m.g), m.g<0, b);
+      aviso((m.g>0 ? '+' : '−')+Math.abs(m.g)+' a '+lista.length+' alumnos · '+m.n+'.');
+      $('mTodos').hidden = true; pintarTodo();
+    });
+    box.appendChild(b);
+  });
+}
+function pintarTodo(){
+  ponerTema();
+  var soloBoveda = !EF.grupos[grupo];
+  CONFIG.alumnos = EF.grupos[grupo] || [];
+  if(soloBoveda) vista = 'bov';
+  if(esHog() && (vista==='clase' || vista==='merc')) vista = 'coev';
+  $('t_copia').hidden = grupo!=='3ºB';   /* la copia del pichi es de 3ºB */   /* 4ºA: su clase y su Mercader están en Hogwarts */
+  Array.prototype.forEach.call($('grupos').children, function(b){ b.setAttribute('aria-selected', b.dataset.g===grupo ? 'true' : 'false'); });
+  ['coev','clase','merc','bov'].forEach(function(k){ $('t_'+k).setAttribute('aria-selected', vista===k ? 'true' : 'false'); $('v_'+k).hidden = vista!==k; $('t_'+k).hidden = (soloBoveda && k!=='bov') || (esHog() && (k==='clase' || k==='merc')); });
+  if(!soloBoveda && /^(coev|clase|merc)$/.test(vista)) history.replaceState(null, '', location.search+'#'+vista);
+  if(!soloBoveda){ pintarCoev(); pintarClase(); pintarMercader(); pintarCompras(); }
+  pintarBoveda();
+  if(perfilDe && !$('mPerfil').hidden) pintarPerfil();
+  if(window.JAVI && !soloBoveda) JAVI.protegerClase(grupo, { otras:Object.keys(EF.grupos), cambiar:function(g){ grupo = g; try{ localStorage.setItem('ef-grupo', g); }catch(e){} pintarTodo(); } });   /* código de clase */
+}
+
+/* ============================================================
+   BÓVEDA DE GRINGOTTS · galeones de toda la clase
+   Se guardan en la misma Hoja como alumno «3ºA · BÓVEDA», acción «Boveda».
+   ============================================================ */
+var BOV = {
+  grupos: ['3ºA','3ºB','4ºA','4ºB'],
+  /* galeones que tiene cada clase al empezar (ponlos aquí o usa «Ajustar» en la Bóveda) */
+  inicial: { '3ºA':70, '3ºB':49, '4ºA':40, '4ºB':42 },   /* (la Bóveda ahora está en boveda/) */
+  aspectos: [
+    { n:'Esfuerzo', ic:'⚡' }, { n:'Cooperación', ic:'🤝' }, { n:'Habilidades sociales', ic:'💬' },
+    { n:'Respeto de normas', ic:'📜' }, { n:'Organización y desplazamientos', ic:'🧭' }
+  ],
+  recompensas: [
+    { sec:'Juegos mágicos', items:[['Gavilán',50],['Poli-ladrón',50],['Pañuelito',60],['Balón-tiro',60],['Pinfuvote',60],['Baile libre',60],['Escape Room EF',70],['Juego sorpresa del profe',70],['Pichi',50]] },
+    { sec:'Para los días de lluvia', items:[['Just Dance',60],['Juegos iPad',60],['Futbolín humano',80]] },
+    { sec:'Deportes de Hogwarts', items:[['Baloncesto',80],['Voleibol',80],['Balonmano',80],['Bádminton',70],['Deporte libre',130],['Fútbol',120],['Deporte alternativo trabajo en clase',100]] }
+  ]
+};
+var notas = {};
+function bovClave(){ return grupo+' · BÓVEDA'; }
+function bovMovs(){
+  var k = normal(bovClave());
+  var ms = movimientos().filter(function(m){ return normal(m.alumno)===k && m.accion.indexOf('boveda')===0; });
+  var an = {}; ms.forEach(function(m){ var x = String(m.extra).match(/anula (#g[a-z0-9]+)/); if(x) an[x[1]] = 1; });
+  return ms.map(function(m){ m.anulado = !!an[m.id]; m.esAnulacion = /anula #g/.test(m.extra); return m; });
+}
+function bovSaldo(){
+  var s = numero(BOV.inicial[grupo]);
+  bovMovs().forEach(function(m){ s += m.n; });
+  return s;
+}
+function mediaActual(){
+  var vals = BOV.aspectos.map(function(a){ return notas[a.n]; }).filter(function(v){ return v>0; });
+  if(vals.length < BOV.aspectos.length) return null;
+  var s = 0; vals.forEach(function(v){ s += v; });
+  return s/vals.length;
+}
+function autoevHoy(){ return bovMovs().filter(function(m){ return m.dia===HOY && normal(m.motivo).indexOf('autoevaluación')===0 && !m.anulado && !m.esAnulacion; })[0]; }
+function pintarBoveda(){
+  var saldo = bovSaldo();
+  $('bvSaldo').textContent = saldo;
+  var max = 130; $('bvLlenado').style.height = Math.max(4, Math.min(100, saldo/max*100))+'%';
+  $('bvGrupo').textContent = 'Bóveda de '+grupo;
+  /* autoevaluación */
+  var hecha = autoevHoy(), box = $('bvAspectos'); box.innerHTML = '';
+  BOV.aspectos.forEach(function(a){
+    var fila = document.createElement('div'); fila.className = 'asp';
+    fila.innerHTML = '<span class="aspN"><span aria-hidden="true">'+a.ic+'</span> </span><div class="notas" role="group"></div>';
+    fila.querySelector('.aspN').appendChild(document.createTextNode(a.n));
+    fila.querySelector('.notas').setAttribute('aria-label', a.n);
+    for(var v=1; v<=10; v++){ (function(v){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'nota'; b.textContent = v;
+      b.setAttribute('aria-pressed', notas[a.n]===v ? 'true' : 'false'); b.disabled = !!hecha;
+      b.addEventListener('click', function(){ notas[a.n] = v; pintarBoveda(); });
+      fila.querySelector('.notas').appendChild(b);
+    })(v); }
+    box.appendChild(fila);
+  });
+  var med = mediaActual(), gal = med===null ? 0 : Math.round(med);
+  if(hecha){
+    $('bvMedia').textContent = 'Autoevaluación de hoy guardada: '+hecha.motivo.replace(/^Autoevaluación\s*/,'')+' → +'+hecha.n+' galeones.';
+    $('bvGuardar').hidden = true; $('bvRehacer').hidden = false;
+  } else {
+    $('bvMedia').textContent = med===null ? 'Puntuad los 5 aspectos de 1 a 10.' : 'Media '+med.toFixed(1).replace('.',',')+' → la clase gana '+gal+' galeones.';
+    $('bvGuardar').hidden = false; $('bvRehacer').hidden = true;
+    $('bvGuardar').disabled = med===null;
+    $('bvGuardar').textContent = med===null ? 'Guardar autoevaluación' : 'Guardar · +'+gal+' galeones';
+  }
+  /* recompensas */
+  var rb = $('bvRecompensas'); rb.innerHTML = '';
+  BOV.recompensas.forEach(function(sec){
+    var h = document.createElement('h4'); h.textContent = sec.sec; rb.appendChild(h);
+    var ul = document.createElement('div'); ul.className = 'recs';
+    sec.items.forEach(function(it){
+      var d = document.createElement('div'), falta = it[1]-saldo; d.className = 'rec'+(falta>0 ? ' lejos' : '');
+      d.innerHTML = '<span class="recN"></span><span class="recP"><b>'+it[1]+'</b> galeones</span><span class="recF">'+(falta>0 ? 'Faltan '+falta : '¡Disponible!')+'</span><button class="go" type="button">Canjear</button>';
+      d.querySelector('.recN').textContent = it[0];
+      var b = d.querySelector('button'); b.disabled = falta>0;
+      b.addEventListener('click', function(){ pedirCanje(it); });
+      ul.appendChild(d);
+    });
+    rb.appendChild(ul);
+  });
+  /* historial */
+  var hl = $('bvHist'); hl.innerHTML = '';
+  var ms = bovMovs().filter(function(m){ return !m.esAnulacion; }).slice(-15).reverse();
+  if(!ms.length) hl.innerHTML = '<li class="vacio">Todavía no hay movimientos.</li>';
+  ms.forEach(function(m){
+    var li = document.createElement('li'); if(m.anulado) li.className = 'anulado';
+    var sp = document.createElement('span');
+    sp.innerHTML = '<span class="'+(m.n>=0 ? 'mas' : 'menos')+'">'+(m.n>=0 ? '+'+m.n : '−'+(-m.n))+'</span> · <i></i> <small class="etiq"></small>';
+    sp.querySelector('i').textContent = m.motivo; sp.querySelector('small').textContent = m.dia.split('-').reverse().slice(0,2).join('/');
+    li.appendChild(sp);
+    if(!m.anulado && m.id){
+      var u = document.createElement('button'); u.type = 'button'; u.className = 'ghost'; u.textContent = 'Anular';
+      u.addEventListener('click', function(){ registrar(bovClave(), 'Boveda', -m.n, 'Anulado: '+m.motivo, 'anula '+m.id); aviso('Movimiento anulado.'); pintarTodo(); });
+      li.appendChild(u);
+    }
+    hl.appendChild(li);
+  });
+}
+function guardarAutoev(){
+  var med = mediaActual(); if(med===null || autoevHoy()) return;
+  var gal = Math.round(med);
+  var det = BOV.aspectos.map(function(a){ return a.n+' '+notas[a.n]; }).join(', ');
+  registrar(bovClave(), 'Boveda', gal, 'Autoevaluación (media '+med.toFixed(1).replace('.',',')+')', det);
+  notas = {};
+  aviso('¡'+grupo+' gana '+gal+' galeones para la Bóveda!');
+  flotar('+'+gal, false, $('bvCofre'));
+  pintarTodo();
+}
+var canjePend = null;
+function pedirCanje(it){
+  canjePend = it;
+  $('bvCanjeTxt').textContent = '¿Canjear «'+it[0]+'» por '+it[1]+' galeones? A la clase le quedarán '+(bovSaldo()-it[1])+'.';
+  $('mCanje').hidden = false;
+}
+function iniciarBoveda(){
+  $('bvGuardar').addEventListener('click', guardarAutoev);
+  $('bvRehacer').addEventListener('click', function(){
+    var h = autoevHoy(); if(!h) return;
+    registrar(bovClave(), 'Boveda', -h.n, 'Anulado: '+h.motivo, 'anula '+h.id); aviso('Autoevaluación de hoy anulada. Podéis repetirla.'); pintarTodo();
+  });
+  $('bvCanjeSi').addEventListener('click', function(){
+    var it = canjePend; if(!it) return;
+    if(bovSaldo() < it[1]){ aviso('No hay galeones suficientes.'); return; }
+    registrar(bovClave(), 'Boveda', -it[1], 'Canje: '+it[0], 'Recompensa de clase');
+    $('mCanje').hidden = true; aviso('¡'+grupo+' canjea '+it[0]+'! Disfrutadlo.'); pintarTodo();
+  });
+  $('bvAjDar').addEventListener('click', function(){ ajustar(1); });
+  $('bvAjQuitar').addEventListener('click', function(){ ajustar(-1); });
+}
+function ajustar(sg){
+  var n = numero($('bvAjN').value); if(n<=0) return;
+  registrar(bovClave(), 'Boveda', sg*n, $('bvAjM').value.trim() || (sg>0 ? 'Ajuste: galeones añadidos' : 'Ajuste: galeones quitados'), 'Ajuste');
+  $('bvAjN').value = ''; $('bvAjM').value = ''; pintarTodo();
+}
+
+/* ---------- dar ficha ---------- */
+var dador = '', receptor = '';
+function abrirFicha(n){
+  dador = n; receptor = '';
+  var co = coev(), cs = cuentas(), box = $('fAlumnos'); box.innerHTML = '';
+  $('fTit').textContent = n+', ¿a quién das tu ficha (+1 o −1)?';
+  $('fPaso1').hidden = false; $('fPaso2').hidden = true;
+  CONFIG.alumnos.forEach(function(x){
+    if(x===n) return;
+    var motivo = '', ult = co.ultimo[n];
+    if(ult && ult.para===x) motivo = 'Se la diste la sesión pasada';
+    /* 28/10/2026 (Javi): si x le ha dado hoy una ficha a n, n no se la puede devolver hoy */
+    else if(co.hoy.some(function(r){ return r.de===x && r.para===n; })) motivo = 'Te la ha dado hoy: no se devuelve';
+    else if((co.recibido[x]||0) >= EF.tope && (co.recibidoNeg[x]||0) >= EF.topeNeg) motivo = 'Ya no puede recibir más fichas hoy';
+    var b = tarjeta(x, cs, motivo ? '' : '');
+    if(motivo){ b.disabled = true; var e = document.createElement('span'); e.className = 'etiq'; e.textContent = motivo; b.appendChild(e); }
+    b.addEventListener('click', function(){ elegirReceptor(x); });
+    box.appendChild(b);
+  });
+  $('mFicha').hidden = false;
+}
+function elegirReceptor(x){
+  receptor = x;
+  $('fPaso1').hidden = true; $('fPaso2').hidden = false;
+  var co = coev(), llenoPos = (co.recibido[x]||0) >= EF.tope, llenoNeg = (co.recibidoNeg[x]||0) >= EF.topeNeg;
+  $('fQuien').textContent = '¿Qué ficha le das a '+x+' y por qué?';
+  var box = $('fMotivos'); box.innerHTML = '';
+  function grupoMotivos(titulo, lista, signo, lleno){
+    var h = document.createElement('h4'); h.className = 'tituloFicha '+(signo>0 ? 'pos' : 'neg'); h.textContent = titulo+(lleno ? ' · ya tiene '+(signo>0 ? EF.tope : EF.topeNeg)+' hoy' : '');
+    box.appendChild(h);
+    lista.forEach(function(mo){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'motivo'+(signo<0 ? ' neg' : '');
+      b.innerHTML = '<span class="ic">'+iconoCoev(mo, signo)+'</span><span></span>'; b.lastChild.textContent = mo;
+      b.disabled = lleno;
+      b.addEventListener('click', function(){ darFicha(mo, b, signo); });
+      box.appendChild(b);
+    });
+  }
+  grupoMotivos('👍 Sumar +'+EF.fichaValor, EF.motivosCoev, 1, llenoPos);
+  grupoMotivos('👎 Quitar −'+EF.fichaValor, EF.motivosCoevNeg, -1, llenoNeg);
+}
+function darFicha(mo, el, signo){
+  if(signo<0){
+    registrar(clv(receptor), 'Galeones', -EF.fichaValor, mo, 'Coevaluación · de '+dador);
+    flotar('−'+EF.fichaValor, true, el);
+    aviso(dador+' le quita '+EF.fichaValor+' a '+receptor+': '+mo.toLowerCase()+'.');
+    $('mFicha').hidden = true; pintarTodo(); return;
+  }
+  var cs0 = cuentas(), mult = multiplicadorHoy(receptor), n = EF.fichaValor*mult;
+  registrar(clv(receptor), 'Galeones', n, mo+(mult>1 ? ' (×'+mult+')' : ''), 'Coevaluación · de '+dador);
+  flotar('+'+n, false, el);
+  var antes = nivelDe(cs0[receptor].acum), despues = nivelDe(cs0[receptor].acum+n);
+  aviso(dador+' da su ficha a '+receptor+': '+mo.toLowerCase()+(mult>1 ? ' (vale ×'+mult+')' : '')+'.'+(despues.i>antes.i && cs0[receptor].acum>=0 ? ' ¡'+receptor+' sube a '+nomNivel(receptor, despues)+'!' : ''));
+  $('mFicha').hidden = true; pintarTodo();
+}
+function anular(r){
+  registrar(clv(r.para), 'Galeones', -r.n, 'Anulado: '+r.motivo, 'Coevaluación · anula '+r.id);
+  aviso('Ficha anulada. '+r.de+' puede volver a darla.');
+  pintarTodo();
+}
+function iconoCoev(mo, signo){
+  if(signo<0) return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#c23b4a"/><rect x="13" y="21" width="22" height="6" rx="3" fill="#fff"/></svg>';
+  var p = {
+    'Juego limpio': '<path d="M24 10 L36 15 V24 C36 31 30 36 24 38 C18 36 12 31 12 24 V15Z" fill="#fff"/><path d="M18 24 l4 4 l8 -9" fill="none" stroke="#3f9a6a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    'Ayuda a compañeros': '<path d="M24 36 C14 29 10 24 10 18.5 C10 14 13.5 11 17.5 11 C20.5 11 22.6 12.8 24 15 C25.4 12.8 27.5 11 30.5 11 C34.5 11 38 14 38 18.5 C38 24 34 29 24 36Z" fill="#fff"/>',
+    'Esfuerzo': '<path d="M27 8 L14 26 H22 L19 40 L34 20 H25Z" fill="#fff"/>',
+    'Anima al equipo': '<path d="M12 20 L30 12 V36 L12 28Z" fill="#fff"/><rect x="8" y="19" width="6" height="10" rx="2" fill="#fff"/><path d="M34 18 Q38 24 34 30" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+    'Buen compañero': '<g fill="#fff"><circle cx="18" cy="17" r="5"/><circle cx="30" cy="17" r="5"/><path d="M10 35 C10 26 26 26 26 35Z"/><path d="M22 35 C22 26 38 26 38 35Z"/></g>'
+  }[mo] || '<circle cx="24" cy="24" r="9" fill="#fff"/>';
+  var col = { 'Juego limpio':'#3f9a6a','Ayuda a compañeros':'#e2485f','Esfuerzo':'#e0a326','Anima al equipo':'#7a5bc2','Buen compañero':'#3d6fb6' }[mo] || '#3f9a6a';
+  return '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="'+col+'"/>'+p+'</svg>';
+}
+
+/* ---------- compi del día: lo elige quien más fichas ha recibido ---------- */
+function cerrarSesion(){
+  /* Compi del día (decisión de Javi): lo elige el profe. Quien más fichas netas ha recibido es el candidato nº 1
+     (sale el primero y destacado); los demás van detrás, ordenados por fichas. */
+  var co = coev(); if(co.compi || !co.hoy.length) return;
+  var neto = {}; CONFIG.alumnos.forEach(function(k){ neto[k] = (co.recibido[k]||0) - (co.recibidoNeg[k]||0); });
+  var max = -99; Object.keys(neto).forEach(function(k){ max = Math.max(max, neto[k]); });
+  var orden = CONFIG.alumnos.slice().sort(function(a, b){ return neto[b]-neto[a] || a.localeCompare(b, 'es'); });
+  var top = max>0 ? orden.filter(function(k){ return neto[k]===max; }) : [], cs = cuentas();
+  $('kElige').innerHTML = (top.length ? '<p>⭐ <b></b> '+(top.length>1 ? 'son los candidatos' : 'es el candidato')+' nº 1: '+(top.length>1 ? 'han' : 'ha')+' recibido más fichas hoy ('+max+').</p>' : '<p>Hoy nadie tiene fichas positivas de sobra.</p>')+
+    '<p class="aviso">Toca al Compi del día: recibirá +'+EF.compiDia+'.</p>';
+  if(top.length) $('kElige').querySelector('b').textContent = top.join(', ');
+  var box = $('kAlumnos'); box.innerHTML = '';
+  orden.forEach(function(x){
+    var b = tarjeta(x, cs), e = document.createElement('span'); e.className = 'etiq';
+    e.textContent = (top.indexOf(x)>=0 ? '⭐ Candidato nº 1 · ' : '')+(neto[x]>0 ? '+' : '')+neto[x]+' ficha'+(Math.abs(neto[x])===1 ? '' : 's');
+    b.appendChild(e);
+    if(top.indexOf(x)>=0) b.setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', function(){
+      var mult = multiplicadorHoy(x), n = EF.compiDia*mult;
+      registrar(clv(x), 'Galeones', n, 'Compi del día'+(mult>1 ? ' (×'+mult+')' : ''), top.indexOf(x)>=0 ? 'Candidato nº 1 ('+neto[x]+' fichas)' : 'Elegido por el profe');
+      $('mCompi').hidden = true; flotar('+'+n, false, b);
+      aviso('¡'+x+' es el Compi del día! +'+n+' '+MON+'.');
+      pintarTodo();
+    });
+    box.appendChild(b);
+  });
+  $('mCompi').hidden = false;
+}
+
+/* ---------- perfil ---------- */
+var perfilDe = '';
+function abrirPerfil(n){ perfilDe = n; pintarPerfil(); $('mPerfil').hidden = false; }
+function misCartas(n){
+  var regs = [], usos = [];
+  delGrupo().forEach(function(m){
+    if(nombreDe(m)!==n) return;
+    if(m.accion.indexOf('reg')===0 && /^EF\d+/i.test(m.cartaId)) regs.push({ id:+m.cartaId.replace(/\D/g,''), dia:m.dia, usada:false });
+    if(m.accion.indexOf('uso')===0 && /^EF\d+/i.test(m.cartaId)) usos.push(+m.cartaId.replace(/\D/g,''));
+  });
+  usos.forEach(function(id){ for(var i=0;i<regs.length;i++){ if(regs[i].id===id && !regs[i].usada){ regs[i].usada = true; break; } } });
+  return regs;
+}
+function pintarPerfil(){
+  var n = perfilDe, cs = cuentas(), c = cs[n], nv = nivelDe(c.acum), huevo = c.acum<0;
+  $('pAv').innerHTML = avatar(n, cs);
+  $('pNom').textContent = n;
+  $('pNiv').textContent = huevo ? 'Nivel 0 · '+textoHuevo().charAt(0).toUpperCase()+textoHuevo().slice(1) : 'Nivel '+(nv.i+1)+' de '+EF.niveles.length+' · '+nomNivel(n, nv);
+  $('pNiv').style.color = huevo ? '' : nv.c;
+  var pct = huevo ? 0 : (nv.sig ? Math.max(0, Math.min(100, (c.acum-nv.min)/(nv.sig.min-nv.min)*100)) : 100);
+  $('pBarra').style.width = pct+'%'; $('pBarra').style.background = nv.c;
+  $('pNums').innerHTML = '<span><b>'+c.saldo+'</b> '+MON+' de saldo</span><span><b>'+c.acum+'</b> acumulados</span>';
+  $('pSig').textContent = huevo ? 'Faltan '+(-c.acum)+' para salir '+(ESTILO==='vengadores' ? 'de la cápsula' : 'del huevo') : (nv.sig ? 'Faltan '+(nv.sig.min-c.acum)+' para '+nomNivel(n, nv.sig) : '¡Nivel máximo!');
+  try{ $('pLogros').innerHTML = JAVI.logrosHTML((JAVI.logrosDe(grupo)||{})[n]); }catch(e){ $('pLogros').innerHTML = ''; }
+  var box = $('pMotivos'); box.innerHTML = '';
+  EF.motivosProfe.forEach(function(m){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'motivo'+(m.g<0 ? ' neg' : '');
+    b.innerHTML = '<span class="ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="'+(m.g<0 ? '#c23b4a' : '#2f9a5a')+'"/><text x="24" y="31" text-anchor="middle" font-family="Georgia" font-weight="700" font-size="20" fill="#fff">'+(m.g>0?'+':'−')+Math.abs(m.g)+'</text></svg></span><span></span>';
+    b.lastChild.textContent = m.n;
+    b.addEventListener('click', function(){
+      var mult = m.g>0 ? multiplicadorHoy(n) : 1, v = m.g*mult;
+      registrar(clv(n), 'Galeones', v, m.n+(mult>1 ? ' (×'+mult+')' : ''), 'Profe');
+      flotar((v>0?'+':'−')+Math.abs(v), v<0, b); pintarTodo();
+    });
+    box.appendChild(b);
+  });
+  var cb = $('pCartas'); cb.innerHTML = '';
+  var mis = misCartas(n);
+  if(!mis.length) cb.innerHTML = '<p class="aviso">Todavía no tiene cartas.</p>';
+  mis.forEach(function(r){
+    var c = cartaPorId(r.id); if(!c) return;
+    var d = document.createElement('div'); d.className = 'miCarta'+(r.usada ? ' usada' : '');
+    d.innerHTML = '<img src="'+img(c)+'" alt=""><small>'+(r.usada ? 'Usada' : 'Sin usar')+'</small>';
+    d.querySelector('img').alt = c.n;
+    if(!r.usada){
+      var u = document.createElement('button'); u.type = 'button'; u.className = 'ghost'; u.textContent = 'Usar';
+      u.addEventListener('click', function(){ usarCarta(n, c); });
+      d.appendChild(u);
+    }
+    cb.appendChild(d);
+  });
+  var ul = $('pHist'); ul.innerHTML = '';
+  var hist = delGrupo().filter(function(m){ return nombreDe(m)===n && (m.accion.indexOf('galeon')===0 || m.accion.indexOf('compra')===0); }).slice(-12).reverse();
+  if(!hist.length) ul.innerHTML = '<li class="vacio">Todavía no hay movimientos.</li>';
+  hist.forEach(function(m){
+    var li = document.createElement('li'), sp = document.createElement('span'), compra = m.accion.indexOf('compra')===0;
+    var de = String(m.extra).match(/Coevaluación · de ([^·#]+)/);
+    sp.innerHTML = '<span class="'+(compra || m.n<0 ? 'menos' : 'mas')+'">'+(compra ? 'gasta '+m.n : (m.n>=0 ? '+'+m.n : '−'+(-m.n)))+'</span> · <i></i>';
+    sp.querySelector('i').textContent = m.motivo+(de ? ' (de '+de[1].trim()+')' : '')+(compra ? ': '+String(m.extra).split(' · ').slice(1).join(' · ') : '');
+    var t = document.createElement('small'); t.className = 'etiq'; t.textContent = m.dia.split('-').reverse().slice(0,2).join('/');
+    li.appendChild(sp); li.appendChild(t); ul.appendChild(li);
+  });
+}
+/* lo que ha ganado hoy (sin lo anulado ni otras cartas): la base de las cartas ×2/×3 */
+function ganadoHoy(n){
+  var ms = delGrupo(), an = anulados(ms), s = 0;
+  ms.forEach(function(m){
+    if(nombreDe(m)!==n || m.dia!==HOY || m.accion.indexOf('galeon')!==0 || m.n<=0) return;
+    if(an[m.id] || /anula/.test(m.extra) || normal(m.motivo).indexOf('carta')===0) return;
+    s += m.n;
+  });
+  return s;
+}
+/* Duplex/Triplex (decisión de Javi, 20/10/2026): se usan al FINAL de la clase si ha ido bien;
+   multiplican todo lo ganado ese día (lo de antes, con un movimiento extra) y lo que gane después */
+function usarCarta(n, c){
+  var x = c.efecto==='x2' ? 2 : c.efecto==='x3' ? 3 : 0;
+  if(x && multiplicadorHoy(n)>1){ aviso(n+' ya tiene hoy una carta ×2/×3 activa. Guárdala para otro día.'); return; }
+  var ganado = x ? ganadoHoy(n) : 0;
+  registrar(clv(n), 'Uso', 0, c.n, 'Uso de carta EF', 'EF'+c.id);
+  if(c.efecto==='oro5'){ registrar(clv(n), 'Galeones', 5, 'Carta Aurum Quintus', 'Carta'); aviso(n+' usa Aurum Quintus: +5 '+MON+'.'); }
+  else if(x){
+    var extra = ganado*(x-1);
+    if(extra>0) registrar(clv(n), 'Galeones', extra, 'Carta '+c.n+' (×'+x+' de lo ganado hoy)', 'Carta');
+    aviso(extra>0 ? n+' usa '+c.n+': hoy había ganado '+ganado+' '+MON+' → +'+extra+' más. Lo que gane el resto del día también vale ×'+x+'.'
+                   : n+' usa '+c.n+': hoy todavía no había ganado nada; lo que gane el resto del día vale ×'+x+'.');
+  }
+  else aviso(n+' usa '+c.n+': '+conMoneda(c.e).toLowerCase()+'.');
+  pintarTodo();
+}
+
+/* ---------- comprar ---------- */
+var compraCarta = null, compraPrecio = 0;
+function abrirCompra(c){
+  compraCarta = c;
+  compraPrecio = precio(c); $('bTit').textContent = c.n+' · '+compraPrecio+' '+MON;
+  var cs = cuentas();
+  $('bAlumno').innerHTML = '<option value="">— Elige el alumno/a —</option>'+CONFIG.alumnos.map(function(n){ return '<option value="'+n+'">'+n+' ('+cs[n].saldo+')</option>'; }).join('');
+  revisar(); $('mCompra').hidden = false;
+}
+function revisar(){
+  var n = $('bAlumno').value, c = compraCarta, nota = $('bNota'), si = $('bSi');
+  if(!n){ nota.textContent = conMoneda(c.e)+'.'; si.disabled = true; return; }
+  var s = cuentas()[n].saldo;
+  var p = precio(c);
+  if(s < p){ nota.textContent = 'A '+n+' le faltan '+(p-s)+' '+MON+' (tiene '+s+'). ¡Sigue esforzándote!'; si.disabled = true; }
+  else { nota.textContent = n+' tiene '+s+' '+MON+' y le quedarán '+(s-p)+'. Su nivel no baja.'; si.disabled = false; }
+}
+function comprar(){
+  var n = $('bAlumno').value, c = compraCarta; if(!n || !c) return;
+  var quedan = EF.existencias[c.r]-(vendidas()[c.id]||0); if(quedan<=0){ aviso('Esa carta se ha agotado.'); return; }
+  var p = precio(c);
+  if(p !== compraPrecio){ compraPrecio = p; $('bTit').textContent = c.n+' · '+p+' '+MON; revisar(); aviso('El precio ha cambiado: ahora cuesta '+p+' '+MON+'. Vuelve a pulsar «Comprar» si sigue queriéndola.'); return; }
+  if(s0(n) < p){ aviso('No le llega: la oferta se ha acabado.'); revisar(); return; }
+  registrar(clv(n), 'Compra', p, 'Mercader EF', c.n+(p<c.p ? ' (oferta)' : ''));
+  registrar(clv(n), 'Registro', 0, RAREZAS[c.r], c.n, 'EF'+c.id);
+  $('mCompra').hidden = true; pintarTodo(); verCarta(c, true, n);
+}
+function s0(n){ return cuentas()[n].saldo; }
+$('oLanzar').addEventListener('click', lanzarRelampago);
+vigilarRelampago();
+function verCarta(c, nueva, n){
+  var f = $('rFlip'); $('rImg').src = img(c); $('rImg').alt = c.n;
+  $('rTxt').textContent = (nueva ? '¡'+n+' consigue '+c.n+'! ' : c.n+': ')+conMoneda(c.e)+'.';
+  f.classList.remove('vuelta'); $('mCarta').hidden = false;
+  setTimeout(function(){ f.classList.add('vuelta'); }, nueva ? 700 : 30);
+}
+
+/* ---------- arranque ---------- */
+Object.keys(EF.grupos).forEach(function(g){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'grupo'; b.dataset.g = g; b.textContent = g; b.setAttribute('role','tab');
+  b.addEventListener('click', function(){ grupo = g; try{ localStorage.setItem('ef-grupo', g); }catch(e){} pintarTodo(); });
+  $('grupos').appendChild(b);
+});
+['coev','clase','merc'].forEach(function(k){ $('t_'+k).addEventListener('click', function(){ vista = k; pintarTodo(); }); });
+$('bTodos').addEventListener('click', abrirTodos);
+$('cTodos').addEventListener('click', abrirTodos);
+$('t_teo').addEventListener('click', function(){ location.href = 'teoria/?grupo='+encodeURIComponent(grupo); });
+$('t_aula').addEventListener('click', function(){ location.href = 'aula.html?grupo='+encodeURIComponent(grupo); });
+$('t_azu').addEventListener('click', function(){ location.href = 'azucar.html?grupo='+encodeURIComponent(grupo); });
+$('t_tie').addEventListener('click', function(){ location.href = 'tiempo.html?grupo='+encodeURIComponent(grupo); });
+$('t_mal').addEventListener('click', function(){ location.href = '../sda/maleficio-ef/i02-maleficio.html?grupo='+encodeURIComponent(grupo); });
+$('t_sda').addEventListener('click', function(){ location.href = '../sda/?id=maleficio-ef'; });
+$('t_copia').addEventListener('click', function(){ location.href = 'copia-pichi-3b.html'; });   /* solo 3ºB */
+$('t_sor').addEventListener('click', function(){ location.href = '../sorteos/?ambito=ef&profe&grupo='+encodeURIComponent(grupo)+(/[?&]prueba/.test(location.search) ? '&prueba' : ''); });
+$('t_ses').addEventListener('click', function(){ location.href = '../sesion/?ambito=ef&profe&grupo='+encodeURIComponent(grupo)+(/[?&]prueba/.test(location.search) ? '&prueba' : ''); });
+$('t_bov').addEventListener('click', function(){ location.href = '../boveda/?ambito=ef&profe&grupo='+encodeURIComponent(grupo)+(/[?&]prueba/.test(location.search) ? '&prueba' : ''); });
+iniciarBoveda();
+Array.prototype.forEach.call(document.querySelectorAll('[data-cierra]'), function(b){ b.addEventListener('click', function(){ $(b.dataset.cierra).hidden = true; if(b.dataset.cierra==='mPerfil') perfilDe = ''; }); });
+Array.prototype.forEach.call(document.querySelectorAll('.modal'), function(m){ m.addEventListener('click', function(e){ if(e.target===m){ m.hidden = true; if(m.id==='mPerfil') perfilDe = ''; } }); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ Array.prototype.forEach.call(document.querySelectorAll('.modal'), function(m){ m.hidden = true; }); perfilDe = ''; } });
+$('fAtras').addEventListener('click', function(){ abrirFicha(dador); });
+$('cCerrar').addEventListener('click', cerrarSesion);
+$('bAct').addEventListener('click', cargar);
+$('bAlumno').addEventListener('change', revisar);
+$('bSi').addEventListener('click', comprar);
+pintarTodo();
+cargar();
+if(window.JAVI){ JAVI.avisoPrueba(); }
+/* solo en modo prueba: galería de personajes para revisar los dibujos (?galeria) */
+if(window.JAVI && JAVI.PRUEBA && /[?&]galeria/.test(location.search)){
+  var gal = document.createElement('div'); gal.style.cssText = 'position:fixed;inset:0;z-index:999;overflow:auto;background:#fff;padding:10px';
+  ['hp','vengadores','pokemon'].forEach(function(t){
+    ESTILO = t; var nom = EF.nombresNivel[t]; G.niveles = EF.niveles;
+    var fila = '<h3 style="font:700 16px sans-serif;margin:8px 0">'+t+'</h3><div style="display:flex;flex-wrap:wrap;gap:4px">';
+    [{n:'Ejemplo A',chica:true,pelo:'coletas',colorPelo:'castaño',piel:'clara'},{n:'Ejemplo B',pelo:'corto',colorPelo:'moreno',piel:'media',gafas:true}].forEach(function(al){
+      var asp = aspectoDe(al.n); for(var k in al) if(k!=='n') asp[k] = k==='colorPelo' ? COLOR_PELO[al[k]] : k==='piel' ? COLOR_PIEL[al[k]] : al[k];
+      fila += '<div style="width:80px;height:110px">'+personajeSVG(asp, 0, true)+'</div>';
+      for(var lv=0; lv<13; lv++) fila += '<div style="width:80px;height:110px" title="'+lv+'">'+personajeSVG(asp, lv, false)+'</div>';
+    });
+    gal.innerHTML += fila+'</div>';
+  });
+  ESTILO = 'hp'; document.body.appendChild(gal);
+}
+
+});
+</script>
+</body>
+</html>

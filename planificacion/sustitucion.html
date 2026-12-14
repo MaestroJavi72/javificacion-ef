@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoja para la sustitución</title>
+<style>
+/* Hoja A4 con el plan de un día para quien sustituye a Javi. Se monta sola con el horario, el plan de cada sesión
+   (si lo hay) y su situación de aprendizaje; todo el texto de la hoja se puede retocar antes de imprimir. */
+@page{size:A4;margin:9mm 11mm}
+*{box-sizing:border-box}
+body{margin:0;background:#2a2420;font-family:Calibri,'Segoe UI',Arial,sans-serif;color:#1d1d1d}
+.barra{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px;background:#14100d;border-bottom:2px solid #c9a34a;color:#e8cf8a;font-size:15px}
+.barra a,.barra button{font:700 15px Calibri,Arial,sans-serif;padding:8px 14px;border-radius:999px;border:2px solid #c9a34a;background:transparent;color:#e8cf8a;text-decoration:none;cursor:pointer}
+.barra .prim{background:linear-gradient(180deg,#f3d27a,#c9972e);color:#2b1c05}
+.barra input[type=date]{font:inherit;padding:6px 8px;border-radius:8px;border:2px solid #c9a34a}
+.barra label{display:flex;align-items:center;gap:6px}
+.ayuda{flex-basis:100%;text-align:center;font-size:13px;opacity:.85}
+.hoja{width:210mm;min-height:297mm;margin:16px auto;background:#fff;padding:9mm 11mm;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:10.5pt;line-height:1.27;outline:none}
+@media (max-width:820px){.hoja{width:auto;min-height:0;margin:10px;padding:14px}}
+h1{font-size:19pt;margin:0;color:#7a2030}
+.sub{color:#555;margin:2px 0 8px;font-size:11pt}
+.cab{border-bottom:3px solid #7a2030;margin-bottom:8px}
+table.h{width:100%;border-collapse:collapse;margin:6px 0 10px}
+table.h td,table.h th{border:1.5px solid #999;padding:3px 8px;text-align:left;vertical-align:top}
+table.h th{background:#f3e9d2}
+.libre{background:#eef7ee}
+.b{border:1.5px solid #b8a27a;border-radius:6px;padding:7px 10px;margin:6px 0}
+.b h2{font-size:13.5pt;margin:0 0 4px;color:#7a2030}
+.b h3{font-size:11pt;margin:6px 0 1px}
+p{margin:3px 0}
+ol,ul{margin:2px 0 2px 20px;padding:0}
+.t{display:inline-block;min-width:52px;font-weight:bold;color:#7a2030}
+.notas{min-height:22mm}
+.gris{color:#666}
+@media print{.barra,.jv-pill,.jv-velo{display:none!important}body{background:#fff}.hoja{margin:0;box-shadow:none;width:auto;min-height:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="barra">
+  <a href="./" data-volver="./">← Volver</a>
+  <button type="button" id="bAnt" aria-label="Día anterior">‹</button>
+  <input type="date" id="fFecha" aria-label="Día">
+  <button type="button" id="bSig" aria-label="Día siguiente">›</button>
+  <label><input type="checkbox" id="cLibre" checked> Educación Física: tiempo libre</label>
+  <button type="button" class="prim" id="bImprimir">🖨️ Imprimir o guardar como PDF</button>
+  <span class="ayuda">Puedes escribir encima de cualquier texto de la hoja antes de imprimirla (lo que escribas no se guarda).</span>
+</div>
+<div class="hoja" id="hoja" contenteditable="true" spellcheck="false">Preparando la hoja…</div>
+
+<script src="../comun/javi.js"></script>
+<script>
+var U = JAVI.util;
+var DIAS = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+var ASIG = { EF:'Educación Física', LCL:'Lengua' };
+var TXT_LIBRE = '<b>Tiempo libre</b> en la pista, vigilado, con el material habitual. Sin puntos ni autoevaluación.';
+function $(id){ return document.getElementById(id); }
+function esc(t){ var d = document.createElement('div'); d.textContent = t==null ? '' : t; return d.innerHTML; }
+function absoluta(rel){ try{ return new URL(rel, location.href).href.replace(/^https?:\/\//,''); }catch(e){ return rel; } }
+function hora(h){ return String(h).replace(/^0/,''); }
+
+var fecha = (location.search.match(/[?&]fecha=(\d{4}-\d{2}-\d{2})/)||[])[1] || U.clave(new Date());
+var mdCache = {};
+
+/* Markdown mínimo (negritas, listas de uno o dos niveles y párrafos) */
+function mdHtml(md){
+  var out = '', nivel = 0;
+  function cerrar(hasta){ while(nivel>hasta){ out += '</ul>'; nivel--; } }
+  md.split('\n').forEach(function(l){
+    var m = l.match(/^(\s*)[-*]\s+(.*)$/), t;
+    if(m){ var n = m[1].length>=2 ? 2 : 1; while(nivel<n){ out += '<ul>'; nivel++; } cerrar(n); t = m[2]; out += '<li>'+linea(t)+'</li>'; }
+    else if(l.trim()){ cerrar(0); out += '<p>'+linea(l.trim())+'</p>'; }
+  });
+  cerrar(0); return out;
+  function linea(x){ return esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
+}
+/* del .md de la situación, el bloque de «Actividades por bloque» que toca en esa sesión: «### 2. Título (S3-S4)» */
+function bloqueDe(md, n){
+  var ls = md.split('\n'), dentro = false, buf = [], tit = '';
+  for(var i=0;i<ls.length;i++){
+    var m = ls[i].match(/^###\s+(?:\d+\.\s*)?(.*?)\s*\(S(\d+)(?:\s*-\s*S?(\d+))?\)\s*$/);
+    if(m){ if(dentro) break; var a = +m[2], b = +(m[3]||m[2]); if(n>=a && n<=b){ dentro = true; tit = m[1]; } continue; }
+    if(dentro){ if(/^##\s/.test(ls[i]) || /^###\s/.test(ls[i])) break; buf.push(ls[i]); }
+  }
+  return dentro ? { titulo:tit, html:mdHtml(buf.join('\n')) } : null;
+}
+function leerMd(sda){
+  if(!sda.md) return Promise.resolve('');
+  if(mdCache[sda.md]!=null) return Promise.resolve(mdCache[sda.md]);
+  return fetch(JAVI.BASE+'data/sda/'+sda.md, { cache:'no-store' }).then(function(r){ return r.ok ? r.text() : ''; })
+    .then(function(t){ t = t.split(/\n##\s+Encargo para Claude Code/)[0]; mdCache[sda.md] = t; return t; }).catch(function(){ return ''; });
+}
+
+function bloqueSesion(s, plan, sd, md){
+  var tit = plan && plan.titulo || sd && sd.sesion.titulo || 'Sin planificar';
+  var obj = plan && plan.objetivo || sd && sd.sesion.objetivo || '';
+  var h = '<div class="b"><h2>'+esc(s.grupo)+' · '+(ASIG[s.asig]||s.asig)+' ('+hora(s.ini)+' – '+hora(s.fin)+') · '+esc(tit)+'</h2>';
+  if(obj) h += '<p><b>Qué toca:</b> '+esc(obj)+'</p>';
+  if(sd) h += '<p class="gris">'+esc(sd.sda.titulo)+(sd.sda.unidad ? ' · '+esc(sd.sda.unidad) : '')+' · sesión '+(sd.i+1)+' de '+sd.sda.sesiones.length+'</p>';
+  var fases = plan && plan.fases || [];
+  if(fases.length){
+    h += '<h3>Fases de la sesión</h3>';
+    fases.forEach(function(f){
+      h += '<p><span class="t">'+esc(f.duracion ? String(f.duracion).replace(/\s*(min|\'|′)?$/,' min') : '·')+'</span> <b>'+esc(f.nombre||'Fase')+'</b>'+(f.descripcion ? ': '+esc(f.descripcion) : '')+(f.materiales ? ' <span class="gris">(Material: '+esc(f.materiales)+')</span>' : '')+'</p>';
+      if(f.tipo==='ruleta' && f.preguntas){ h += '<ul>'+String(f.preguntas).split('\n').filter(function(x){ return x.trim(); }).map(function(x){ return '<li>'+esc(x.trim())+'</li>'; }).join('')+'</ul>'; }
+    });
+  }
+  var bl = sd && md ? bloqueDe(md, sd.i+1) : null;
+  if(bl) h += '<h3>Del tema: '+esc(bl.titulo)+'</h3>'+bl.html;
+  if(sd){
+    var juegos = [], enl = sd.sda.enlaces || {};
+    String(sd.sesion.interactivas||'').replace(/I-\d+[^,;]*/g, function(x){ var c = x.match(/I-\d+/)[0]; juegos.push({ n:x.trim(), url:enl[c] ? absoluta(JAVI.BASE+'sda/'+enl[c]) : '' }); return x; });
+    var fichas = (sd.sda.recursos||[]).filter(function(r){ return (r.sesiones||[]).indexOf(sd.i+1)>=0; });
+    if(juegos.length || fichas.length){
+      h += '<h3>En la web, si hay pizarra digital (opcional)</h3><ul>';
+      juegos.forEach(function(j){ h += '<li>'+esc(j.n)+(j.url ? ': <b>'+esc(j.url)+'</b>' : '')+'</li>'; });
+      fichas.forEach(function(r){ h += '<li>'+esc(r.n)+': <b>'+esc(absoluta(JAVI.BASE+'sda/'+r.url))+'</b></li>'; });
+      h += '</ul>';
+    }
+  }
+  if(!obj && !fases.length && !bl) h += '<p class="gris">No hay nada planificado para esta sesión: escribe aquí qué deben hacer.</p>';
+  return h+'</div>';
+}
+
+function pintar(){
+  var H = JAVI.horario(), box = $('hoja'), p = fecha.split('-'), d = JAVI.diaSemana(fecha);
+  $('fFecha').value = fecha;
+  document.title = 'Hoja para la sustitución · '+p[2]+'-'+p[1]+'-'+p[0];
+  var cab = '<div class="cab"><h1>Plan del día · '+DIAS[d]+' '+(+p[2])+' de '+MESES[+p[1]-1]+' de '+p[0]+'</h1><p class="sub">Maestro Javi (ausente) · Para la persona que sustituye</p></div>';
+  if(!H){ box.innerHTML = cab+'<p>No se ha podido leer el horario.</p>'; return; }
+  if(JAVI.festivos().indexOf(fecha)>=0 || d===0 || d===6){ box.innerHTML = cab+'<p>Este día no hay clase.</p>'; return; }
+  var ses = JAVI.sesionesDelDia(fecha).slice().sort(function(a,b){ return a.ini.localeCompare(b.ini); });
+  if(!ses.length){ box.innerHTML = cab+'<p>No hay sesiones en el horario de este día.</p>'; return; }
+  var libre = $('cLibre').checked;
+  var datos = ses.map(function(s){ return { s:s, plan:JAVI.planDe(s.grupo, fecha, s.asig), sd:JAVI.sdaDeSesion(s.grupo, fecha, s.asig), libre: libre && s.asig==='EF' }; });
+  Promise.all(datos.map(function(x){ return x.sd && !x.libre ? leerMd(x.sd.sda) : Promise.resolve(''); })).then(function(mds){
+    var filas = datos.map(function(x){
+      var tit = x.plan && x.plan.titulo || x.sd && x.sd.sesion.titulo || '';
+      return { ini:x.s.ini, html:'<tr'+(x.libre ? ' class="libre"' : '')+'><td>'+hora(x.s.ini)+' – '+hora(x.s.fin)+'</td><td><b>'+esc(x.s.grupo)+'</b> · '+(ASIG[x.s.asig]||x.s.asig)+'</td><td>'+(x.libre ? TXT_LIBRE : '<b>'+esc(tit||'Sin planificar')+'</b>. Detalle abajo.')+'</td></tr>' };
+    });
+    (H.franjas||[]).forEach(function(f){ if(f.tipo==='recreo') filas.push({ ini:f.ini, html:'<tr><td>'+hora(f.ini)+' – '+hora(f.fin)+'</td><td colspan="2">Recreo</td></tr>' }); });
+    filas.sort(function(a,b){ return a.ini.localeCompare(b.ini); });
+    var h = cab+'<table class="h"><tr><th style="width:20%">Hora</th><th style="width:26%">Clase</th><th>Qué se hace</th></tr>'+filas.map(function(f){ return f.html; }).join('')+'</table>';
+    datos.forEach(function(x, i){ if(!x.libre) h += bloqueSesion(x.s, x.plan, x.sd, mds[i]); });
+    h += '<div class="b notas"><h3>Notas para quien sustituye</h3><p class="gris">Escribe aquí lo que haga falta (dónde está el material, a quién preguntar, qué hacer si sobra tiempo…).</p></div>';
+    box.innerHTML = h;
+  });
+}
+function ir(f){ fecha = f; try{ history.replaceState(null, '', '?fecha='+f+(JAVI.ES_PROFE ? '&profe' : '')); }catch(e){} pintar(); }
+function saltar(n){ var f = fecha; do{ f = JAVI.sumarDias(f, n); }while(JAVI.diaSemana(f)===0 || JAVI.diaSemana(f)===6); ir(f); }
+$('bAnt').addEventListener('click', function(){ saltar(-1); });
+$('bSig').addEventListener('click', function(){ saltar(1); });
+$('fFecha').addEventListener('change', function(){ if(this.value) ir(this.value); });
+$('cLibre').addEventListener('change', pintar);
+$('bImprimir').addEventListener('click', function(){ window.print(); });
+JAVI.listo(pintar);
+</script>
+</body>
+</html>

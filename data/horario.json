@@ -1,0 +1,42 @@
+{
+ "_nota": "Horario de Javi en el colegio nuevo (desde diciembre de 2026): solo EF en 5ºA y 6ºA. dia: 1 = lunes … 5 = viernes. PENDIENTE: Javi tiene que pasar sus horas de EF. Si cambia el horario, cambia solo este archivo.",
+ "festivos": [
+  "2026-12-08"
+ ],
+ "_festivos": "Días sin clase fijos (se suman a los de Planificación → Días sin clase).",
+ "dias": [
+  "Lunes",
+  "Martes",
+  "Miércoles",
+  "Jueves",
+  "Viernes"
+ ],
+ "franjas": [
+  {
+   "ini": "09:00",
+   "fin": "09:30",
+   "tipo": "reduccion"
+  },
+  {
+   "ini": "09:30",
+   "fin": "12:00",
+   "tipo": "clases"
+  },
+  {
+   "ini": "12:00",
+   "fin": "12:30",
+   "tipo": "recreo"
+  },
+  {
+   "ini": "12:30",
+   "fin": "13:30",
+   "tipo": "clases"
+  },
+  {
+   "ini": "13:30",
+   "fin": "14:00",
+   "tipo": "reduccion"
+  }
+ ],
+ "sesiones": []
+}

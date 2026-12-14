@@ -1,0 +1,44 @@
+{
+ "_nota": "Colegio nuevo (desde diciembre de 2026). Javi solo da EF a 5ºA y 6ºA. Por privacidad, cada alumno es su APODO (y su número de lista en «num»), nunca su nombre real. El apodo es su clave en la Hoja: no cambiarlo cuando ya tenga puntos (si hace falta, desde el panel del profe, que guarda el nombre anterior en «antes»). Los cambios del panel del profe (altas, bajas, apodo, aspecto) se guardan en la Hoja y se aplican encima de esta lista.",
+ "grupos": {
+  "5ºA": {
+   "sistema": "ef",
+   "asignaturas": [
+    "EF"
+   ],
+   "alumnos": []
+  },
+  "6ºA": {
+   "sistema": "ef",
+   "asignaturas": [
+    "EF"
+   ],
+   "alumnos": [
+    {"n":"Eliii","num":1,"chica":true},
+    {"n":"Facu Bernal","num":2},
+    {"n":"Pauliii","num":3,"chica":true},
+    {"n":"Duritas","num":4},
+    {"n":"NOAvita","num":5,"chica":true},
+    {"n":"Lolita67","num":6,"chica":true},
+    {"n":"Sergy","num":7},
+    {"n":"Antgargar","num":8},
+    {"n":"Lunita","num":9,"chica":true},
+    {"n":"Enrococo","num":10},
+    {"n":"Ale","num":11},
+    {"n":"Hibapibala","num":12},
+    {"n":"Lau","num":13,"chica":true},
+    {"n":"Nevado","num":14},
+    {"n":"Yoryi","num":15},
+    {"n":"MariaEsthersita","num":16,"chica":true},
+    {"n":"Guillota","num":17},
+    {"n":"Ferdinand","num":18},
+    {"n":"PerezRBB","num":19},
+    {"n":"Angy","num":20,"chica":true},
+    {"n":"Aylin1986","num":21,"chica":true},
+    {"n":"Marcelita67","num":22,"chica":true},
+    {"n":"Soldado","num":23},
+    {"n":"Marquitos","num":24}
+   ]
+  }
+ }
+}
