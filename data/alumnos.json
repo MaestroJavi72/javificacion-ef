@@ -6,7 +6,32 @@
    "asignaturas": [
     "EF"
    ],
-   "alumnos": []
+   "alumnos": [
+    {"n":"Ismaleon","num":1},
+    {"n":"CarmonaSFC","num":2},
+    {"n":"Castito5","num":3},
+    {"n":"Saraw","num":4,"chica":true},
+    {"n":"Avellana","num":5,"chica":true},
+    {"n":"Monispitas","num":6,"chica":true},
+    {"n":"Anita","num":7,"chica":true},
+    {"n":"D. Villa","num":8},
+    {"n":"KarenXD","num":9,"chica":true},
+    {"n":"Angeetoti","num":10,"chica":true},
+    {"n":"Fabi","num":11},
+    {"n":"Anameishion","num":12,"chica":true},
+    {"n":"Saritaaa 🐱","num":13,"chica":true},
+    {"n":"Charles8","num":14},
+    {"n":"Morgartin","num":15},
+    {"n":"Mariquilla 👩🏽","num":16,"chica":true},
+    {"n":"Olirrap","num":17},
+    {"n":"A. Castrin","num":18},
+    {"n":"Izan67","num":19},
+    {"n":"Pablito67","num":20},
+    {"n":"Hugito26","num":21},
+    {"n":"Dy_lans","num":22},
+    {"n":"Jeronimito","num":23},
+    {"n":"Geneprime4","num":24}
+   ]
   },
   "6ºA": {
    "sistema": "ef",
