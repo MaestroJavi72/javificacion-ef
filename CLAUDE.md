@@ -17,7 +17,7 @@ Cada módulo es una carpeta con su `index.html` autocontenido, sin build, que ca
 | `boveda/` | Autoevaluación de la clase, galeones de todos y recompensas de clase. |
 | `sorteos/` | Responsable del día y capitanes (sin repetir). |
 | `sesion/` | Sesión por fases y Ruleta de preguntas. |
-| `ef/teoria/` | Teoría de EF para días de lluvia (`data/ef-teoria.json`; textos escritos para 3º-4º, Javi los irá adaptando), notas por criterio de 5º/6º. |
+| `ef/teoria/` | Teoría de EF para días de lluvia (`data/ef-teoria.json`; 8 temas reescritos para 5º-6º el 14/12/2026 siguiendo el Plan Lector del cole (Instrucciones de 21/6/2023): ANTES preguntas + palabras clave, DURANTE lectura en voz alta por párrafos (con «¿Quién lee?») y a veces tabla/etiqueta, DESPUÉS comprensión literal/inferencial/crítica + debate; cada pregunta de la prueba lleva `nivel` L/I/C), notas por criterio de 5º/6º. |
 | `ef/aula.html`, `ef/azucar.html`, `ef/tiempo.html` | EF en el aula, experimento del azúcar, tiempo para bajar (30 min). |
 | `sda/?id=maleficio-ef` | SA «El Maleficio de la Discordia» (hecha para 3º-4º; sin programar en el horario: `grupos: []` en `data/sda/indice.json`). |
 | `planificacion/`, `resumen/`, `profe/` | Planificación (solo EF), resumen de la semana, panel del profe (alumnos, mundo, enlaces). |

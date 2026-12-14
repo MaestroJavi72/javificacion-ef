@@ -43,6 +43,24 @@ select option{color:#111}
 .diapo li{font-size:clamp(20px,2.7vw,30px);line-height:1.3;padding-left:1.3em;position:relative}
 .diapo li::before{content:'✦';position:absolute;left:0;color:var(--acento)}
 .diapo .pensar{font-size:clamp(22px,3vw,34px);font-style:italic;max-width:900px}
+/* plan lector: antes / durante / después */
+.diapo .fase{font-family:var(--f-sub);font-size:13px;letter-spacing:.18em;text-transform:uppercase;padding:4px 12px;border-radius:999px;background:var(--acento);color:var(--acento-tinta)}
+.diapo .lect{font-size:clamp(19px,2.3vw,27px);line-height:1.5;max-width:1000px;text-align:left;text-wrap:pretty}
+.diapo h2.peq{font-size:clamp(22px,3vw,34px)}
+.diapo .tipoTxt{font-size:14px;color:var(--tinta-suave);font-style:italic}
+.diapo .lee{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:15px}
+.diapo .lee .nom{font-weight:700;color:var(--acento-2);font-size:18px}
+.diapo dl.vocab{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;max-width:1000px;text-align:left;font-size:clamp(17px,2vw,24px);line-height:1.3}
+.diapo dl.vocab dt{font-weight:700;color:var(--acento-2)}
+.diapo table.tabla{border-collapse:collapse;max-width:1000px;font-size:clamp(16px,1.9vw,22px);text-align:left}
+.diapo table.tabla th,.diapo table.tabla td{border:1px solid var(--panel-borde);padding:6px 10px}
+.diapo table.tabla th{background:rgba(0,0,0,.25)}
+.diapo .notaT{font-size:15px;color:var(--tinta-suave);max-width:1000px}
+.diapo ul.compr li b{color:var(--acento-2)}
+.hoja .lectH p{font-size:14px;line-height:1.5;margin:0 0 6px;text-align:justify}
+.hoja table{border-collapse:collapse;font-size:13px;margin:6px 0}
+.hoja th,.hoja td{border:1px solid #888;padding:3px 7px;text-align:left}
+.hoja .vocH{font-size:13px;margin:0 0 6px 18px}
 .nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;flex-wrap:wrap}
 .puntos{display:flex;gap:6px}
 .puntos i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25)}
@@ -286,24 +304,51 @@ $('listaTemas').addEventListener('click', function(e){ var b = e.target.closest(
 $('selTema').addEventListener('change', function(){ ponerTema(this.value); });
 
 /* ---------- teoría (diapositivas) ---------- */
+/* Orden de las diapositivas (Plan Lector, Instrucciones de 21/6/2023): ANTES (preguntas previas + palabras clave) →
+   DURANTE (lectura en voz alta por párrafos y, si hay, el texto discontinuo) → lo más importante (teoría) →
+   DESPUÉS (comprensión literal, inferencial y crítica + debate). Un tema sin «lectura» sale como antes. */
+var NIVEL = { L:'Lo dice el texto (literal)', I:'Piensa y busca (inferencial)', C:'¿Tú qué opinas? (crítica)' };
+function tablaHTML(tb, cls){
+  return '<table'+(cls ? ' class="'+cls+'"' : '')+'><tr>'+tb.cab.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join('')+'</tr>'+
+    tb.filas.map(function(f){ return '<tr>'+f.map(function(c){ return '<td>'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+'</table>';
+}
+function diapos(t){
+  var L = [], lista = function(a){ return '<ul>'+a.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'; };
+  if(t.antes){
+    L.push({ fase:'Antes de leer', ic:'🤔', t:'¿Qué sabemos?', resp:true, html:lista(t.antes.preg) });
+    L.push({ fase:'Antes de leer', ic:'🔤', t:'Palabras clave', html:'<dl class="vocab">'+t.antes.vocab.map(function(v){ return '<dt>'+esc(v[0])+'</dt><dd>'+esc(v[1])+'</dd>'; }).join('')+'</dl>' });
+  }
+  if(t.lectura){
+    var lp = t.lectura.p, tb = t.lectura.tabla, tot = lp.length + (tb ? 1 : 0);
+    lp.forEach(function(p, i){
+      L.push({ fase:'Durante la lectura · '+(i+1)+' de '+tot, ic:'📖', t:t.lectura.t, lee:true,
+        html:(i===0 ? '<div class="tipoTxt">'+esc(t.lectura.tipo)+'</div>' : '')+'<p class="lect">'+esc(p)+'</p>' });
+    });
+    if(tb) L.push({ fase:'Durante la lectura · '+tot+' de '+tot, ic:'', t:tb.t, peque:true, lee:true, html:tablaHTML(tb, 'tabla')+(tb.nota ? '<p class="notaT">'+esc(tb.nota)+'</p>' : '') });
+  }
+  t.teoria.forEach(function(d){ L.push({ fase:t.lectura ? 'Lo más importante' : '', ic:d.ic, t:d.t, html:lista(d.p) }); });
+  if(t.despues) L.push({ fase:'Después de leer', ic:'🔎', t:'¿Lo has entendido?', resp:true,
+    html:'<ul class="compr">'+['literal','inferencial','critica'].map(function(k, i){ return '<li><b>'+esc(NIVEL['LIC'.charAt(i)])+':</b> '+esc(t.despues[k])+'</li>'; }).join('')+'</ul>' });
+  L.push({ fase:t.despues ? 'Después de leer · debate' : '', ic:'💬', t:'Para pensar', resp:!!t.despues,
+    html:'<p class="pensar">'+esc(t.pensar)+'</p><button class="btn" type="button" id="aJuegos">🎮 ¡A jugar!</button>' });
+  return L;
+}
 var diapo = 0;
 function pintarTeoria(){
-  var n = T.teoria.length + 1, h;
-  if(diapo < T.teoria.length){
-    var d = T.teoria[diapo];
-    h = '<div class="ic">'+d.ic+'</div><h2>'+esc(d.t)+'</h2><ul>'+d.p.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
-  } else {
-    h = '<div class="ic">💬</div><h2>Para pensar</h2><p class="pensar">'+esc(T.pensar)+'</p><button class="btn" type="button" id="aJuegos">🎮 ¡A jugar!</button>';
-  }
+  var L = diapos(T), n = L.length; if(diapo>n-1) diapo = n-1;
+  var d = L[diapo];
+  var h = (d.fase ? '<div class="fase">'+esc(d.fase)+'</div>' : '')+(d.ic ? '<div class="ic">'+d.ic+'</div>' : '')+'<h2'+(d.peque ? ' class="peq"' : '')+'>'+esc(d.t)+'</h2>'+d.html+
+    (d.lee || d.resp ? '<div class="lee" id="quienL"></div>' : '');
   if(diapo===0) h = '<div class="estado" style="font-size:18px">'+T.ic+' '+esc(T.t)+'</div>'+h;
   $('diapo').innerHTML = h;
   var aj = $('aJuegos'); if(aj) aj.addEventListener('click', function(){ verVista('juegos'); });
+  if($('quienL')) quien($('quienL'), null, d.lee ? '📢 ¿Quién lee?' : '¿Quién responde?');
   $('dPuntos').innerHTML = Array.apply(null, Array(n)).map(function(_, i){ return '<i'+(i===diapo ? ' class="on"' : '')+'></i>'; }).join('');
   $('dAnt').disabled = diapo===0; $('dSig').disabled = diapo===n-1;
   $('dCrits').innerHTML = 'Criterios de evaluación ('+(curso(G)==='5' ? '5º' : '6º')+'): '+T.crit.map(function(c){ return '<b>EF '+c+'</b> '+esc(textoCrit(c)); }).join(' · ');
 }
 $('dAnt').addEventListener('click', function(){ if(diapo>0){ diapo--; pintarTeoria(); } });
-$('dSig').addEventListener('click', function(){ if(diapo<T.teoria.length){ diapo++; pintarTeoria(); } });
+$('dSig').addEventListener('click', function(){ if(diapo<diapos(T).length-1){ diapo++; pintarTeoria(); } });
 document.addEventListener('keydown', function(e){
   if(VISTA!=='teoria' || /input|select|textarea/i.test((e.target.tagName||''))) return;
   if(e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); $('dSig').click(); }
@@ -311,9 +356,9 @@ document.addEventListener('keydown', function(e){
 });
 
 /* ---------- ¿quién responde? (al azar sin repetir, o a mano) ---------- */
-function quien(caja, alElegir){
+function quien(caja, alElegir, etiqueta){
   var r = JAVI.grupo(G); if(!r){ caja.innerHTML = ''; return; }
-  caja.innerHTML = '<button class="mini" type="button" data-q="azar">🎲 ¿Quién responde?</button><span class="nom">'+esc(quien.actual||'')+'</span>'+
+  caja.innerHTML = '<button class="mini" type="button" data-q="azar">🎲 '+esc(etiqueta||'¿Quién responde?')+'</button><span class="nom">'+esc(quien.actual||'')+'</span>'+
     '<select aria-label="Elegir alumno"><option value="">o elige…</option>'+r.nombres.map(function(n){ return '<option>'+esc(n)+'</option>'; }).join('')+'</select>';
   function poner(n){ quien.actual = n; caja.querySelector('.nom').textContent = n; if(alElegir) alElegir(n); }
   caja.querySelector('[data-q]').addEventListener('click', function(){
@@ -322,7 +367,7 @@ function quien(caja, alElegir){
     poner(quien.cola.shift());
   });
   caja.querySelector('select').addEventListener('change', function(){
-    var v = this.value; if(!v) return;
+    var v = this.value; this.blur(); if(!v) return;   /* blur: que las flechas del mando sigan pasando diapositivas */
     if(!JAVI.protegerClase(G, { alAbrir:function(){ poner(v); } })) return;
     poner(v);
   });
@@ -452,13 +497,14 @@ function pintarOral(){
   }
   var qi = oral.orden[oral.pos], q = T.prueba[qi];
   if(!oral.ops) oral.ops = mezcla(q.o.map(function(x, i){ return i; }));
-  h += '<p class="marcador">Pregunta '+(oral.pos+1)+' de '+oral.orden.length+' · criterio EF '+q.c+'</p><div class="quien" id="quienO"></div>'+
+  h += '<p class="marcador">Pregunta '+(oral.pos+1)+' de '+oral.orden.length+' · criterio EF '+q.c+(q.nivel && NIVEL[q.nivel] ? ' · '+NIVEL[q.nivel] : '')+'</p><div class="quien" id="quienO"></div>'+
     (oral.marcado==null ? '<div class="crono"><div class="seg" aria-live="off">'+cronoSeg+'</div><div class="ops2">'+[20,25,30].map(function(n){ return '<button type="button" data-seg="'+n+'" aria-pressed="'+(n===cronoSeg)+'">'+n+' s</button>'; }).join('')+'<button type="button" data-oral="crono" title="Volver a empezar la cuenta">↺</button></div></div>' : '')+
     '<div class="preg">'+esc(q.p)+'</div><div class="ops">'+
     oral.ops.map(function(i, n){ var cl = oral.marcado==null ? '' : (i===q.ok ? ' ok' : ''); return '<button type="button" class="'+cl+'" disabled><b>'+'ABC'.charAt(n)+'</b>'+esc(q.o[i])+'</button>'; }).join('')+'</div>';
   if(oral.marcado==null) h += '<div class="nav"><button class="btn" style="background:#2a8f4a;border-color:#2a8f4a;color:#fff" type="button" data-oral="1">✅ Acierta</button><button class="btn" style="background:#b8323a;border-color:#b8323a;color:#fff" type="button" data-oral="0">❌ Falla</button><button class="btn sec" type="button" data-oral="ver">👁️ Ver la respuesta</button><button class="btn sec" type="button" data-oral="sig">Siguiente ›</button></div>';
   else h += '<div class="expl '+(oral.marcado ? 'ok' : 'ko')+'">'+(oral.quien ? esc(oral.quien)+': ' : '')+(oral.marcado ? 'acierto ✅' : oral.marcado===0 ? 'fallo ❌' : '')+' '+esc(q.e)+'</div><div class="nav"><button class="btn" type="button" data-oral="sig">Siguiente ›</button></div>';
   z.innerHTML = h;
+  quien.actual = oral.quien || '';   /* no arrastrar el último lector de la teoría */
   quien($('quienO'), function(n){ oral.quien = n; if(oral.marcado==null) arrancarCrono(); });
   if(oral.quien) $('quienO').querySelector('.nom').textContent = oral.quien;
   if(oral.marcado==null){ if(oral.cronoDe!==oral.pos){ oral.cronoDe = oral.pos; arrancarCrono(); } else { clearInterval(cronoT); cronoT = setInterval(pintarCrono, 200); pintarCrono(); } }
@@ -620,6 +666,11 @@ function pintarFicha(){
   var sol = $('fSol').checked, rnd = semilla('ficha|'+T.id), vf = [];
   T.juegos.forEach(function(j){ if(j.tipo==='vf') vf = j.items.slice(0, 5); });
   var h = '<h1>'+T.ic+' '+esc(T.t)+'</h1><div class="datos"><span>Nombre:</span><span style="flex:.5">Curso: '+esc(G)+'</span><span style="flex:.5">Fecha:</span></div>'+
+    (T.lectura ? '<h2>Lectura: '+esc(T.lectura.t)+' <small style="font-weight:400;font-style:italic">('+esc(T.lectura.tipo)+')</small></h2><div class="lectH">'+
+      T.lectura.p.map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('')+
+      (T.lectura.tabla ? '<b style="font-size:13px">'+esc(T.lectura.tabla.t)+'</b>'+tablaHTML(T.lectura.tabla)+(T.lectura.tabla.nota ? '<p style="font-size:12px">'+esc(T.lectura.tabla.nota)+'</p>' : '') : '')+'</div>'+
+      (T.antes ? '<p class="vocH">'+T.antes.vocab.map(function(v){ return '<b>'+esc(v[0])+':</b> '+esc(v[1]); }).join(' · ')+'</p>' : '')+
+      (T.despues ? '<h2>Comprensión de la lectura</h2><ol>'+['literal','inferencial','critica'].map(function(k){ return '<li>'+esc(T.despues[k])+'<div class="lineas"><div></div><div></div></div></li>'; }).join('')+'</ol>' : '') : '')+
     '<div class="rec"><b>Recuerda</b><ul>'+T.teoria.map(function(d){ return '<li><b>'+esc(d.t)+':</b> '+esc(d.p[0])+'</li>'; }).join('')+'</ul></div>'+
     '<h2>1. Rodea la respuesta correcta</h2><ol>'+T.prueba.map(function(q){
       var ord = mezcla(q.o.map(function(x, i){ return i; }), rnd);

@@ -1,266 +1,2737 @@
 {
- "_nota": "Teoría de EF para días de lluvia o de clase en el aula (3º y 4º). Cada tema: teoría en diapositivas, juegos para la pizarra y una prueba evaluable con el criterio de cada pregunta (Orden de 30 de mayo de 2023). Textos originales para 3º-4º. En prueba, ok = posición de la respuesta correcta en o (empieza en 0).",
+ "_nota": "Teoría de EF para 5º y 6º (3er ciclo) para días de lluvia o de clase en el aula. Sigue las Instrucciones de 21 de junio de 2023 sobre la lectura (Plan Lector): cada tema tiene ANTES (preguntas previas y palabras clave), DURANTE (lectura en voz alta por párrafos, a veces con texto discontinuo: tabla o etiqueta) y DESPUÉS (preguntas de comprensión literal, inferencial y crítica + debate). Luego teoría en diapositivas, juegos para la pizarra y una prueba evaluable con el criterio de cada pregunta (Orden de 30 de mayo de 2023). En prueba, ok = posición de la respuesta correcta en o (empieza en 0); nivel = L literal, I inferencial, C crítica. Textos originales.",
  "temas": [
   {
    "id": "moverse",
    "ic": "🏃",
-   "t": "¡A moverse! Actividad física y salud",
-   "crit": ["1.1"],
-   "intro": "Por qué moverse cada día nos hace más fuertes, más felices y nos ayuda a pensar mejor.",
-   "teoria": [
-    { "ic": "❤️", "t": "Moverse es salud", "p": ["Cuando nos movemos, el corazón y los pulmones trabajan y se hacen más fuertes.", "Los huesos y los músculos crecen sanos.", "Dormimos mejor y estamos de mejor humor."] },
-    { "ic": "⏱️", "t": "60 minutos al día", "p": ["Los niños y niñas necesitan al menos 60 minutos de actividad física cada día.", "No hace falta hacerlo de golpe: el recreo, ir andando al cole, jugar en el parque… ¡todo suma!", "Si te cansas un poco y respiras más rápido, lo estás haciendo bien."] },
-    { "ic": "💪", "t": "Las capacidades físicas", "p": ["Resistencia: aguantar mucho rato haciendo algo (correr, nadar).", "Fuerza: empujar, levantar, saltar, trepar.", "Velocidad: hacer algo lo más rápido posible.", "Flexibilidad: estirarnos y llegar más lejos con el cuerpo."] },
-    { "ic": "🚲", "t": "Desplazamientos activos", "p": ["Ir andando, en bici o en patinete al cole es moverse sin darte cuenta.", "Además, no contamina: es bueno para ti y para el planeta.", "Subir escaleras en lugar de usar el ascensor también cuenta."] },
-    { "ic": "🧠", "t": "Cuerpo activo, mente activa", "p": ["Después de moverte, te concentras mejor en clase.", "El ejercicio ayuda a quitar los nervios y el enfado.", "Jugar con otros nos ayuda a hacer amigos."] },
-    { "ic": "🛋️", "t": "Cuidado con el sedentarismo", "p": ["Sedentarismo es pasar demasiado tiempo sentado o tumbado sin moverse.", "Mucho rato de sofá, pantallas y poco juego no es bueno para la salud.", "Truco: cada hora sentado, levántate y muévete un poco."] }
+   "t": "Actividad física y salud: el motor del cuerpo",
+   "crit": [
+    "1.1",
+    "1.2"
    ],
-   "pensar": "¿Qué podrías hacer esta semana para moverte un poco más? Di dos ideas.",
+   "intro": "Qué le pasa al cuerpo cuando nos movemos, cómo medir el pulso y cuánta actividad necesitamos.",
+   "antes": {
+    "preg": [
+     "¿Qué le pasa a tu corazón cuando corres? ¿Cómo lo notas?",
+     "¿Es lo mismo «hacer deporte» que «hacer actividad física»? ¿Por qué?",
+     "Lee el título de la lectura: ¿de qué crees que va a tratar?"
+    ],
+    "vocab": [
+     [
+      "Frecuencia cardíaca",
+      "Número de veces que late el corazón en un minuto (pulsaciones por minuto)."
+     ],
+     [
+      "Intensidad",
+      "Lo fuerte o suave que es un esfuerzo."
+     ],
+     [
+      "Resistencia aeróbica",
+      "Aguantar un esfuerzo largo y moderado gracias al oxígeno que respiramos."
+     ],
+     [
+      "Sedentarismo",
+      "Pasar demasiado tiempo sentado o tumbado sin moverse."
+     ],
+     [
+      "Capacidades físicas básicas",
+      "Resistencia, fuerza, velocidad y flexibilidad."
+     ]
+    ]
+   },
+   "lectura": {
+    "t": "El motor que llevas dentro",
+    "tipo": "Texto informativo",
+    "p": [
+     "Tu corazón es un músculo del tamaño de tu puño que no descansa nunca. Cada vez que late, empuja la sangre por todo el cuerpo para llevar oxígeno y energía a los músculos. Cuando estás sentado late más despacio; cuando corres, los músculos piden más oxígeno y el corazón acelera. Por eso notas el pulso más rápido y respiras con más fuerza.",
+     "Ese número de latidos por minuto se llama frecuencia cardíaca. Puedes medirla tú mismo: coloca dos dedos en el cuello, a un lado de la garganta, o en la muñeca; cuenta los latidos durante 15 segundos y multiplica por 4. Si la mides en reposo y después de un esfuerzo, verás cuánto ha trabajado tu corazón.",
+     "La Organización Mundial de la Salud recomienda que los niños y niñas de vuestra edad hagan, de media, al menos 60 minutos al día de actividad física moderada o vigorosa. Además, al menos tres días a la semana conviene hacer actividades intensas y ejercicios que fortalezcan músculos y huesos, como saltar, trepar o empujar.",
+     "¿Cómo sabes si un esfuerzo es moderado o vigoroso? Hay un truco sencillo, la prueba del habla: si puedes hablar pero no cantar, la intensidad es moderada; si apenas puedes decir unas palabras seguidas, es vigorosa. Con el entrenamiento, el corazón se vuelve más eficaz: en cada latido mueve más sangre, así que en reposo necesita latir menos veces."
+    ]
+   },
+   "teoria": [
+    {
+     "ic": "❤️",
+     "t": "Qué pasa en el cuerpo al movernos",
+     "p": [
+      "Los músculos necesitan más oxígeno y energía.",
+      "El corazón late más deprisa (sube la frecuencia cardíaca) y respiramos más rápido y más hondo.",
+      "Sudamos para que el cuerpo no se caliente demasiado."
+     ]
+    },
+    {
+     "ic": "💪",
+     "t": "Las capacidades físicas básicas",
+     "p": [
+      "Resistencia: mantener un esfuerzo mucho tiempo (aeróbica: largo y moderado; anaeróbica: corto e intenso).",
+      "Fuerza: vencer una resistencia: empujar, levantar, saltar, lanzar.",
+      "Velocidad: reaccionar o moverse en el menor tiempo posible.",
+      "Flexibilidad: amplitud de movimiento de articulaciones y músculos."
+     ]
+    },
+    {
+     "ic": "📏",
+     "t": "Intensidad: dosificar el esfuerzo",
+     "p": [
+      "Ligera: andar tranquilo; puedes cantar.",
+      "Moderada: andar rápido, bici suave; puedes hablar, pero no cantar.",
+      "Vigorosa: correr, nadar rápido, un partido; casi no puedes hablar.",
+      "Dosificar es repartir la energía para aguantar toda la actividad."
+     ]
+    },
+    {
+     "ic": "🧠",
+     "t": "Beneficios para cuerpo y mente",
+     "p": [
+      "Cuerpo: corazón y pulmones más eficaces, huesos y músculos más fuertes.",
+      "Mente: mejora la atención, reduce el estrés y ayuda a dormir mejor.",
+      "Social: hacemos amigos, cooperamos y aprendemos a convivir."
+     ]
+    },
+    {
+     "ic": "🛋️",
+     "t": "El sedentarismo",
+     "p": [
+      "Es pasar demasiado tiempo sentado o tumbado, sobre todo con pantallas de ocio.",
+      "Aunque hagas deporte, conviene cortar los ratos largos sentado.",
+      "Ir andando o en bici, subir escaleras o jugar en el recreo también suman."
+     ]
+    }
+   ],
+   "despues": {
+    "literal": "¿Cómo se mide la frecuencia cardíaca? Explica los pasos.",
+    "inferencial": "¿Por qué un corazón entrenado late menos veces en reposo?",
+    "critica": "¿Crees que llegas a 60 minutos de actividad física al día? ¿Qué cambiarías?"
+   },
+   "pensar": "Debate: «Si juego al fútbol dos tardes a la semana, da igual lo que haga el resto del tiempo». ¿Estáis de acuerdo? Dad razones.",
    "juegos": [
-    { "tipo": "clasifica", "t": "¿Activo o sedentario?", "cajas": ["🏃 Activo", "🛋️ Sedentario"], "items": [["Ir al cole andando", 0], ["Jugar a la consola toda la tarde", 1], ["Montar en bici", 0], ["Saltar a la comba", 0], ["Ver la tele tres horas seguidas", 1], ["Subir por las escaleras", 0], ["Jugar al pichi en el recreo", 0], ["Ir siempre en coche aunque esté cerca", 1], ["Bailar", 0], ["Estar tumbado con el móvil", 1], ["Nadar en la piscina", 0], ["Pasear al perro", 0]] },
-    { "tipo": "vf", "t": "¿Verdadero o falso?", "items": [["Los niños y niñas deben moverse al menos 60 minutos al día.", true, "Es lo que recomiendan los médicos: una hora o más cada día."], ["Solo hacemos actividad física en la clase de EF.", false, "También en el recreo, en el parque, yendo andando o en bici…"], ["El corazón es un músculo y se hace más fuerte con el ejercicio.", true, "Sí: con el ejercicio el corazón bombea mejor."], ["Moverse nos ayuda a concentrarnos mejor en clase.", true, "Después de moverte, el cerebro trabaja mejor."], ["La flexibilidad es correr muy rápido.", false, "Eso es la velocidad. La flexibilidad es poder estirarse."], ["Ir andando al cole es un desplazamiento activo.", true, "Andando, en bici o en patinete: ¡te mueves y no contaminas!"], ["Estar muchas horas sentado es bueno para la salud.", false, "Eso es sedentarismo: hay que levantarse y moverse."], ["El ejercicio ayuda a estar de buen humor.", true, "Al movernos nos sentimos mejor y más tranquilos."]] },
-    { "tipo": "clasifica", "t": "¿Qué capacidad física es?", "cajas": ["🫁 Resistencia", "💪 Fuerza", "⚡ Velocidad", "🤸 Flexibilidad"], "items": [["Correr 10 minutos sin parar", 0], ["Levantar una caja pesada", 1], ["Ganar una carrera de 20 metros", 2], ["Tocarte los pies sin doblar las rodillas", 3], ["Nadar mucho rato", 0], ["Trepar por una cuerda", 1], ["Reaccionar rápido a una señal", 2], ["Hacer el puente", 3]] }
+    {
+     "tipo": "clasifica",
+     "t": "¿Qué intensidad?",
+     "cajas": [
+      "🚶 Ligera",
+      "🚴 Moderada",
+      "🔥 Vigorosa"
+     ],
+     "items": [
+      [
+       "Pasear tranquilo",
+       0
+      ],
+      [
+       "Correr una carrera de relevos",
+       2
+      ],
+      [
+       "Montar en bici por el parque",
+       1
+      ],
+      [
+       "Colocar el material",
+       0
+      ],
+      [
+       "Jugar un partido de baloncesto",
+       2
+      ],
+      [
+       "Andar a paso rápido al cole",
+       1
+      ],
+      [
+       "Saltar a la comba sin parar",
+       2
+      ],
+      [
+       "Nadar a toda velocidad",
+       2
+      ],
+      [
+       "Bailar a ritmo suave",
+       1
+      ],
+      [
+       "Estirar al final de la clase",
+       0
+      ]
+     ]
+    },
+    {
+     "tipo": "clasifica",
+     "t": "¿Qué capacidad física?",
+     "cajas": [
+      "🫁 Resistencia",
+      "💪 Fuerza",
+      "⚡ Velocidad",
+      "🤸 Flexibilidad"
+     ],
+     "items": [
+      [
+       "Correr 10 minutos sin parar",
+       0
+      ],
+      [
+       "Salir rápido al oír el silbato",
+       2
+      ],
+      [
+       "Tocar las puntas de los pies sin doblar las rodillas",
+       3
+      ],
+      [
+       "Lanzar un balón medicinal",
+       1
+      ],
+      [
+       "Nadar mucho rato a ritmo suave",
+       0
+      ],
+      [
+       "Sprint de 20 metros",
+       2
+      ],
+      [
+       "Trepar por la espaldera",
+       1
+      ],
+      [
+       "Abrir mucho las piernas (spagat)",
+       3
+      ]
+     ]
+    },
+    {
+     "tipo": "vf",
+     "t": "¿Verdadero o falso?",
+     "items": [
+      [
+       "La frecuencia cardíaca es el número de latidos del corazón en un minuto.",
+       true,
+       "Se mide en pulsaciones por minuto."
+      ],
+      [
+       "Para medir el pulso cuento 15 segundos y multiplico por 4.",
+       true,
+       "15 segundos × 4 = 1 minuto."
+      ],
+      [
+       "Si puedo cantar mientras corro, el esfuerzo es vigoroso.",
+       false,
+       "Si puedes cantar, la intensidad es ligera."
+      ],
+      [
+       "Entrenar dos días evita todos los efectos del sedentarismo.",
+       false,
+       "También hay que cortar los ratos largos sentado."
+      ],
+      [
+       "La OMS recomienda al menos 60 minutos al día de actividad moderada o vigorosa.",
+       true,
+       "De media, cada día."
+      ],
+      [
+       "La flexibilidad es la capacidad de correr deprisa.",
+       false,
+       "Eso es la velocidad."
+      ]
+     ]
+    }
    ],
    "prueba": [
-    { "p": "¿Cuánto tiempo de actividad física al día necesitan los niños y niñas?", "o": ["Al menos 60 minutos", "10 minutos", "Solo los días de EF"], "ok": 0, "c": "1.1", "e": "Una hora o más cada día." },
-    { "p": "¿Cuál de estos es un desplazamiento activo?", "o": ["Ir al cole en coche", "Ir al cole en bici", "Ir al cole en autobús"], "ok": 1, "c": "1.1", "e": "En bici te mueves tú y no contaminas." },
-    { "p": "¿Qué es el sedentarismo?", "o": ["Hacer mucho deporte", "Pasar demasiado tiempo sin moverse", "Comer mucha fruta"], "ok": 1, "c": "1.1", "e": "Mucho tiempo sentado o tumbado sin moverse." },
-    { "p": "Correr mucho rato sin pararte es…", "o": ["Resistencia", "Flexibilidad", "Fuerza"], "ok": 0, "c": "1.1", "e": "Aguantar mucho tiempo es resistencia." },
-    { "p": "¿Qué le pasa al corazón cuando hacemos ejercicio a menudo?", "o": ["Se hace más débil", "Se hace más fuerte", "No le pasa nada"], "ok": 1, "c": "1.1", "e": "El corazón es un músculo y se entrena." },
-    { "p": "¿Cuál es un beneficio del ejercicio para la mente?", "o": ["Nos concentramos mejor", "Nos enfadamos más", "Dormimos peor"], "ok": 0, "c": "1.1", "e": "Moverse ayuda a pensar y a estar tranquilos." },
-    { "p": "Si llevas una hora sentado, lo mejor es…", "o": ["Seguir sentado otra hora", "Levantarte y moverte un poco", "Tumbarte en el sofá"], "ok": 1, "c": "1.1", "e": "Romper el tiempo sentado es muy sano." },
-    { "p": "¿Cuál de estas actividades es un ocio activo?", "o": ["Jugar a la pelota en el parque", "Ver vídeos en la tablet", "Jugar a la consola"], "ok": 0, "c": "1.1", "e": "En el parque te mueves y juegas con otros." },
-    { "p": "Estirarte para tocarte los pies trabaja la…", "o": ["Velocidad", "Flexibilidad", "Resistencia"], "ok": 1, "c": "1.1", "e": "Estirarse es flexibilidad." },
-    { "p": "Ir andando o en bici al cole, además de sano, es bueno para…", "o": ["El planeta, porque no contamina", "Llegar más cansado", "Nada más"], "ok": 0, "c": "1.1", "e": "Es un desplazamiento sostenible." }
+    {
+     "p": "Según el texto, ¿qué es la frecuencia cardíaca?",
+     "o": [
+      "El número de latidos del corazón en un minuto",
+      "La fuerza con la que respiramos",
+      "La temperatura del cuerpo"
+     ],
+     "ok": 0,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "Se mide en pulsaciones por minuto."
+    },
+    {
+     "p": "¿Cuánta actividad física diaria recomienda la OMS a tu edad?",
+     "o": [
+      "Al menos 30 minutos",
+      "Al menos 60 minutos de media",
+      "Solo los fines de semana"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "Al menos 60 minutos al día, de media."
+    },
+    {
+     "p": "Para medir el pulso cuentas los latidos 15 segundos y…",
+     "o": [
+      "los multiplicas por 4",
+      "los divides entre 2",
+      "les sumas 60"
+     ],
+     "ok": 0,
+     "c": "1.2",
+     "nivel": "L",
+     "e": "15 × 4 = 60 segundos."
+    },
+    {
+     "p": "Corres y solo puedes decir dos o tres palabras seguidas. ¿Qué intensidad es?",
+     "o": [
+      "Ligera",
+      "Moderada",
+      "Vigorosa"
+     ],
+     "ok": 2,
+     "c": "1.2",
+     "nivel": "I",
+     "e": "Si casi no puedes hablar, es vigorosa."
+    },
+    {
+     "p": "¿Por qué se acelera el corazón al correr?",
+     "o": [
+      "Porque los músculos necesitan más oxígeno",
+      "Porque el corazón se cansa",
+      "Porque hace calor fuera"
+     ],
+     "ok": 0,
+     "c": "1.1",
+     "nivel": "I",
+     "e": "Tiene que llevar más sangre con oxígeno a los músculos."
+    },
+    {
+     "p": "¿Qué capacidad física usas al trepar por la espaldera?",
+     "o": [
+      "Flexibilidad",
+      "Fuerza",
+      "Velocidad"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "Vences el peso de tu cuerpo: fuerza."
+    },
+    {
+     "p": "Una deportista entrenada tiene menos pulsaciones en reposo porque…",
+     "o": [
+      "su corazón está enfermo",
+      "su corazón mueve más sangre en cada latido",
+      "no necesita oxígeno"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "I",
+     "e": "El corazón entrenado es más eficaz."
+    },
+    {
+     "p": "En una carrera larga, ¿qué es dosificar el esfuerzo?",
+     "o": [
+      "Salir lo más rápido posible",
+      "Repartir la energía para llegar al final",
+      "Pararse cada poco"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "I",
+     "e": "Así aguantas toda la carrera."
+    },
+    {
+     "p": "Lucas entrena dos tardes y el resto del tiempo está con la consola. ¿Qué le aconsejarías?",
+     "o": [
+      "Nada, ya entrena bastante",
+      "Que corte los ratos sentado y se mueva más cada día",
+      "Que deje de entrenar"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "C",
+     "e": "La actividad tiene que estar en el día a día."
+    },
+    {
+     "p": "¿Qué opción suma más actividad física a tu día?",
+     "o": [
+      "Ir en coche al cole y ver series",
+      "Ir andando al cole y jugar en el recreo",
+      "Estudiar sentado toda la tarde"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "C",
+     "e": "Los desplazamientos activos y el juego suman."
+    }
    ]
   },
   {
    "id": "comer",
-   "ic": "🍎",
-   "t": "Comer bien para jugar mejor",
-   "crit": ["1.2"],
-   "intro": "La comida es la gasolina del cuerpo: aprendemos a elegir la mejor.",
-   "teoria": [
-    { "ic": "⛽", "t": "La comida es nuestra energía", "p": ["Para correr, jugar y pensar, el cuerpo necesita energía.", "Esa energía sale de lo que comemos y bebemos.", "Comer variado y en su justa medida es la clave."] },
-    { "ic": "🍽️", "t": "El plato saludable", "p": ["La mitad del plato: verduras, hortalizas y fruta.", "Un cuarto: pan, pasta, arroz o patatas (mejor integrales).", "Un cuarto: legumbres, huevo, pescado o carne.", "Para beber: agua."] },
-    { "ic": "🥕", "t": "Cinco al día", "p": ["Toma al menos 5 raciones de fruta y verdura cada día.", "Cuantos más colores en el plato, mejor.", "La fruta es el mejor postre y la mejor merienda."] },
-    { "ic": "🥛", "t": "Un buen desayuno", "p": ["El desayuno nos da energía para empezar la mañana.", "Un desayuno completo tiene: un lácteo, un cereal (pan, tostada) y una fruta.", "Sin desayunar, nos cansamos antes y prestamos menos atención."] },
-    { "ic": "💧", "t": "¡Agua!", "p": ["El agua es la mejor bebida.", "Bebe antes, durante y después de hacer ejercicio.", "Los refrescos y zumos de bote tienen mucho azúcar: solo de vez en cuando."] },
-    { "ic": "🍭", "t": "De vez en cuando", "p": ["Chuches, bollería, patatas fritas de bolsa y refrescos: solo en ocasiones especiales.", "Tienen mucho azúcar, sal o grasa y poca cosa buena.", "No hay que prohibirlo todo: hay que saber elegir."] }
+   "ic": "🥗",
+   "t": "Alimentación y nutrición para rendir",
+   "crit": [
+    "1.1",
+    "1.4"
    ],
-   "pensar": "¿Cómo es tu desayuno? ¿Le falta algo para ser completo?",
+   "intro": "Los nutrientes, el plato saludable, la hidratación y cómo leer una etiqueta.",
+   "antes": {
+    "preg": [
+     "¿Qué has desayunado hoy? ¿Crees que te da energía para toda la mañana?",
+     "¿Has leído alguna vez la etiqueta de un alimento? ¿Qué pone?",
+     "¿Por qué crees que los deportistas cuidan tanto lo que comen?"
+    ],
+    "vocab": [
+     [
+      "Nutriente",
+      "Sustancia de los alimentos que el cuerpo usa para tener energía, crecer y funcionar."
+     ],
+     [
+      "Hidratos de carbono",
+      "Nutrientes que dan energía: pan, pasta, arroz, patata, fruta."
+     ],
+     [
+      "Proteínas",
+      "Nutrientes que construyen y reparan los músculos: huevo, pescado, legumbres."
+     ],
+     [
+      "Ultraprocesado",
+      "Producto industrial con muchos añadidos (azúcar, sal, grasas), como la bollería o los refrescos."
+     ],
+     [
+      "Hidratación",
+      "Mantener el agua que el cuerpo necesita."
+     ]
+    ]
+   },
+   "lectura": {
+    "t": "La gasolina del deportista",
+    "tipo": "Texto informativo + etiqueta (texto discontinuo)",
+    "p": [
+     "Comer y nutrirse no es lo mismo. Comer es tomar alimentos; nutrirse es lo que hace el cuerpo después: separa los nutrientes y los usa. Los hidratos de carbono son la gasolina principal de los músculos; las proteínas, los ladrillos que los construyen y reparan; las grasas guardan energía de reserva, y las vitaminas y los minerales ayudan a que todo funcione.",
+     "Un truco para comer equilibrado es el plato saludable: la mitad del plato, verduras y frutas; un cuarto, cereales como pan, arroz o pasta, mejor integrales; y el otro cuarto, proteínas como legumbres, pescado, huevos o carne. Para beber, agua. En Andalucía tenemos un gran aliado: la dieta mediterránea, con aceite de oliva, legumbres, frutas, verduras y pescado.",
+     "El agua es imprescindible. Al hacer ejercicio sudamos y perdemos líquido; si no lo recuperamos, rendimos menos, nos cansamos antes y puede dolernos la cabeza. Lo mejor es beber agua antes, durante y después de la actividad, a pequeños sorbos, sin esperar a tener mucha sed.",
+     "Los productos ultraprocesados, como la bollería, los refrescos o muchos aperitivos de bolsa, suelen llevar mucho azúcar, sal o grasas de poca calidad. Tomarlos de vez en cuando no es un problema, pero no deben sustituir a la comida de verdad. Para descubrirlos hay que aprender a leer las etiquetas: los ingredientes aparecen ordenados de mayor a menor cantidad."
+    ],
+    "tabla": {
+     "t": "Etiqueta de unas galletas inventadas, «Choco-Max» (por 100 g)",
+     "cab": [
+      "Información nutricional",
+      "Por 100 g"
+     ],
+     "filas": [
+      [
+       "Energía",
+       "480 kcal"
+      ],
+      [
+       "Grasas",
+       "20 g"
+      ],
+      [
+       "— de las cuales saturadas",
+       "9 g"
+      ],
+      [
+       "Hidratos de carbono",
+       "68 g"
+      ],
+      [
+       "— de los cuales azúcares",
+       "32 g"
+      ],
+      [
+       "Proteínas",
+       "6 g"
+      ],
+      [
+       "Sal",
+       "0,8 g"
+      ]
+     ],
+     "nota": "Ingredientes: harina de trigo, azúcar, aceite de palma, cacao (5 %), jarabe de glucosa, sal."
+    }
+   },
+   "teoria": [
+    {
+     "ic": "🍞",
+     "t": "Los nutrientes y su función",
+     "p": [
+      "Hidratos de carbono → energía (pan, pasta, arroz, patata, fruta).",
+      "Proteínas → construir y reparar (legumbres, huevo, pescado, carne, lácteos).",
+      "Grasas → energía de reserva; mejor las del aceite de oliva y los frutos secos.",
+      "Vitaminas, minerales y fibra → que todo funcione (frutas y verduras)."
+     ]
+    },
+    {
+     "ic": "🍽️",
+     "t": "El plato saludable",
+     "p": [
+      "½ verduras y frutas.",
+      "¼ cereales, mejor integrales.",
+      "¼ proteínas: legumbres, pescado, huevos, carne.",
+      "Para beber, agua; para cocinar y aliñar, aceite de oliva."
+     ]
+    },
+    {
+     "ic": "💧",
+     "t": "Hidratación",
+     "p": [
+      "Agua antes, durante y después del ejercicio.",
+      "A pequeños sorbos, sin esperar a tener mucha sed.",
+      "Los refrescos y las bebidas energéticas no sirven para hidratarse."
+     ]
+    },
+    {
+     "ic": "🏷️",
+     "t": "Leer etiquetas",
+     "p": [
+      "Los ingredientes van de mayor a menor cantidad.",
+      "Fíjate en los azúcares, la sal y las grasas saturadas.",
+      "Si el azúcar está entre los primeros ingredientes, es un producto muy dulce."
+     ]
+    },
+    {
+     "ic": "⏰",
+     "t": "Comer antes y después de moverse",
+     "p": [
+      "Un buen desayuno da energía para toda la mañana.",
+      "Tras una comida grande, espera un rato antes de un esfuerzo intenso.",
+      "Después del ejercicio: agua y algo nutritivo, como fruta o un bocadillo."
+     ]
+    }
+   ],
+   "despues": {
+    "literal": "¿Cuáles son las tres partes del plato saludable?",
+    "inferencial": "Mira la etiqueta de «Choco-Max»: ¿cuál es el segundo ingrediente? ¿Qué te dice eso de las galletas?",
+    "critica": "Muchos anuncios de comida salen con deportistas famosos. ¿Te fías de esos anuncios? ¿Por qué?"
+   },
+   "pensar": "Debate: «En las máquinas de los polideportivos solo debería haber agua y comida saludable». ¿A favor o en contra?",
    "juegos": [
-    { "tipo": "clasifica", "t": "¿Cada día o de vez en cuando?", "cajas": ["✅ Cada día", "⏳ De vez en cuando"], "items": [["Fruta", 0], ["Chuches", 1], ["Agua", 0], ["Verduras", 0], ["Refresco con azúcar", 1], ["Pan", 0], ["Bollería industrial", 1], ["Legumbres (lentejas, garbanzos)", 0], ["Patatas fritas de bolsa", 1], ["Leche o yogur", 0], ["Pescado", 0], ["Hamburguesa con patatas fritas", 1]] },
-    { "tipo": "clasifica", "t": "Completa el plato saludable", "cajas": ["🥦 Verduras y frutas", "🍞 Cereales", "🍳 Proteínas"], "items": [["Lechuga", 0], ["Arroz", 1], ["Huevo", 2], ["Manzana", 0], ["Pasta", 1], ["Pescado", 2], ["Tomate", 0], ["Pan integral", 1], ["Lentejas", 2], ["Zanahoria", 0], ["Patata cocida", 1], ["Pollo", 2]] },
-    { "tipo": "vf", "t": "¿Verdadero o falso?", "items": [["El agua es la mejor bebida para hacer deporte.", true, "Sí: hay que beber agua antes, durante y después."], ["Desayunar no sirve para nada.", false, "El desayuno nos da la energía de la mañana."], ["Debemos tomar 5 raciones de fruta y verdura al día.", true, "Es el famoso «5 al día»."], ["Los refrescos tienen mucho azúcar.", true, "Por eso son solo para de vez en cuando."], ["La mitad del plato saludable son chuches.", false, "¡La mitad son verduras y frutas!"], ["La fruta es una buena merienda.", true, "Fácil, rica y sana."], ["Si hago deporte puedo comer bollería todos los días.", false, "Hacer deporte no convierte la bollería en sana."], ["Comer variado es comer de todo un poco.", true, "Variado y en su justa medida."]] }
+    {
+     "tipo": "clasifica",
+     "t": "¿Qué nutriente tiene más?",
+     "cajas": [
+      "⚡ Hidratos",
+      "🧱 Proteínas",
+      "🫒 Grasas"
+     ],
+     "items": [
+      [
+       "Pan",
+       0
+      ],
+      [
+       "Huevo",
+       1
+      ],
+      [
+       "Aceite de oliva",
+       2
+      ],
+      [
+       "Pescado",
+       1
+      ],
+      [
+       "Arroz",
+       0
+      ],
+      [
+       "Mantequilla",
+       2
+      ],
+      [
+       "Pollo",
+       1
+      ],
+      [
+       "Patata",
+       0
+      ],
+      [
+       "Nueces",
+       2
+      ],
+      [
+       "Pasta",
+       0
+      ]
+     ]
+    },
+    {
+     "tipo": "clasifica",
+     "t": "¿Cada día o de vez en cuando?",
+     "cajas": [
+      "✅ Cada día",
+      "⏸️ De vez en cuando"
+     ],
+     "items": [
+      [
+       "Fruta",
+       0
+      ],
+      [
+       "Refresco",
+       1
+      ],
+      [
+       "Verdura",
+       0
+      ],
+      [
+       "Bollería",
+       1
+      ],
+      [
+       "Agua",
+       0
+      ],
+      [
+       "Chucherías",
+       1
+      ],
+      [
+       "Pan integral",
+       0
+      ],
+      [
+       "Patatas fritas de bolsa",
+       1
+      ],
+      [
+       "Yogur natural",
+       0
+      ],
+      [
+       "Pizza congelada",
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "vf",
+     "t": "¿Verdadero o falso?",
+     "items": [
+      [
+       "Comer y nutrirse significan lo mismo.",
+       false,
+       "Comer es tomar alimentos; nutrirse es lo que hace el cuerpo con ellos."
+      ],
+      [
+       "Las proteínas ayudan a construir y reparar los músculos.",
+       true,
+       "Por eso son importantes después de entrenar."
+      ],
+      [
+       "En la etiqueta, los ingredientes van de menor a mayor cantidad.",
+       false,
+       "Van de mayor a menor."
+      ],
+      [
+       "Hay que beber agua solo cuando tienes muchísima sed.",
+       false,
+       "Mejor a sorbos, antes, durante y después."
+      ],
+      [
+       "La mitad del plato saludable son verduras y frutas.",
+       true,
+       "Y el resto, cereales y proteínas a partes iguales."
+      ],
+      [
+       "La dieta mediterránea usa el aceite de oliva como grasa principal.",
+       true,
+       "Es uno de sus pilares."
+      ]
+     ]
+    }
    ],
    "prueba": [
-    { "p": "¿Cuál es la mejor bebida para hacer ejercicio?", "o": ["Un refresco", "Agua", "Una bebida energética"], "ok": 1, "c": "1.2", "e": "El agua: antes, durante y después." },
-    { "p": "En el plato saludable, ¿qué ocupa la mitad?", "o": ["La carne", "Las verduras y frutas", "El pan"], "ok": 1, "c": "1.2", "e": "La mitad: verduras, hortalizas y frutas." },
-    { "p": "¿Qué significa «5 al día»?", "o": ["5 comidas de chuches", "5 raciones de fruta y verdura", "5 vasos de refresco"], "ok": 1, "c": "1.2", "e": "Cinco raciones de fruta y verdura cada día." },
-    { "p": "¿Cuál es un desayuno completo?", "o": ["Leche, tostada y fruta", "Un zumo de bote", "Nada, para no llegar tarde"], "ok": 0, "c": "1.2", "e": "Lácteo + cereal + fruta." },
-    { "p": "¿Cuál de estos alimentos es de «de vez en cuando»?", "o": ["Manzana", "Lentejas", "Bollería"], "ok": 2, "c": "1.2", "e": "La bollería tiene mucho azúcar y grasa." },
-    { "p": "¿Cuál es la mejor merienda antes de ir a entrenar?", "o": ["Una fruta y un bocadillo pequeño", "Una bolsa de chuches", "Un refresco"], "ok": 0, "c": "1.2", "e": "Da energía de la buena." },
-    { "p": "¿Qué alimento tiene proteínas?", "o": ["El huevo", "La lechuga", "El azúcar"], "ok": 0, "c": "1.2", "e": "Huevo, pescado, carne y legumbres." },
-    { "p": "Si no desayunas, por la mañana…", "o": ["Rindes más", "Te cansas antes y atiendes peor", "No pasa nada"], "ok": 1, "c": "1.2", "e": "Te falta energía." },
-    { "p": "¿Por qué los refrescos son solo para de vez en cuando?", "o": ["Porque tienen mucho azúcar", "Porque tienen muchas vitaminas", "Porque son agua"], "ok": 0, "c": "1.2", "e": "Mucho azúcar y nada de lo bueno." },
-    { "p": "Comer variado significa…", "o": ["Comer siempre lo mismo", "Comer de todo un poco", "Comer solo lo que más me gusta"], "ok": 1, "c": "1.2", "e": "De todo un poco y en su medida." }
+    {
+     "p": "Según el texto, ¿qué nutrientes son la gasolina principal de los músculos?",
+     "o": [
+      "Los hidratos de carbono",
+      "Las vitaminas",
+      "La sal"
+     ],
+     "ok": 0,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "Dan la energía principal."
+    },
+    {
+     "p": "¿Qué ocupa la mitad del plato saludable?",
+     "o": [
+      "Carne y pescado",
+      "Verduras y frutas",
+      "Pan y pasta"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "La mitad: verduras y frutas."
+    },
+    {
+     "p": "¿Cuándo hay que beber agua al hacer ejercicio?",
+     "o": [
+      "Solo al terminar",
+      "Antes, durante y después",
+      "Nunca durante"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "A pequeños sorbos en los tres momentos."
+    },
+    {
+     "p": "En «Choco-Max», el azúcar es el segundo ingrediente. Eso significa que…",
+     "o": [
+      "tiene muy poco azúcar",
+      "tiene mucho azúcar",
+      "no lleva azúcar"
+     ],
+     "ok": 1,
+     "c": "1.4",
+     "nivel": "I",
+     "e": "Los ingredientes van de mayor a menor cantidad."
+    },
+    {
+     "p": "Para reparar los músculos después de entrenar, ¿qué cena ayuda más?",
+     "o": [
+      "Tortilla con ensalada",
+      "Un refresco con patatas fritas",
+      "Solo un zumo"
+     ],
+     "ok": 0,
+     "c": "1.1",
+     "nivel": "I",
+     "e": "El huevo aporta proteínas y la ensalada, vitaminas."
+    },
+    {
+     "p": "¿Qué suelen tener en exceso los ultraprocesados?",
+     "o": [
+      "Agua y fibra",
+      "Azúcar, sal o grasas de poca calidad",
+      "Vitaminas"
+     ],
+     "ok": 1,
+     "c": "1.4",
+     "nivel": "L",
+     "e": "Por eso son para «de vez en cuando»."
+    },
+    {
+     "p": "Si no bebes nada en un partido largo con calor, lo más probable es que…",
+     "o": [
+      "rindas más",
+      "te canses antes",
+      "no notes nada"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "I",
+     "e": "Al sudar pierdes líquido y rindes menos."
+    },
+    {
+     "p": "¿Cuál es la grasa principal de la dieta mediterránea?",
+     "o": [
+      "La mantequilla",
+      "El aceite de oliva",
+      "El aceite de palma"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "El aceite de oliva."
+    },
+    {
+     "p": "Un anuncio dice que un refresco «es el de los campeones». ¿Qué piensas?",
+     "o": [
+      "Que es sano porque sale un deportista",
+      "Que es publicidad: hay que mirar la etiqueta",
+      "Que hay que beberlo antes de jugar"
+     ],
+     "ok": 1,
+     "c": "1.4",
+     "nivel": "C",
+     "e": "La publicidad quiere vender; la etiqueta dice lo que lleva."
+    },
+    {
+     "p": "¿Qué merienda es la más equilibrada antes de entrenar?",
+     "o": [
+      "Bollo y refresco",
+      "Bocadillo de pan integral y una fruta",
+      "Chucherías"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "C",
+     "e": "Energía de calidad y vitaminas."
+    }
    ]
   },
   {
    "id": "higiene",
    "ic": "🧼",
-   "t": "Higiene y equipación",
-   "crit": ["1.2"],
-   "intro": "Ir limpio y bien equipado a EF es cuidarte a ti y a los demás.",
-   "teoria": [
-    { "ic": "👟", "t": "La equipación de EF", "p": ["Ropa deportiva cómoda que deje moverse.", "Zapatillas de deporte bien atadas (¡cordones con doble nudo!).", "Pelo largo recogido.", "Sin pulseras, collares, relojes ni pendientes largos: pueden hacer daño."] },
-    { "ic": "🎒", "t": "La bolsa de aseo", "p": ["Una camiseta limpia para cambiarte.", "Una toallita o toalla pequeña.", "Jabón o toallitas, peine y desodorante si lo usas.", "Una botella de agua con tu nombre."] },
-    { "ic": "🚿", "t": "Después de EF", "p": ["Cuando sudamos, la ropa se moja y huele.", "Al terminar: lávate la cara, las manos y cámbiate de camiseta.", "En casa, una buena ducha."] },
-    { "ic": "🙌", "t": "Manos limpias", "p": ["Lávate las manos con agua y jabón: antes de comer, después de ir al baño y después de EF.", "Frota bien entre los dedos y las uñas, unos 20 segundos.", "Así no pasamos microbios a los demás."] },
-    { "ic": "☀️", "t": "Con calor y al aire libre", "p": ["Gorra y crema protectora cuando hace sol.", "Bebe agua a menudo.", "En duchas o piscinas, usa chanclas para evitar hongos."] },
-    { "ic": "🦷", "t": "Higiene de cada día", "p": ["Dientes: tres veces al día, sobre todo antes de dormir.", "Uñas cortas y limpias.", "Ropa limpia cada día."] }
+   "t": "Higiene, equipación y cuidado del cuerpo",
+   "crit": [
+    "1.2",
+    "1.3"
    ],
-   "pensar": "¿Qué llevas tú en la bolsa de aseo? ¿Qué te falta?",
+   "intro": "Para qué sirve el sudor, cómo asearse, qué equipación llevar y cómo protegerse del sol.",
+   "antes": {
+    "preg": [
+     "¿Por qué crees que sudamos al hacer ejercicio?",
+     "¿Qué llevas en la mochila los días de Educación Física?",
+     "¿Qué podría pasar si haces deporte con los cordones desatados o con pulseras?"
+    ],
+    "vocab": [
+     [
+      "Termorregulación",
+      "Mantener estable la temperatura del cuerpo (el sudor nos refresca)."
+     ],
+     [
+      "Transpirable",
+      "Tejido que deja salir el sudor y el calor."
+     ],
+     [
+      "Ampolla",
+      "Bolsita de líquido en la piel provocada por el roce."
+     ],
+     [
+      "Hongos",
+      "Seres vivos diminutos que crecen en zonas húmedas, como entre los dedos de los pies."
+     ],
+     [
+      "Protector solar",
+      "Crema que protege la piel de los rayos del sol."
+     ]
+    ]
+   },
+   "lectura": {
+    "t": "El sudor no es el enemigo",
+    "tipo": "Texto informativo",
+    "p": [
+     "Cuando haces ejercicio, tus músculos producen calor. Para que la temperatura del cuerpo no suba demasiado, la piel suelta sudor; al evaporarse, el sudor se lleva parte de ese calor. Es un sistema de refrigeración natural llamado termorregulación. Curiosamente, el sudor recién salido casi no huele: el mal olor aparece cuando las bacterias de la piel lo descomponen.",
+     "Por eso la higiene después de la actividad es tan importante. Lo ideal es ducharse al llegar a casa y, si no se puede, al menos lavarse la cara, las manos y las axilas y cambiarse de camiseta. Llevar en la mochila una camiseta de recambio, una toalla pequeña y una botella de agua marca la diferencia.",
+     "La equipación también cuida tu cuerpo. La ropa deportiva debe ser cómoda y transpirable, y el calzado, adecuado a la actividad, de tu talla y bien atado, para evitar torceduras y ampollas. Antes de empezar hay que quitarse pulseras, relojes, collares y pendientes grandes, recogerse el pelo largo y tirar el chicle, porque pueden provocar accidentes.",
+     "Al aire libre, el sol es otro factor. En las horas centrales del día hay que usar gorra y protector solar, beber a menudo y descansar a la sombra. Y en vestuarios y piscinas, las chanclas evitan el contagio de hongos, que adoran la humedad. Secarse bien entre los dedos de los pies es un gesto pequeño que evita muchos problemas."
+    ]
+   },
+   "teoria": [
+    {
+     "ic": "🌡️",
+     "t": "Para qué sirve el sudor",
+     "p": [
+      "Refrigera el cuerpo: al evaporarse se lleva el calor (termorregulación).",
+      "Al sudar perdemos agua y sales: hay que beber.",
+      "El mal olor lo producen las bacterias; por eso hay que lavarse."
+     ]
+    },
+    {
+     "ic": "🚿",
+     "t": "Higiene después de la actividad",
+     "p": [
+      "Ducha al llegar a casa (o, al menos, cara, manos y axilas).",
+      "Camiseta de recambio y toalla pequeña en la mochila.",
+      "Lavar la ropa deportiva después de usarla."
+     ]
+    },
+    {
+     "ic": "👟",
+     "t": "Equipación adecuada",
+     "p": [
+      "Ropa cómoda y transpirable.",
+      "Zapatillas deportivas de tu talla y bien atadas.",
+      "Sin pulseras, relojes, collares, pendientes grandes ni chicle. Pelo largo recogido."
+     ]
+    },
+    {
+     "ic": "☀️",
+     "t": "Sol y calor",
+     "p": [
+      "Gorra y protector solar en las horas centrales.",
+      "Beber a menudo y descansar a la sombra.",
+      "Si te mareas o te duele la cabeza con el calor, avisa enseguida."
+     ]
+    },
+    {
+     "ic": "🦶",
+     "t": "Cuidado de los pies",
+     "p": [
+      "Chanclas en vestuarios y piscinas para evitar hongos.",
+      "Secar bien entre los dedos.",
+      "Calcetines limpios y uñas cortas para evitar ampollas y heridas."
+     ]
+    }
+   ],
+   "despues": {
+    "literal": "Según el texto, ¿por qué huele mal el sudor?",
+    "inferencial": "¿Por qué crees que es peligroso hacer ejercicio con un chicle en la boca?",
+    "critica": "¿Tenéis en el cole buenas condiciones para asearos después de EF? ¿Qué propondrías?"
+   },
+   "pensar": "Debate: «Si no he sudado mucho, no hace falta cambiarse de camiseta». ¿Qué opináis?",
    "juegos": [
-    { "tipo": "clasifica", "t": "¿Sí o no en clase de EF?", "cajas": ["👍 Sí", "👎 No"], "items": [["Zapatillas bien atadas", 0], ["Chanclas", 1], ["Pelo recogido", 0], ["Collar largo", 1], ["Botella de agua", 0], ["Vaqueros apretados", 1], ["Camiseta de repuesto", 0], ["Reloj y pulseras", 1], ["Ropa deportiva cómoda", 0], ["Chicle en la boca", 1], ["Gorra si hace sol", 0], ["Zapatillas desatadas", 1]] },
-    { "tipo": "ordena", "t": "Ordena: al terminar la clase de EF", "pasos": ["Vuelta a la calma: estiramos y respiramos", "Bebo agua", "Me lavo la cara y las manos", "Me cambio de camiseta", "Guardo la ropa sudada en la bolsa", "En casa: ducha"] },
-    { "tipo": "vf", "t": "¿Verdadero o falso?", "items": [["Hay que lavarse las manos antes de comer.", true, "Con agua y jabón, unos 20 segundos."], ["Con las zapatillas desatadas no pasa nada.", false, "Te puedes tropezar y hacerte daño."], ["Es mejor quitarse las pulseras y relojes para EF.", true, "Pueden engancharse o hacer daño a alguien."], ["Después de sudar es bueno cambiarse de camiseta.", true, "La ropa mojada enfría y huele."], ["Basta con lavarse las manos solo con agua, un segundo.", false, "Con jabón y frotando bien."], ["En las duchas de la piscina es bueno llevar chanclas.", true, "Evitan los hongos de los pies."], ["Puedo compartir mi botella de agua con todos.", false, "Cada uno su botella: así no pasamos microbios."], ["El pelo largo, mejor recogido para hacer deporte.", true, "Así no te tapa los ojos ni se engancha."]] }
+    {
+     "tipo": "clasifica",
+     "t": "¿Sí o no en clase de EF?",
+     "cajas": [
+      "✅ Sí",
+      "❌ No"
+     ],
+     "items": [
+      [
+       "Zapatillas bien atadas",
+       0
+      ],
+      [
+       "Reloj y pulseras",
+       1
+      ],
+      [
+       "Camiseta transpirable",
+       0
+      ],
+      [
+       "Chicle en la boca",
+       1
+      ],
+      [
+       "Pelo largo recogido",
+       0
+      ],
+      [
+       "Collar largo",
+       1
+      ],
+      [
+       "Botella de agua",
+       0
+      ],
+      [
+       "Chanclas para correr",
+       1
+      ],
+      [
+       "Gorra si hace sol",
+       0
+      ],
+      [
+       "Pantalón vaquero",
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "ordena",
+     "t": "Después de la clase de EF",
+     "pasos": [
+      "Hacer la vuelta a la calma",
+      "Beber agua",
+      "Lavarse la cara y las manos",
+      "Cambiarse de camiseta",
+      "Guardar la ropa sucia en una bolsa",
+      "Ducharse al llegar a casa"
+     ]
+    },
+    {
+     "tipo": "vf",
+     "t": "¿Verdadero o falso?",
+     "items": [
+      [
+       "El sudor sirve para enfriar el cuerpo.",
+       true,
+       "Al evaporarse se lleva el calor."
+      ],
+      [
+       "El sudor recién salido es lo que huele mal.",
+       false,
+       "El olor aparece cuando las bacterias lo descomponen."
+      ],
+      [
+       "Hay que quitarse relojes y pulseras antes de la actividad.",
+       true,
+       "Pueden engancharse y causar heridas."
+      ],
+      [
+       "Los hongos de los pies crecen mejor en sitios secos.",
+       false,
+       "Les encanta la humedad."
+      ],
+      [
+       "Las chanclas en el vestuario ayudan a evitar contagios.",
+       true,
+       "Evitan el contacto con el suelo húmedo."
+      ]
+     ]
+    }
    ],
    "prueba": [
-    { "p": "¿Qué calzado es el adecuado para EF?", "o": ["Chanclas", "Zapatillas de deporte bien atadas", "Botas de agua"], "ok": 1, "c": "1.2", "e": "Zapatillas de deporte con los cordones atados." },
-    { "p": "¿Qué debes hacer al terminar la clase de EF?", "o": ["Lavarme y cambiarme de camiseta", "Nada", "Ponerme más ropa encima de la sudada"], "ok": 0, "c": "1.2", "e": "Aseo y camiseta limpia." },
-    { "p": "¿Por qué nos quitamos pulseras y collares para EF?", "o": ["Porque pesan mucho", "Porque pueden engancharse y hacer daño", "Porque se rompen"], "ok": 1, "c": "1.2", "e": "Es una norma de seguridad." },
-    { "p": "¿Cuándo hay que lavarse las manos?", "o": ["Solo cuando se ven sucias", "Antes de comer y después del baño", "Una vez a la semana"], "ok": 1, "c": "1.2", "e": "Y también después de EF." },
-    { "p": "¿Qué no debe faltar en la bolsa de aseo?", "o": ["Una camiseta limpia", "Un balón", "Un juguete"], "ok": 0, "c": "1.2", "e": "Camiseta limpia, toalla, jabón…" },
-    { "p": "Si hace mucho sol en el patio, conviene…", "o": ["Gorra, crema y beber agua", "Correr sin parar sin beber", "Ponerse un abrigo"], "ok": 0, "c": "1.2", "e": "Protegernos del sol y beber." },
-    { "p": "¿Por qué no compartimos la botella de agua?", "o": ["Para no pasar microbios", "Porque el agua se acaba", "Porque es de mala educación"], "ok": 0, "c": "1.2", "e": "Cada uno su botella." },
-    { "p": "¿Cuántas veces al día nos lavamos los dientes?", "o": ["Una a la semana", "Tres, sobre todo antes de dormir", "Nunca"], "ok": 1, "c": "1.2", "e": "Tres veces al día." },
-    { "p": "El pelo largo en EF va mejor…", "o": ["Suelto", "Recogido", "Con pinzas de metal"], "ok": 1, "c": "1.2", "e": "Recogido, para ver bien y no engancharse." },
-    { "p": "¿Para qué sirven las chanclas en las duchas de la piscina?", "o": ["Para nadar más rápido", "Para evitar hongos en los pies", "Para no mojarse"], "ok": 1, "c": "1.2", "e": "Protegen de los hongos." }
+    {
+     "p": "¿Cómo se llama el sistema que mantiene estable la temperatura del cuerpo?",
+     "o": [
+      "Termorregulación",
+      "Digestión",
+      "Respiración"
+     ],
+     "ok": 0,
+     "c": "1.2",
+     "nivel": "L",
+     "e": "El sudor es parte de la termorregulación."
+    },
+    {
+     "p": "¿Qué produce el mal olor del sudor?",
+     "o": [
+      "El agua",
+      "Las bacterias de la piel",
+      "La ropa nueva"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "L",
+     "e": "Las bacterias descomponen el sudor."
+    },
+    {
+     "p": "¿Qué hay que hacer con el pelo largo antes de la actividad?",
+     "o": [
+      "Dejarlo suelto",
+      "Recogerlo",
+      "Mojarlo"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "L",
+     "e": "Para ver bien y que no se enganche."
+    },
+    {
+     "p": "¿Por qué hay que llevar los cordones bien atados?",
+     "o": [
+      "Porque queda mejor",
+      "Para evitar tropiezos y torceduras",
+      "Para correr más despacio"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "I",
+     "e": "Un cordón suelto puede hacerte caer."
+    },
+    {
+     "p": "Si no puedes ducharte en el cole, ¿qué es lo más útil?",
+     "o": [
+      "No hacer nada",
+      "Lavarse cara, manos y axilas y cambiarse de camiseta",
+      "Echarse colonia encima"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "I",
+     "e": "Elimina el sudor y las bacterias."
+    },
+    {
+     "p": "¿Qué protección necesitas al sol en las horas centrales?",
+     "o": [
+      "Gorra y protector solar",
+      "Un abrigo",
+      "Ninguna"
+     ],
+     "ok": 0,
+     "c": "1.3",
+     "nivel": "L",
+     "e": "Y beber a menudo y buscar la sombra."
+    },
+    {
+     "p": "¿Por qué se recomienda ropa transpirable?",
+     "o": [
+      "Porque deja salir el sudor y el calor",
+      "Porque pesa más",
+      "Porque abriga mucho"
+     ],
+     "ok": 0,
+     "c": "1.2",
+     "nivel": "I",
+     "e": "Así el cuerpo se refrigera mejor."
+    },
+    {
+     "p": "¿Dónde conviene usar chanclas?",
+     "o": [
+      "En la pista",
+      "En vestuarios y piscinas",
+      "En clase"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "L",
+     "e": "Para evitar hongos."
+    },
+    {
+     "p": "Tu compañera quiere jugar con un collar largo porque «le da suerte». ¿Qué le dices?",
+     "o": [
+      "Que se lo deje, no pasa nada",
+      "Que se lo quite y lo guarde: puede engancharse",
+      "Que se lo dé a otra persona para que juegue con él"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "C",
+     "e": "La seguridad va primero."
+    },
+    {
+     "p": "¿Qué mochila de EF está mejor preparada?",
+     "o": [
+      "Solo el bocadillo",
+      "Agua, toalla pequeña y camiseta de recambio",
+      "El móvil y unas chanclas"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "C",
+     "e": "Lo necesario para hidratarse y asearse."
+    }
    ]
   },
   {
    "id": "descanso",
    "ic": "😴",
    "t": "Descanso, postura y pantallas",
-   "crit": ["1.2", "1.1"],
-   "intro": "Dormir bien, sentarse bien y no abusar de las pantallas también es salud.",
-   "teoria": [
-    { "ic": "🛏️", "t": "Dormir es entrenar", "p": ["Mientras dormimos, el cuerpo crece y se recupera.", "A vuestra edad hay que dormir entre 9 y 12 horas.", "Si duermes poco, al día siguiente estás cansado y de mal humor."] },
-    { "ic": "🌙", "t": "Trucos para dormir bien", "p": ["Acostarte más o menos a la misma hora.", "Apagar las pantallas un buen rato antes de dormir.", "Cenar ligero y no muy tarde."] },
-    { "ic": "🪑", "t": "Sentarse bien", "p": ["Espalda apoyada en el respaldo.", "Pies apoyados en el suelo.", "La mesa a la altura de los codos y la cabeza no muy agachada."] },
-    { "ic": "🎒", "t": "La mochila", "p": ["Llévala con las dos asas, bien pegada a la espalda.", "No debe pesar mucho: como mucho un 10 % de lo que pesas tú.", "Mejor aún: mochila de ruedas, sin arrastrarla por escaleras."] },
-    { "ic": "📦", "t": "Levantar cosas del suelo", "p": ["Dobla las rodillas, no la espalda.", "Espalda recta y el objeto cerca del cuerpo.", "Si pesa mucho, pide ayuda."] },
-    { "ic": "📱", "t": "Pantallas con cabeza", "p": ["Las pantallas para jugar o ver vídeos: como mucho 2 horas al día.", "Mucho rato quieto delante de una pantalla es sedentarismo.", "Haz descansos: mira lejos, levántate y muévete."] }
+   "crit": [
+    "1.2",
+    "1.1"
    ],
-   "pensar": "¿A qué hora te acuestas? ¿Cuántas horas duermes?",
+   "intro": "Qué hace el cuerpo mientras dormimos, cuántas horas necesitamos y cómo cuidar la espalda.",
+   "antes": {
+    "preg": [
+     "¿Cuántas horas duermes normalmente? ¿Te levantas descansado?",
+     "¿Usas pantallas justo antes de dormir?",
+     "¿Cómo llevas la mochila: a un hombro o con las dos asas?"
+    ],
+    "vocab": [
+     [
+      "Sueño profundo",
+      "Fase del sueño en la que el cuerpo descansa más y se recupera."
+     ],
+     [
+      "Melatonina",
+      "Sustancia que fabrica el cuerpo cuando oscurece y que nos da sueño."
+     ],
+     [
+      "Columna vertebral",
+      "Eje de huesos (vértebras) que sostiene el cuerpo y protege la médula."
+     ],
+     [
+      "Higiene postural",
+      "Hábitos para colocar bien el cuerpo al sentarnos, cargar peso o levantarnos."
+     ],
+     [
+      "Recuperación",
+      "Tiempo que necesita el cuerpo para reponerse de un esfuerzo."
+     ]
+    ]
+   },
+   "lectura": {
+    "t": "Mientras duermes, tu cuerpo trabaja",
+    "tipo": "Texto informativo + tabla (texto discontinuo)",
+    "p": [
+     "Parece que al dormir no hacemos nada, pero el cuerpo está muy ocupado. Durante el sueño profundo se reparan los músculos que han trabajado durante el día y se libera la hormona del crecimiento. Además, el cerebro ordena lo que has aprendido y guarda los recuerdos importantes. Por eso, después de dormir bien, rindes más en clase y en el deporte.",
+     "Los especialistas recomiendan que los niños y niñas de 6 a 12 años duerman entre 9 y 12 horas cada noche. Dormir menos durante muchos días seguidos nos deja más cansados e irritables y nos cuesta concentrarnos. Acostarse y levantarse a horas parecidas, también el fin de semana, ayuda a que el cuerpo coja el ritmo.",
+     "Las pantallas pueden robarnos sueño. Su luz hace que el cerebro crea que todavía es de día y retrasa la llegada de la melatonina, la sustancia que nos da sueño. Además, los vídeos y los juegos nos mantienen activos. Un buen consejo es apagar las pantallas un rato antes de acostarse y dejar el móvil fuera del dormitorio.",
+     "La postura también cuenta. La columna vertebral tiene unas curvas naturales que hay que respetar: al sentarte, apoya bien la espalda y los pies; al levantar algo del suelo, dobla las rodillas en vez de la espalda, y lleva la mochila con las dos asas, bien ajustada y sin demasiado peso. Si pasas mucho rato sentado, levántate de vez en cuando y estírate."
+    ],
+    "tabla": {
+     "t": "Horas de sueño recomendadas cada día",
+     "cab": [
+      "Edad",
+      "Horas de sueño"
+     ],
+     "filas": [
+      [
+       "De 3 a 5 años",
+       "De 10 a 13 horas (con siesta)"
+      ],
+      [
+       "De 6 a 12 años",
+       "De 9 a 12 horas"
+      ],
+      [
+       "De 13 a 18 años",
+       "De 8 a 10 horas"
+      ]
+     ],
+     "nota": "Fuente: recomendaciones de la Academia Americana de Medicina del Sueño (2016)."
+    }
+   },
+   "teoria": [
+    {
+     "ic": "🌙",
+     "t": "Para qué sirve dormir",
+     "p": [
+      "Se reparan los músculos y se libera la hormona del crecimiento.",
+      "El cerebro ordena y guarda lo aprendido.",
+      "Sin dormir bien: cansancio, mal humor y menos concentración."
+     ]
+    },
+    {
+     "ic": "⏰",
+     "t": "Cuánto y cómo dormir",
+     "p": [
+      "De 6 a 12 años: entre 9 y 12 horas.",
+      "Horarios parecidos todos los días.",
+      "Habitación oscura, tranquila y sin pantallas."
+     ]
+    },
+    {
+     "ic": "📱",
+     "t": "Pantallas y sueño",
+     "p": [
+      "La luz de la pantalla retrasa la melatonina.",
+      "Apaga las pantallas un rato antes de dormir.",
+      "Por la noche, el móvil fuera del dormitorio."
+     ]
+    },
+    {
+     "ic": "🎒",
+     "t": "Higiene postural",
+     "p": [
+      "Sentado: espalda apoyada y pies en el suelo.",
+      "Para levantar peso: rodillas dobladas, espalda recta y la carga pegada al cuerpo.",
+      "Mochila: dos asas, ajustada y sin exceso de peso."
+     ]
+    },
+    {
+     "ic": "🔋",
+     "t": "Descanso y deporte",
+     "p": [
+      "Los músculos mejoran mientras descansan, no solo mientras entrenan.",
+      "Alternar esfuerzo y descanso ayuda a evitar lesiones.",
+      "Respirar despacio y relajarse también es descansar."
+     ]
+    }
+   ],
+   "despues": {
+    "literal": "Según la tabla, ¿cuántas horas debería dormir un alumno de 6º?",
+    "inferencial": "¿Por qué crees que dormir poco puede hacer que te lesiones más haciendo deporte?",
+    "critica": "¿Te parece buena idea dejar el móvil fuera del dormitorio por la noche? ¿Lo harías? ¿Por qué?"
+   },
+   "pensar": "Debate: «El fin de semana puedo trasnochar todo lo que quiera, porque luego recupero durmiendo». ¿Es verdad?",
    "juegos": [
-    { "tipo": "clasifica", "t": "¿Buena o mala postura?", "cajas": ["✅ Bien", "❌ Mal"], "items": [["Mochila con las dos asas", 0], ["Mochila colgada de un solo hombro", 1], ["Espalda apoyada en el respaldo", 0], ["Sentado en el borde de la silla, encorvado", 1], ["Levantar peso doblando las rodillas", 0], ["Levantar peso doblando la espalda", 1], ["Pies apoyados en el suelo", 0], ["Leer tumbado con la cabeza muy doblada", 1], ["Mochila ligera, solo con lo necesario", 0], ["Llevar todos los libros cada día", 1]] },
-    { "tipo": "vf", "t": "¿Verdadero o falso?", "items": [["Los niños y niñas necesitan dormir entre 9 y 12 horas.", true, "El cuerpo crece y se recupera durmiendo."], ["Usar la tablet en la cama ayuda a dormir mejor.", false, "La luz de las pantallas quita el sueño."], ["Para levantar algo pesado, hay que doblar las rodillas.", true, "Y mantener la espalda recta."], ["La mochila es mejor llevarla en un solo hombro.", false, "Con las dos asas, para repartir el peso."], ["Pasar 5 horas al día jugando a la consola es sano.", false, "Como mucho 2 horas de pantallas de ocio al día."], ["Acostarse a la misma hora ayuda a dormir mejor.", true, "Al cuerpo le gustan las rutinas."], ["Sentado, los pies deben estar apoyados en el suelo.", true, "Y la espalda en el respaldo."], ["Cuando dormimos el cuerpo no hace nada.", false, "Crece, repara y guarda lo aprendido."]] },
-    { "tipo": "ordena", "t": "Ordena: así levanto una caja del suelo", "pasos": ["Me pongo cerca de la caja", "Separo un poco los pies", "Doblo las rodillas con la espalda recta", "Agarro bien la caja, pegada al cuerpo", "Me levanto estirando las piernas"] }
+    {
+     "tipo": "clasifica",
+     "t": "¿Ayuda o perjudica al descanso?",
+     "cajas": [
+      "😴 Ayuda",
+      "😵 Perjudica"
+     ],
+     "items": [
+      [
+       "Leer un libro antes de dormir",
+       0
+      ],
+      [
+       "Jugar a la consola en la cama",
+       1
+      ],
+      [
+       "Cenar ligero",
+       0
+      ],
+      [
+       "Tomar un refresco con cafeína por la noche",
+       1
+      ],
+      [
+       "Habitación oscura y tranquila",
+       0
+      ],
+      [
+       "Ver vídeos hasta tarde",
+       1
+      ],
+      [
+       "Acostarse cada día a la misma hora",
+       0
+      ],
+      [
+       "Móvil en la mesilla con avisos",
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "ordena",
+     "t": "Levantar una caja del suelo",
+     "pasos": [
+      "Acercarse a la caja",
+      "Separar los pies a la anchura de las caderas",
+      "Doblar las rodillas con la espalda recta",
+      "Agarrar la caja pegada al cuerpo",
+      "Subir estirando las piernas"
+     ]
+    },
+    {
+     "tipo": "vf",
+     "t": "¿Verdadero o falso?",
+     "items": [
+      [
+       "Mientras dormimos, el cuerpo no hace nada.",
+       false,
+       "Repara músculos y el cerebro guarda lo aprendido."
+      ],
+      [
+       "A los 11 años se recomiendan entre 9 y 12 horas de sueño.",
+       true,
+       "Es lo que indica la tabla."
+      ],
+      [
+       "La luz de las pantallas puede retrasar el sueño.",
+       true,
+       "Retrasa la melatonina."
+      ],
+      [
+       "Para levantar peso hay que doblar la espalda y no las rodillas.",
+       false,
+       "Al revés: rodillas dobladas y espalda recta."
+      ],
+      [
+       "La mochila es mejor llevarla con las dos asas.",
+       true,
+       "Así el peso se reparte."
+      ]
+     ]
+    }
    ],
    "prueba": [
-    { "p": "¿Cuántas horas debéis dormir a vuestra edad?", "o": ["Entre 5 y 6", "Entre 9 y 12", "Más de 15"], "ok": 1, "c": "1.2", "e": "Entre 9 y 12 horas." },
-    { "p": "¿Cómo se lleva bien la mochila?", "o": ["Con las dos asas", "En un solo hombro", "Arrastrándola por las escaleras"], "ok": 0, "c": "1.2", "e": "Con las dos asas y pegada a la espalda." },
-    { "p": "Para levantar algo pesado del suelo…", "o": ["Doblo la espalda", "Doblo las rodillas con la espalda recta", "Lo cojo con una mano"], "ok": 1, "c": "1.2", "e": "Las piernas hacen la fuerza." },
-    { "p": "¿Cómo debemos sentarnos?", "o": ["Espalda en el respaldo y pies en el suelo", "En el borde de la silla", "Con las piernas encima de la mesa"], "ok": 0, "c": "1.2", "e": "Espalda apoyada, pies en el suelo." },
-    { "p": "¿Cuánto tiempo de pantallas para jugar o ver vídeos se recomienda como mucho?", "o": ["2 horas al día", "6 horas al día", "Todo el que quiera"], "ok": 0, "c": "1.1", "e": "Como mucho 2 horas al día." },
-    { "p": "¿Qué ayuda a dormir mejor?", "o": ["Jugar con el móvil en la cama", "Apagar las pantallas antes de dormir", "Cenar muchísimo"], "ok": 1, "c": "1.2", "e": "Sin pantallas antes de dormir." },
-    { "p": "¿Cuánto debería pesar como mucho la mochila?", "o": ["Lo mismo que yo", "Más o menos un 10 % de mi peso", "No importa"], "ok": 1, "c": "1.2", "e": "Que no pase de un 10 % de tu peso." },
-    { "p": "Si duermes poco, al día siguiente…", "o": ["Estás cansado y te cuesta atender", "Estás lleno de energía", "Corres más rápido"], "ok": 0, "c": "1.2", "e": "Dormir es recuperar fuerzas." },
-    { "p": "Estar muchas horas quieto delante de una pantalla es…", "o": ["Sedentarismo", "Deporte", "Descanso activo"], "ok": 0, "c": "1.1", "e": "Hay que hacer descansos y moverse." },
-    { "p": "¿Qué hace el cuerpo mientras dormimos?", "o": ["Nada", "Crece y se recupera", "Se cansa más"], "ok": 1, "c": "1.2", "e": "Dormir es parte de entrenar." }
+    {
+     "p": "Según la tabla, ¿cuántas horas de sueño necesita alguien de 11 años?",
+     "o": [
+      "De 6 a 8",
+      "De 9 a 12",
+      "De 13 a 15"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "De 6 a 12 años: de 9 a 12 horas."
+    },
+    {
+     "p": "¿Qué sustancia nos ayuda a tener sueño?",
+     "o": [
+      "La melatonina",
+      "El azúcar",
+      "La cafeína"
+     ],
+     "ok": 0,
+     "c": "1.1",
+     "nivel": "L",
+     "e": "El cuerpo la fabrica cuando oscurece."
+    },
+    {
+     "p": "¿Qué les ocurre a los músculos durante el sueño profundo?",
+     "o": [
+      "Se reparan",
+      "Se encogen",
+      "Nada"
+     ],
+     "ok": 0,
+     "c": "1.2",
+     "nivel": "L",
+     "e": "Por eso dormir es parte del entrenamiento."
+    },
+    {
+     "p": "Hugo duerme 6 horas y en EF está cansado y despistado. ¿Por qué?",
+     "o": [
+      "Porque ha dormido poco",
+      "Porque ha comido mucho",
+      "Porque hace frío"
+     ],
+     "ok": 0,
+     "c": "1.1",
+     "nivel": "I",
+     "e": "Necesita entre 9 y 12 horas."
+    },
+    {
+     "p": "¿Cómo se levanta bien un peso del suelo?",
+     "o": [
+      "Doblando la espalda",
+      "Doblando las rodillas con la espalda recta",
+      "Con un solo brazo"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "L",
+     "e": "Así protegemos la columna."
+    },
+    {
+     "p": "¿Por qué las pantallas antes de dormir nos quitan sueño?",
+     "o": [
+      "Porque su luz engaña al cerebro y retrasa la melatonina",
+      "Porque hacen ruido",
+      "Porque dan calor"
+     ],
+     "ok": 0,
+     "c": "1.1",
+     "nivel": "I",
+     "e": "El cerebro cree que aún es de día."
+    },
+    {
+     "p": "¿Cómo debe llevarse la mochila?",
+     "o": [
+      "A un hombro",
+      "Con las dos asas y ajustada",
+      "En la mano"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "L",
+     "e": "El peso se reparte en la espalda."
+    },
+    {
+     "p": "¿Por qué es importante descansar entre entrenamientos?",
+     "o": [
+      "Porque los músculos mejoran mientras se recuperan",
+      "Porque así se olvida lo aprendido",
+      "No es importante"
+     ],
+     "ok": 0,
+     "c": "1.2",
+     "nivel": "I",
+     "e": "Sin descanso no hay mejora."
+    },
+    {
+     "p": "Tu amigo dice que mirar el móvil en la cama le relaja. ¿Qué le aconsejas?",
+     "o": [
+      "Que siga igual",
+      "Que deje el móvil fuera y lea un rato antes de dormir",
+      "Que suba el brillo"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "C",
+     "e": "Así llega antes el sueño."
+    },
+    {
+     "p": "Llevas una hora sentado haciendo deberes. ¿Qué es lo más saludable?",
+     "o": [
+      "Seguir sin moverte",
+      "Levantarte, moverte un poco y estirarte",
+      "Tumbarte en el sofá"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "C",
+     "e": "Cortar los ratos sentado cuida la espalda."
+    }
    ]
   },
   {
    "id": "danino",
    "ic": "🚭",
-   "t": "Hábitos que hacen daño",
-   "crit": ["1.1", "1.2"],
-   "intro": "Tabaco, alcohol, bebidas energéticas… sabemos decir que no a lo que nos hace daño.",
-   "teoria": [
-    { "ic": "🚬", "t": "El tabaco", "p": ["El tabaco tiene nicotina, una sustancia que engancha (crea adicción).", "Daña los pulmones y el corazón: cuesta más respirar y correr.", "El humo también hace daño a quien está cerca: es el fumador pasivo."] },
-    { "ic": "💨", "t": "El vapeo tampoco", "p": ["Los vapeadores y cigarrillos electrónicos también suelen tener nicotina.", "Aunque huelan a fruta, no son sanos.", "Lo más sano es no empezar nunca."] },
-    { "ic": "🍺", "t": "El alcohol", "p": ["El alcohol daña el cerebro, el hígado y el corazón.", "En los niños y niñas hace todavía más daño porque el cuerpo está creciendo.", "En España está prohibido venderlo a menores de 18 años."] },
-    { "ic": "⚡", "t": "Bebidas energéticas", "p": ["Tienen mucha cafeína y mucho azúcar.", "No son para niños: pueden acelerar el corazón, dar nervios y quitar el sueño.", "Para tener energía: comer bien, dormir bien y beber agua."] },
-    { "ic": "🙅", "t": "Saber decir que no", "p": ["Si alguien te ofrece algo que hace daño, puedes decir «No, gracias» y seguir tranquilo.", "Un buen amigo no te obliga a hacer algo que no quieres.", "Si te preocupa algo, cuéntaselo a un adulto de confianza."] },
-    { "ic": "🏅", "t": "Los deportistas lo saben", "p": ["Los deportistas cuidan lo que comen, duermen bien y no fuman.", "Para rendir en el deporte, el cuerpo necesita estar sano.", "Tú también eres deportista: ¡cuídate!"] }
+   "t": "Hábitos que hacen daño y presión de grupo",
+   "crit": [
+    "1.4",
+    "1.1"
    ],
-   "pensar": "Si un amigo te ofrece algo que hace daño, ¿qué le dirías? Inventad la respuesta entre todos.",
+   "intro": "Tabaco, vapeadores, alcohol y bebidas energéticas; publicidad, presión del grupo y cómo decir que no.",
+   "antes": {
+    "preg": [
+     "¿Qué hábitos conoces que perjudiquen la salud?",
+     "¿Has visto alguna vez a alguien insistir para que otra persona haga algo que no quiere?",
+     "¿Crees que los vapeadores son inofensivos? ¿Por qué?"
+    ],
+    "vocab": [
+     [
+      "Adicción",
+      "Necesidad muy fuerte de consumir algo aunque haga daño."
+     ],
+     [
+      "Nicotina",
+      "Sustancia muy adictiva del tabaco y de muchos vapeadores."
+     ],
+     [
+      "Cafeína",
+      "Sustancia excitante del café, algunos refrescos y las bebidas energéticas."
+     ],
+     [
+      "Presión de grupo",
+      "Influencia de los demás para que hagas algo aunque no quieras."
+     ],
+     [
+      "Asertividad",
+      "Decir lo que piensas con respeto y sin dejarte arrastrar."
+     ]
+    ]
+   },
+   "lectura": {
+    "t": "Decir «no» también se entrena",
+    "tipo": "Texto argumentativo",
+    "p": [
+     "Hay hábitos que dañan la salud aunque al principio parezcan inofensivos. El tabaco contiene nicotina, una sustancia muy adictiva, y su humo daña los pulmones y el corazón: quien fuma se cansa antes y rinde menos en el deporte. Los vapeadores tampoco son inocentes: muchos llevan nicotina y otras sustancias que irritan los pulmones, aunque huelan a fresa o a menta.",
+     "El alcohol es especialmente perjudicial a vuestra edad, porque el cerebro todavía se está desarrollando; por eso la ley prohíbe venderlo a menores. Y hay otro producto que muchos chicos y chicas toman sin saber lo que es: las bebidas energéticas. Llevan mucha cafeína y azúcar, pueden alterar el corazón y el sueño, y no están recomendadas para niños ni adolescentes.",
+     "¿Por qué alguien empieza con estos hábitos si sabe que hacen daño? Muchas veces, por la presión del grupo: para no quedar mal, para parecer mayor o porque «todo el mundo lo hace». La publicidad y algunas redes sociales también muestran estos productos como si fueran divertidos o modernos, porque su objetivo es vender.",
+     "Por eso es importante entrenar la asertividad: decir lo que pensamos con respeto y sin dejarnos arrastrar. Se puede decir «no, gracias» con tranquilidad, dar una razón, proponer otro plan o, simplemente, marcharse. Un buen amigo respeta tu decisión. Y recuerda: el deporte, la música o el tiempo con los amigos son maneras sanas de pasarlo bien."
+    ]
+   },
+   "teoria": [
+    {
+     "ic": "🚭",
+     "t": "Tabaco y vapeadores",
+     "p": [
+      "La nicotina es muy adictiva.",
+      "El humo daña pulmones y corazón: menos rendimiento.",
+      "Muchos vapeadores también llevan nicotina y dañan los pulmones."
+     ]
+    },
+    {
+     "ic": "🚫",
+     "t": "Alcohol",
+     "p": [
+      "Daña especialmente un cerebro que aún está creciendo.",
+      "Está prohibido venderlo a menores.",
+      "Afecta a la coordinación, los reflejos y las decisiones."
+     ]
+    },
+    {
+     "ic": "⚡",
+     "t": "Bebidas energéticas",
+     "p": [
+      "Mucha cafeína y azúcar.",
+      "Pueden alterar el corazón y el sueño.",
+      "No recomendadas para niños ni adolescentes. Para hidratarte, agua."
+     ]
+    },
+    {
+     "ic": "👥",
+     "t": "Presión de grupo y publicidad",
+     "p": [
+      "«Todo el mundo lo hace» no es una buena razón.",
+      "La publicidad quiere vender, no cuidar tu salud.",
+      "Pregúntate: ¿quién gana si yo compro o hago esto?"
+     ]
+    },
+    {
+     "ic": "🗣️",
+     "t": "Ser asertivo",
+     "p": [
+      "Di «no, gracias» con calma y mirando a los ojos.",
+      "Da una razón o propón otro plan.",
+      "Si insisten, márchate. Un buen amigo respeta tu decisión."
+     ]
+    }
+   ],
+   "despues": {
+    "literal": "Según el texto, ¿qué dos sustancias tienen en exceso las bebidas energéticas?",
+    "inferencial": "¿Por qué crees que muchos vapeadores tienen sabores como fresa o menta?",
+    "critica": "¿Crees que las redes sociales influyen en lo que hacen los chicos y chicas de tu edad? Pon un ejemplo."
+   },
+   "pensar": "Debate: «Si tus amigos te presionan, es mejor hacerlo para no quedarte solo». ¿Estáis de acuerdo? ¿Qué haríais?",
    "juegos": [
-    { "tipo": "clasifica", "t": "¿Me ayuda o me hace daño?", "cajas": ["💚 Me ayuda", "💔 Me hace daño"], "items": [["Beber agua", 0], ["Fumar", 1], ["Dormir 10 horas", 0], ["Bebida energética", 1], ["Jugar al aire libre", 0], ["Respirar el humo de quien fuma", 1], ["Comer fruta", 0], ["Beber alcohol", 1], ["Hacer deporte con amigos", 0], ["Vapear", 1], ["Decir «No, gracias»", 0], ["Pasar la noche con el móvil", 1]] },
-    { "tipo": "vf", "t": "¿Verdadero o falso?", "items": [["La nicotina del tabaco engancha.", true, "Por eso cuesta tanto dejarlo: lo mejor es no empezar."], ["El humo del tabaco solo hace daño a quien fuma.", false, "También a quien está cerca: fumador pasivo."], ["Los vapeadores con sabor a fruta son sanos.", false, "Suelen tener nicotina y no son sanos."], ["Las bebidas energéticas no son para niños.", true, "Tienen mucha cafeína y azúcar."], ["En España no se puede vender alcohol a menores de 18 años.", true, "Es la ley."], ["Un buen amigo te obliga a hacer cosas que no quieres.", false, "Un buen amigo respeta tu «no»."], ["Fumar hace que cueste más respirar y correr.", true, "Daña los pulmones."], ["Si algo te preocupa, puedes contárselo a un adulto de confianza.", true, "Familia, maestros… siempre hay alguien."]] }
+    {
+     "tipo": "clasifica",
+     "t": "¿Respuesta asertiva, pasiva o agresiva?",
+     "cajas": [
+      "🙂 Asertiva",
+      "😶 Pasiva",
+      "😠 Agresiva"
+     ],
+     "items": [
+      [
+       "«No, gracias, no me apetece.»",
+       0
+      ],
+      [
+       "«Bueno… vale, lo que digáis.»",
+       1
+      ],
+      [
+       "«¡Eres tonto por ofrecérmelo!»",
+       2
+      ],
+      [
+       "«Prefiero ir a jugar al parque, ¿os venís?»",
+       0
+      ],
+      [
+       "Callarse y hacerlo aunque no quiera",
+       1
+      ],
+      [
+       "Empujar al otro y marcharse gritando",
+       2
+      ],
+      [
+       "«No me gusta, y te pido que no insistas.»",
+       0
+      ],
+      [
+       "«Si tú lo dices, será verdad…»",
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "vf",
+     "t": "¿Verdadero o falso?",
+     "items": [
+      [
+       "Los vapeadores son totalmente inofensivos.",
+       false,
+       "Muchos llevan nicotina y dañan los pulmones."
+      ],
+      [
+       "Las bebidas energéticas son buenas para hidratarse en el deporte.",
+       false,
+       "Llevan cafeína y azúcar; para hidratarse, agua."
+      ],
+      [
+       "La nicotina es una sustancia adictiva.",
+       true,
+       "Por eso cuesta tanto dejar de fumar."
+      ],
+      [
+       "El alcohol afecta más a un cerebro que todavía se está desarrollando.",
+       true,
+       "Por eso está prohibido para menores."
+      ],
+      [
+       "Un buen amigo respeta que le digas que no.",
+       true,
+       "La amistad no se basa en la presión."
+      ],
+      [
+       "La publicidad siempre busca cuidar tu salud.",
+       false,
+       "Su objetivo es vender."
+      ]
+     ]
+    }
    ],
    "prueba": [
-    { "p": "¿Qué sustancia del tabaco engancha?", "o": ["La vitamina C", "La nicotina", "El agua"], "ok": 1, "c": "1.1", "e": "La nicotina crea adicción." },
-    { "p": "¿Qué es un fumador pasivo?", "o": ["Quien respira el humo de otros", "Quien fuma poco", "Quien hace deporte"], "ok": 0, "c": "1.1", "e": "El humo también daña a quien está cerca." },
-    { "p": "¿Qué órganos daña sobre todo el tabaco?", "o": ["Pulmones y corazón", "Uñas y pelo", "Ninguno"], "ok": 0, "c": "1.1", "e": "Por eso cuesta más respirar y correr." },
-    { "p": "Las bebidas energéticas…", "o": ["Son ideales para niños", "Tienen mucha cafeína y azúcar y no son para niños", "Son como el agua"], "ok": 1, "c": "1.2", "e": "Aceleran el corazón y quitan el sueño." },
-    { "p": "¿A partir de qué edad se puede comprar alcohol en España?", "o": ["12 años", "16 años", "18 años"], "ok": 2, "c": "1.1", "e": "Está prohibido venderlo a menores de 18." },
-    { "p": "Si alguien te ofrece algo que te hace daño…", "o": ["Digo «No, gracias»", "Lo pruebo para no quedar mal", "Me escondo"], "ok": 0, "c": "1.2", "e": "Saber decir que no." },
-    { "p": "¿Qué es mejor para tener energía?", "o": ["Una bebida energética", "Comer bien, dormir y beber agua", "Un refresco"], "ok": 1, "c": "1.2", "e": "La energía de verdad sale de los buenos hábitos." },
-    { "p": "Los vapeadores…", "o": ["Son sanos porque huelen bien", "Suelen tener nicotina y no son sanos", "Ayudan a correr"], "ok": 1, "c": "1.1", "e": "Lo más sano es no empezar." },
-    { "p": "¿Por qué el alcohol hace aún más daño a los niños?", "o": ["Porque su cuerpo está creciendo", "Porque beben más rápido", "No les hace daño"], "ok": 0, "c": "1.1", "e": "El cuerpo y el cerebro están creciendo." },
-    { "p": "Si algo te preocupa, puedes…", "o": ["Guardarlo en secreto siempre", "Contárselo a un adulto de confianza", "Enfadarte"], "ok": 1, "c": "1.2", "e": "Familia o maestros pueden ayudarte." }
+    {
+     "p": "¿Qué sustancia del tabaco es muy adictiva?",
+     "o": [
+      "La nicotina",
+      "La vitamina C",
+      "El agua"
+     ],
+     "ok": 0,
+     "c": "1.4",
+     "nivel": "L",
+     "e": "La nicotina crea adicción."
+    },
+    {
+     "p": "¿Qué llevan en exceso las bebidas energéticas?",
+     "o": [
+      "Proteínas",
+      "Cafeína y azúcar",
+      "Fibra"
+     ],
+     "ok": 1,
+     "c": "1.4",
+     "nivel": "L",
+     "e": "No están recomendadas para tu edad."
+    },
+    {
+     "p": "¿Por qué el alcohol es especialmente dañino a tu edad?",
+     "o": [
+      "Porque el cerebro aún se está desarrollando",
+      "Porque engorda",
+      "No es dañino"
+     ],
+     "ok": 0,
+     "c": "1.4",
+     "nivel": "L",
+     "e": "Y la ley lo prohíbe a menores."
+    },
+    {
+     "p": "Un fumador se cansa antes al correr porque…",
+     "o": [
+      "el humo daña sus pulmones y su corazón",
+      "fuma muy deprisa",
+      "tiene más fuerza"
+     ],
+     "ok": 0,
+     "c": "1.1",
+     "nivel": "I",
+     "e": "Llega menos oxígeno a los músculos."
+    },
+    {
+     "p": "¿Qué es la asertividad?",
+     "o": [
+      "Hacer siempre lo que dicen los demás",
+      "Decir lo que piensas con respeto",
+      "Gritar para que te hagan caso"
+     ],
+     "ok": 1,
+     "c": "1.4",
+     "nivel": "L",
+     "e": "Ni callarse ni atacar."
+    },
+    {
+     "p": "Un anuncio muestra jóvenes felices con una bebida energética. ¿Qué busca?",
+     "o": [
+      "Cuidar su salud",
+      "Que la compres",
+      "Enseñar a hacer deporte"
+     ],
+     "ok": 1,
+     "c": "1.4",
+     "nivel": "I",
+     "e": "La publicidad quiere vender."
+    },
+    {
+     "p": "¿Cuál es una respuesta asertiva ante la presión del grupo?",
+     "o": [
+      "«Vale, lo hago para que no os enfadéis»",
+      "«No, gracias. ¿Y si vamos a jugar?»",
+      "«¡Sois todos idiotas!»"
+     ],
+     "ok": 1,
+     "c": "1.4",
+     "nivel": "I",
+     "e": "Dices que no con respeto y propones otro plan."
+    },
+    {
+     "p": "¿Llevan nicotina muchos vapeadores?",
+     "o": [
+      "Sí",
+      "No, nunca",
+      "Solo los de menta"
+     ],
+     "ok": 0,
+     "c": "1.4",
+     "nivel": "L",
+     "e": "Por eso también crean adicción."
+    },
+    {
+     "p": "Tus amigos se ríen de ti por no querer probar un vapeador. ¿Qué es lo más sensato?",
+     "o": [
+      "Probarlo para que te dejen en paz",
+      "Mantener tu decisión y, si siguen, marcharte",
+      "Callarte y sentirte mal"
+     ],
+     "ok": 1,
+     "c": "1.4",
+     "nivel": "C",
+     "e": "Tu salud y tu decisión van primero."
+    },
+    {
+     "p": "¿Qué plan es mejor para pasarlo bien con los amigos?",
+     "o": [
+      "Probar bebidas energéticas",
+      "Organizar un partido o una ruta en bici",
+      "Quedarse en casa sin hablar con nadie"
+     ],
+     "ok": 1,
+     "c": "1.1",
+     "nivel": "C",
+     "e": "Divertido y saludable."
+    }
    ]
   },
   {
    "id": "seguridad",
-   "ic": "⛑️",
-   "t": "Calentamiento, seguridad y primeros auxilios",
-   "crit": ["1.3", "1.2"],
-   "intro": "Cómo prepararnos para no hacernos daño y qué hacer si alguien se lesiona.",
-   "teoria": [
-    { "ic": "🔥", "t": "El calentamiento", "p": ["Antes de hacer ejercicio, calentamos para preparar el cuerpo.", "Sube la temperatura de los músculos y las pulsaciones.", "Así evitamos lesiones y jugamos mejor."] },
-    { "ic": "🔄", "t": "Cómo se calienta", "p": ["1. Movilidad: tobillos, rodillas, cadera, hombros, cuello.", "2. Carrera suave y desplazamientos variados.", "3. Ejercicios un poco más intensos, como en el juego.", "Siempre de menos a más."] },
-    { "ic": "🧘", "t": "La vuelta a la calma", "p": ["Al terminar, bajamos el ritmo poco a poco.", "Estiramos suave, sin rebotes y sin dolor.", "Respiramos despacio y el corazón se tranquiliza."] },
-    { "ic": "⚽", "t": "El material y el espacio", "p": ["Usamos el material para lo que sirve.", "Lo recogemos y lo cuidamos: es de todos.", "Miramos que el suelo no esté mojado y que no haya obstáculos."] },
-    { "ic": "🆘", "t": "Si hay un accidente: P.A.S.", "p": ["PROTEGER: que nadie más se haga daño (para el juego, aparta el peligro).", "AVISAR: llama a un adulto. En una emergencia de verdad: 112.", "SOCORRER: ayudar con calma, solo lo que sabemos hacer."] },
-    { "ic": "🧊", "t": "Pequeños accidentes", "p": ["Golpe o torcedura: frío envuelto en un paño (nunca hielo directo), reposo y levantar la zona.", "Herida pequeña: lavar con agua y jabón y tapar.", "Sangre por la nariz: cabeza un poco hacia delante y apretar la nariz. ¡No echarla hacia atrás!"] }
+   "ic": "🩹",
+   "t": "Calentamiento, prevención y primeros auxilios",
+   "crit": [
+    "1.3",
+    "1.2"
    ],
-   "pensar": "Si en el patio un compañero se cae y no se levanta, ¿qué hacéis? Practicad el P.A.S.",
+   "intro": "Cómo calentar y volver a la calma, el protocolo PAS y qué hacer ante las lesiones más frecuentes.",
+   "antes": {
+    "preg": [
+     "¿Para qué crees que calentamos antes de hacer ejercicio?",
+     "¿Sabes a qué número hay que llamar en una emergencia?",
+     "Si un compañero se tuerce el tobillo en el recreo, ¿qué harías?"
+    ],
+    "vocab": [
+     [
+      "Calentamiento",
+      "Actividades suaves que preparan el cuerpo para un esfuerzo mayor."
+     ],
+     [
+      "Vuelta a la calma",
+      "Ejercicios suaves al final para que el cuerpo vuelva al reposo."
+     ],
+     [
+      "Esguince",
+      "Lesión de un ligamento al torcerse una articulación, por ejemplo el tobillo."
+     ],
+     [
+      "Ligamento",
+      "Banda muy resistente que une unos huesos con otros en las articulaciones."
+     ],
+     [
+      "PAS",
+      "Proteger, Avisar y Socorrer: los pasos ante un accidente."
+     ]
+    ]
+   },
+   "lectura": {
+    "t": "Preparados, listos… ¡a calentar!",
+    "tipo": "Texto instructivo",
+    "p": [
+     "Un buen calentamiento prepara el cuerpo para el esfuerzo: sube la temperatura de los músculos, acelera poco a poco el corazón y la respiración y despierta las articulaciones. Así los músculos son más elásticos, reaccionamos mejor y el riesgo de lesión disminuye. Suele durar entre 10 y 15 minutos y va de menos a más intensidad.",
+     "Tiene dos partes. El calentamiento general sirve para cualquier actividad: carrera suave, movilidad de las articulaciones de arriba abajo (cuello, hombros, cadera, rodillas y tobillos) y estiramientos en movimiento. El calentamiento específico imita los gestos de lo que vamos a hacer: pases y botes en baloncesto, conducciones en fútbol o saltos en atletismo.",
+     "Al terminar llega la vuelta a la calma: andar, respirar despacio y estirar suavemente, para que el corazón recupere su ritmo poco a poco. Pero a veces, aunque tomemos precauciones, ocurre un accidente. Entonces hay que recordar tres letras: PAS. Primero, Proteger: comprobar que no hay peligro ni para nosotros ni para el herido. Después, Avisar: a un adulto o al 112. Por último, Socorrer, pero solo si sabemos hacerlo.",
+     "Algunas lesiones son frecuentes en el deporte. Ante un golpe o una torcedura de tobillo, se pone frío envuelto en un paño (nunca hielo directamente sobre la piel), se deja la zona en reposo y elevada y se avisa a un adulto. Si sangra la nariz, hay que inclinar la cabeza hacia delante, no hacia atrás, y apretar la parte blanda de la nariz durante unos minutos."
+    ]
+   },
+   "teoria": [
+    {
+     "ic": "🔥",
+     "t": "Para qué sirve calentar",
+     "p": [
+      "Sube la temperatura de los músculos y los hace más elásticos.",
+      "Acelera poco a poco el corazón y la respiración.",
+      "Mejora la reacción y reduce el riesgo de lesiones."
+     ]
+    },
+    {
+     "ic": "📋",
+     "t": "Partes del calentamiento",
+     "p": [
+      "General: carrera suave, movilidad articular y estiramientos en movimiento.",
+      "Específico: gestos de la actividad que vamos a hacer.",
+      "De 10 a 15 minutos, de menos a más intensidad."
+     ]
+    },
+    {
+     "ic": "🧘",
+     "t": "Vuelta a la calma",
+     "p": [
+      "Andar, respirar despacio y estirar suave.",
+      "El corazón recupera su ritmo poco a poco.",
+      "Buen momento para comentar cómo ha ido la sesión."
+     ]
+    },
+    {
+     "ic": "🚨",
+     "t": "Protocolo PAS",
+     "p": [
+      "Proteger: que no haya más peligro.",
+      "Avisar: a un adulto o al 112.",
+      "Socorrer: solo si sabes, y sin mover a alguien que se ha dado un golpe fuerte."
+     ]
+    },
+    {
+     "ic": "🩹",
+     "t": "Lesiones frecuentes",
+     "p": [
+      "Golpe o torcedura: frío envuelto en un paño, reposo y zona elevada.",
+      "Sangrado de nariz: cabeza hacia delante y apretar la parte blanda.",
+      "Herida: lavar con agua y jabón y cubrir. Avisar siempre a un adulto."
+     ]
+    }
+   ],
+   "despues": {
+    "literal": "¿Qué significan las letras PAS?",
+    "inferencial": "¿Por qué crees que el calentamiento va «de menos a más» y no empieza con sprints?",
+    "critica": "En los partidos del recreo casi nadie calienta. ¿Habría que hacerlo? ¿Cómo lo organizarías?"
+   },
+   "pensar": "Debate: «Calentar es perder el tiempo: lo importante es jugar». Defended una postura con razones.",
    "juegos": [
-    { "tipo": "ordena", "t": "Ordena el P.A.S.", "pasos": ["Proteger: paro el juego y aparto el peligro", "Avisar: llamo a un adulto (o al 112)", "Socorrer: ayudo con calma"] },
-    { "tipo": "ordena", "t": "Ordena la sesión de EF", "pasos": ["Calentamiento: movilidad de articulaciones", "Carrera suave", "Ejercicios más intensos, como en el juego", "Parte principal: el juego o deporte", "Vuelta a la calma: estiramientos suaves", "Aseo y beber agua"] },
-    { "tipo": "vf", "t": "¿Verdadero o falso?", "items": [["El calentamiento ayuda a evitar lesiones.", true, "Prepara músculos, corazón y articulaciones."], ["Si sangra la nariz, hay que echar la cabeza hacia atrás.", false, "Hacia delante y apretando la nariz."], ["El número de emergencias es el 112.", true, "Sirve para cualquier emergencia."], ["El hielo se pone directamente sobre la piel mucho rato.", false, "Envuelto en un paño y a ratos."], ["Al estirar tiene que doler mucho para que funcione.", false, "Suave, sin rebotes y sin dolor."], ["Recoger el material es tarea de todos.", true, "Es de todos y todos lo cuidamos."], ["Lo primero en un accidente es proteger para que nadie más se haga daño.", true, "P de Proteger."], ["El calentamiento empieza con lo más fuerte.", false, "Siempre de menos a más."]] }
+    {
+     "tipo": "ordena",
+     "t": "Orden del calentamiento",
+     "pasos": [
+      "Carrera suave",
+      "Movilidad de cuello y hombros",
+      "Movilidad de cadera y rodillas",
+      "Movilidad de tobillos",
+      "Estiramientos en movimiento",
+      "Ejercicios específicos del deporte"
+     ]
+    },
+    {
+     "tipo": "ordena",
+     "t": "Protocolo PAS",
+     "pasos": [
+      "Proteger: comprobar que no hay peligro",
+      "Avisar: a un adulto o al 112",
+      "Socorrer: ayudar solo si sabes"
+     ]
+    },
+    {
+     "tipo": "clasifica",
+     "t": "¿Bien hecho o mal hecho?",
+     "cajas": [
+      "✅ Bien",
+      "❌ Mal"
+     ],
+     "items": [
+      [
+       "Frío envuelto en un paño sobre el tobillo",
+       0
+      ],
+      [
+       "Echar la cabeza atrás si sangra la nariz",
+       1
+      ],
+      [
+       "Llamar al 112 en una emergencia",
+       0
+      ],
+      [
+       "Mover a alguien con un golpe fuerte en la espalda",
+       1
+      ],
+      [
+       "Empezar la clase con sprints a tope",
+       1
+      ],
+      [
+       "Estirar suave al terminar",
+       0
+      ],
+      [
+       "Lavar una herida con agua y jabón",
+       0
+      ],
+      [
+       "Poner hielo directo sobre la piel",
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "vf",
+     "t": "¿Verdadero o falso?",
+     "items": [
+      [
+       "El calentamiento debe ir de menos a más intensidad.",
+       true,
+       "Para preparar el cuerpo poco a poco."
+      ],
+      [
+       "Si sangra la nariz, hay que echar la cabeza hacia atrás.",
+       false,
+       "Hacia delante, apretando la parte blanda."
+      ],
+      [
+       "El teléfono de emergencias es el 112.",
+       true,
+       "Gratuito y en toda Europa."
+      ],
+      [
+       "El hielo se pone directamente sobre la piel.",
+       false,
+       "Siempre envuelto en un paño."
+      ],
+      [
+       "La vuelta a la calma ayuda al corazón a recuperar su ritmo.",
+       true,
+       "Poco a poco, sin parar de golpe."
+      ]
+     ]
+    }
    ],
    "prueba": [
-    { "p": "¿Para qué sirve el calentamiento?", "o": ["Para preparar el cuerpo y evitar lesiones", "Para cansarse antes", "Para nada"], "ok": 0, "c": "1.2", "e": "Prepara músculos y corazón." },
-    { "p": "El calentamiento se hace…", "o": ["De más a menos", "De menos a más", "Todo al máximo"], "ok": 1, "c": "1.2", "e": "Empezamos suave y vamos subiendo." },
-    { "p": "¿Qué significa P.A.S.?", "o": ["Pasar, Atar, Saltar", "Proteger, Avisar, Socorrer", "Parar, Andar, Sentarse"], "ok": 1, "c": "1.3", "e": "Proteger, Avisar y Socorrer." },
-    { "p": "¿Cuál es el número de emergencias?", "o": ["112", "010", "123"], "ok": 0, "c": "1.3", "e": "El 112." },
-    { "p": "Si a un compañero le sangra la nariz…", "o": ["Cabeza hacia atrás", "Cabeza un poco hacia delante y apretar la nariz", "Que corra"], "ok": 1, "c": "1.3", "e": "Nunca hacia atrás." },
-    { "p": "Para un golpe o una torcedura…", "o": ["Frío envuelto en un paño y reposo", "Calor fuerte", "Seguir jugando"], "ok": 0, "c": "1.3", "e": "Frío, reposo y elevar." },
-    { "p": "¿Qué hacemos en la vuelta a la calma?", "o": ["Sprints", "Estiramientos suaves y respirar despacio", "Un partido"], "ok": 1, "c": "1.2", "e": "Bajar el ritmo poco a poco." },
-    { "p": "¿Qué es lo primero ante un accidente?", "o": ["Proteger para que nadie más se haga daño", "Hacer una foto", "Irse"], "ok": 0, "c": "1.3", "e": "Primero proteger." },
-    { "p": "Si el suelo del patio está mojado…", "o": ["Corremos más rápido", "Avisamos y tenemos cuidado o cambiamos de sitio", "No importa"], "ok": 1, "c": "1.3", "e": "Revisar el espacio previene lesiones." },
-    { "p": "El material de EF…", "o": ["Lo recoge siempre el maestro", "Lo cuidamos y recogemos entre todos", "Se puede tirar"], "ok": 1, "c": "1.3", "e": "Es de todos." }
+    {
+     "p": "¿Cuánto suele durar un calentamiento?",
+     "o": [
+      "1 o 2 minutos",
+      "Entre 10 y 15 minutos",
+      "Una hora"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "L",
+     "e": "De 10 a 15 minutos."
+    },
+    {
+     "p": "¿Qué significa la «A» de PAS?",
+     "o": [
+      "Andar",
+      "Avisar",
+      "Ayudar a levantarse"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "L",
+     "e": "Proteger, Avisar, Socorrer."
+    },
+    {
+     "p": "¿Cuál es el teléfono de emergencias?",
+     "o": [
+      "091",
+      "112",
+      "010"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "L",
+     "e": "El 112."
+    },
+    {
+     "p": "Hacer pases y botes antes de un partido de baloncesto es…",
+     "o": [
+      "calentamiento general",
+      "calentamiento específico",
+      "vuelta a la calma"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "I",
+     "e": "Imita los gestos del deporte."
+    },
+    {
+     "p": "Si a alguien le sangra la nariz, la cabeza debe ir…",
+     "o": [
+      "hacia atrás",
+      "hacia delante",
+      "de lado"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "L",
+     "e": "Y apretar la parte blanda de la nariz."
+    },
+    {
+     "p": "¿Por qué el hielo se envuelve en un paño?",
+     "o": [
+      "Para que no queme la piel",
+      "Para que dure menos",
+      "Porque es más bonito"
+     ],
+     "ok": 0,
+     "c": "1.3",
+     "nivel": "I",
+     "e": "El hielo directo puede dañar la piel."
+    },
+    {
+     "p": "¿Por qué el calentamiento reduce las lesiones?",
+     "o": [
+      "Porque los músculos están más elásticos y preparados",
+      "Porque cansa",
+      "Porque se juega menos"
+     ],
+     "ok": 0,
+     "c": "1.2",
+     "nivel": "I",
+     "e": "Un músculo caliente se lesiona menos."
+    },
+    {
+     "p": "¿Qué se hace en la vuelta a la calma?",
+     "o": [
+      "Sprints",
+      "Andar, respirar despacio y estirar suave",
+      "Saltos fuertes"
+     ],
+     "ok": 1,
+     "c": "1.2",
+     "nivel": "L",
+     "e": "Para volver al reposo poco a poco."
+    },
+    {
+     "p": "Un compañero está en el suelo tras un golpe fuerte en la espalda. ¿Qué haces primero?",
+     "o": [
+      "Levantarlo rápido",
+      "Comprobar que no hay peligro y avisar a un adulto",
+      "Seguir jugando"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "C",
+     "e": "Proteger y avisar; no moverlo."
+    },
+    {
+     "p": "Organizas un partido en el recreo. ¿Qué es lo más seguro antes de empezar?",
+     "o": [
+      "Empezar directamente",
+      "Unos minutos de carrera suave y movilidad",
+      "Sprints a tope"
+     ],
+     "ok": 1,
+     "c": "1.3",
+     "nivel": "C",
+     "e": "Un calentamiento corto previene lesiones."
+    }
    ]
   },
   {
    "id": "juegolimpio",
    "ic": "🤝",
-   "t": "Juego limpio, respeto y emociones",
-   "crit": ["3.1", "3.2", "3.3"],
-   "intro": "Ganar no es lo más importante: jugar limpio, respetar y controlar las emociones, sí.",
-   "teoria": [
-    { "ic": "🤝", "t": "Juego limpio", "p": ["Respetar las reglas aunque nadie mire.", "Saludar al rival antes y después.", "Respetar al árbitro y al maestro.", "Ayudar a quien se cae, aunque sea del otro equipo."] },
-    { "ic": "🏆", "t": "Saber ganar y saber perder", "p": ["Si ganas: celebras sin burlarte.", "Si pierdes: felicitas al otro equipo y piensas cómo mejorar.", "Lo importante es esforzarse y divertirse juntos."] },
-    { "ic": "🚦", "t": "El semáforo de las emociones", "p": ["🔴 ROJO: me paro cuando me enfado.", "🟡 AMARILLO: respiro y pienso qué puedo hacer.", "🟢 VERDE: actúo con calma: hablo, pido ayuda o sigo jugando."] },
-    { "ic": "🗣️", "t": "Resolver conflictos hablando", "p": ["Escucho al otro sin interrumpir.", "Digo lo que siento sin gritar ni insultar: «Me ha molestado que…».", "Buscamos juntos una solución justa. Si no, pedimos ayuda a un adulto."] },
-    { "ic": "🌈", "t": "Todos jugamos", "p": ["Nadie se queda fuera: chicos y chicas juegan juntos.", "Cada uno tiene su ritmo y sus habilidades, y todas valen.", "No nos burlamos de nadie por cómo es o cómo juega."] },
-    { "ic": "📏", "t": "Las normas de clase", "p": ["Las normas las cumplimos todos, también las que acordamos juntos.", "Sirven para que el juego sea justo y seguro.", "Cuando alguien no las cumple, el juego deja de ser divertido para todos."] }
+   "t": "Juego limpio, emociones y convivencia",
+   "crit": [
+    "3.1",
+    "3.2",
+    "3.3"
    ],
-   "pensar": "Piensa en un juego en el que alguien se enfadó. ¿Qué podría haber hecho en el semáforo amarillo?",
+   "intro": "Deportividad, cómo gestionar la frustración, inclusión y cómo resolver conflictos hablando.",
+   "antes": {
+    "preg": [
+     "¿Qué significa para ti «juego limpio»?",
+     "¿Cómo te sientes cuando pierdes un partido? ¿Y qué haces?",
+     "¿Has visto a algún deportista famoso hacer algo muy deportivo o muy antideportivo?"
+    ],
+    "vocab": [
+     [
+      "Deportividad",
+      "Comportarse con respeto y honestidad al competir."
+     ],
+     [
+      "Frustración",
+      "Malestar que sentimos cuando algo no sale como queríamos."
+     ],
+     [
+      "Autorregulación",
+      "Controlar nuestras emociones y reacciones."
+     ],
+     [
+      "Mediación",
+      "Ayuda de una tercera persona para que dos partes resuelvan un conflicto hablando."
+     ],
+     [
+      "Inclusión",
+      "Que todas las personas puedan participar, sean como sean."
+     ]
+    ]
+   },
+   "lectura": {
+    "t": "Ganar no lo es todo",
+    "tipo": "Texto narrativo + reflexión",
+    "p": [
+     "Faltaban dos minutos para el final y el marcador estaba empatado. Marta lanzó, la pelota rozó la mano de Iván, del equipo contrario, y salió por la banda. El árbitro no lo vio y dio el saque al equipo de Iván. Entonces él levantó la mano: «La he tocado yo, el saque es vuestro». Hubo un momento de silencio y, después, aplausos de los dos equipos.",
+     "Eso es juego limpio: respetar las reglas, a los compañeros, a los rivales y al árbitro, aunque nadie esté mirando. No significa no querer ganar, sino ganar bien. El rival no es un enemigo: sin él no habría partido. Por eso al final se le da la mano, y por eso también se reconoce cuando hace una buena jugada.",
+     "Perder duele, y es normal sentir frustración, rabia o tristeza. Lo importante es lo que hacemos con esas emociones. Un truco para autorregularnos es el semáforo: rojo, paro y respiro hondo; amarillo, pienso qué ha pasado y qué puedo hacer; verde, actúo con respeto. Equivocarse es parte de aprender: quien tiene mentalidad de crecimiento piensa «todavía no me sale», no «nunca me saldrá».",
+     "En un equipo hay personas muy diferentes: chicos y chicas, de distintos países, con más o menos habilidad. Todas tienen derecho a jugar y a ser respetadas. Cuando surge un conflicto, se resuelve hablando: cada uno explica lo que ha pasado sin insultar, se escucha al otro y se busca una solución. Si no lo conseguimos solos, una tercera persona puede ayudarnos como mediadora."
+    ]
+   },
+   "teoria": [
+    {
+     "ic": "🤝",
+     "t": "El juego limpio",
+     "p": [
+      "Respetar reglas, compañeros, rivales y árbitro.",
+      "Ser honesto aunque nadie esté mirando.",
+      "Saludar al rival y reconocer sus buenas jugadas."
+     ]
+    },
+    {
+     "ic": "🚦",
+     "t": "El semáforo de las emociones",
+     "p": [
+      "🔴 Paro y respiro hondo.",
+      "🟡 Pienso: ¿qué ha pasado? ¿qué puedo hacer?",
+      "🟢 Actúo con respeto."
+     ]
+    },
+    {
+     "ic": "🌱",
+     "t": "Mentalidad de crecimiento",
+     "p": [
+      "Los errores son parte de aprender.",
+      "«Todavía no me sale» en lugar de «nunca me saldrá».",
+      "El esfuerzo y la práctica nos hacen mejorar."
+     ]
+    },
+    {
+     "ic": "🌈",
+     "t": "Inclusión y respeto a la diversidad",
+     "p": [
+      "Juega todo el mundo: chicos y chicas, de cualquier origen y nivel.",
+      "Los equipos se hacen equilibrados, sin dejar a nadie fuera.",
+      "Ningún deporte es «de chicos» o «de chicas»."
+     ]
+    },
+    {
+     "ic": "🕊️",
+     "t": "Resolver conflictos",
+     "p": [
+      "Hablar sin insultar y por turnos.",
+      "Escuchar la versión del otro.",
+      "Buscar juntos una solución; si no se consigue, pedir mediación."
+     ]
+    }
+   ],
+   "despues": {
+    "literal": "¿Qué hizo Iván cuando el árbitro se equivocó?",
+    "inferencial": "¿Por qué crees que aplaudieron los dos equipos, también el de Iván?",
+    "critica": "¿Crees que en el deporte profesional se ve suficiente juego limpio? Pon un ejemplo, bueno o malo."
+   },
+   "pensar": "Debate: «Si el árbitro no lo ve, no es trampa». ¿Estáis de acuerdo? Dad razones.",
    "juegos": [
-    { "tipo": "clasifica", "t": "¿Juego limpio o juego sucio?", "cajas": ["😇 Juego limpio", "😠 Juego sucio"], "items": [["Felicitar al equipo que ha ganado", 0], ["Hacer trampas cuando nadie mira", 1], ["Ayudar a levantarse a un rival", 0], ["Burlarse del que falla", 1], ["Aceptar la decisión del árbitro", 0], ["Dejar fuera a un compañero", 1], ["Pasar la pelota a todos", 0], ["Insultar al perder", 1], ["Saludar al rival al acabar", 0], ["Tirar el material al enfadarme", 1], ["Animar a mi equipo", 0], ["Discutir cada punto a gritos", 1]] },
-    { "tipo": "ordena", "t": "Ordena el semáforo: me he enfadado jugando", "pasos": ["🔴 Me paro", "🟡 Respiro hondo tres veces", "🟡 Pienso qué puedo hacer", "🟢 Hablo con calma o pido ayuda", "🟢 Vuelvo al juego"] },
-    { "tipo": "vf", "t": "¿Verdadero o falso?", "items": [["Ganar es lo único importante.", false, "Lo importante es esforzarse, respetar y divertirse."], ["Si pierdo, felicito al otro equipo.", true, "Saber perder también es ser deportista."], ["Cuando me enfado, lo mejor es gritar.", false, "Primero me paro y respiro: semáforo rojo."], ["Las chicas y los chicos pueden jugar juntos a todo.", true, "Todos jugamos con todos."], ["Las normas solo hay que cumplirlas si el maestro mira.", false, "Juego limpio es cumplirlas siempre."], ["Para resolver un conflicto, escucho al otro.", true, "Escuchar es el primer paso."], ["Burlarse del que falla es parte del juego.", false, "Nunca: todos fallamos a veces."], ["Ayudar al rival que se ha caído es juego limpio.", true, "El respeto va antes que el resultado."]] }
+    {
+     "tipo": "clasifica",
+     "t": "¿Juego limpio o juego sucio?",
+     "cajas": [
+      "😇 Juego limpio",
+      "😈 Juego sucio"
+     ],
+     "items": [
+      [
+       "Dar la mano al rival al acabar",
+       0
+      ],
+      [
+       "Protestar todas las decisiones del árbitro",
+       1
+      ],
+      [
+       "Reconocer una falta propia",
+       0
+      ],
+      [
+       "Burlarse del que falla",
+       1
+      ],
+      [
+       "Animar a un compañero que se equivoca",
+       0
+      ],
+      [
+       "Fingir una falta",
+       1
+      ],
+      [
+       "Pasar el balón a todo el equipo",
+       0
+      ],
+      [
+       "Celebrar un gol riéndose del rival",
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "ordena",
+     "t": "Resolver un conflicto",
+     "pasos": [
+      "Parar y respirar hondo",
+      "Explicar lo que ha pasado sin insultar",
+      "Escuchar la versión del otro",
+      "Proponer soluciones",
+      "Elegir juntos una solución"
+     ]
+    },
+    {
+     "tipo": "vf",
+     "t": "¿Verdadero o falso?",
+     "items": [
+      [
+       "Juego limpio significa no querer ganar.",
+       false,
+       "Significa ganar respetando las reglas y a los demás."
+      ],
+      [
+       "Sentir rabia al perder es normal; lo importante es cómo reaccionamos.",
+       true,
+       "Para eso está el semáforo."
+      ],
+      [
+       "Hay deportes que solo son para chicos.",
+       false,
+       "Todos los deportes son para todas las personas."
+      ],
+      [
+       "Un mediador ayuda a dos personas a resolver un conflicto hablando.",
+       true,
+       "No decide por ellas: las ayuda a entenderse."
+      ],
+      [
+       "Si el árbitro no ve una falta, no es trampa.",
+       false,
+       "La honestidad no depende de que alguien mire."
+      ]
+     ]
+    }
    ],
    "prueba": [
-    { "p": "Tu equipo pierde un partido. ¿Qué haces?", "o": ["Felicito al otro equipo", "Me enfado y me voy", "Digo que han hecho trampas"], "ok": 0, "c": "3.2", "e": "Saber perder es juego limpio." },
-    { "p": "¿Qué es el juego limpio?", "o": ["Ganar como sea", "Respetar las reglas y a los demás", "Jugar solo con mis amigos"], "ok": 1, "c": "3.2", "e": "Reglas y respeto, siempre." },
-    { "p": "En el semáforo de las emociones, el rojo significa…", "o": ["Me paro", "Corro", "Grito"], "ok": 0, "c": "3.1", "e": "Rojo: me paro." },
-    { "p": "Después de pararme, en el amarillo…", "o": ["Respiro y pienso", "Empujo", "Me rindo"], "ok": 0, "c": "3.1", "e": "Amarillo: respiro y pienso." },
-    { "p": "Un compañero discute contigo por una jugada. ¿Qué es lo mejor?", "o": ["Gritar más fuerte", "Escuchar, hablar con calma y buscar una solución", "Dejar de hablarle"], "ok": 1, "c": "3.3", "e": "Los conflictos se resuelven hablando." },
-    { "p": "Un compañero siempre se queda sin jugar. ¿Qué haces?", "o": ["Lo invito a jugar", "Nada, no es mi problema", "Me río"], "ok": 0, "c": "3.3", "e": "Nadie se queda fuera." },
-    { "p": "El árbitro pita algo que no te gusta…", "o": ["Lo acepto y sigo jugando", "Lo insulto", "Me llevo el balón"], "ok": 0, "c": "3.2", "e": "Respetar al árbitro es parte del juego." },
-    { "p": "¿Pueden chicos y chicas jugar juntos a cualquier deporte?", "o": ["Sí", "No", "Solo a algunos"], "ok": 0, "c": "3.3", "e": "Todos jugamos con todos." },
-    { "p": "Te esfuerzas mucho y no te sale un ejercicio. ¿Qué piensas?", "o": ["«Soy malísimo, lo dejo»", "«Si practico, me saldrá mejor»", "«La culpa es de los demás»"], "ok": 1, "c": "3.1", "e": "Disposición positiva hacia el esfuerzo." },
-    { "p": "Un rival se cae y se hace daño. ¿Qué haces?", "o": ["Sigo jugando para marcar", "Paro y le ayudo", "Me río"], "ok": 1, "c": "3.2", "e": "El respeto va antes que el resultado." }
+    {
+     "p": "En la lectura, ¿qué hizo Iván?",
+     "o": [
+      "Protestó al árbitro",
+      "Reconoció que había tocado la pelota",
+      "Se fue del partido"
+     ],
+     "ok": 1,
+     "c": "3.2",
+     "nivel": "L",
+     "e": "Fue honesto aunque perjudicaba a su equipo."
+    },
+    {
+     "p": "¿Qué significa el rojo en el semáforo de las emociones?",
+     "o": [
+      "Actúo",
+      "Paro y respiro hondo",
+      "Pienso"
+     ],
+     "ok": 1,
+     "c": "3.1",
+     "nivel": "L",
+     "e": "Primero, parar."
+    },
+    {
+     "p": "¿Qué es la mediación?",
+     "o": [
+      "Que una tercera persona ayude a resolver un conflicto hablando",
+      "Un castigo",
+      "Un tipo de falta"
+     ],
+     "ok": 0,
+     "c": "3.3",
+     "nivel": "L",
+     "e": "Ayuda a que las dos partes se entiendan."
+    },
+    {
+     "p": "¿Por qué los dos equipos aplaudieron a Iván?",
+     "o": [
+      "Porque había marcado gol",
+      "Porque fue honesto aunque perjudicaba a su equipo",
+      "Porque se acababa el partido"
+     ],
+     "ok": 1,
+     "c": "3.2",
+     "nivel": "I",
+     "e": "Valoraron su deportividad."
+    },
+    {
+     "p": "Fallas un penalti y piensas «todavía no me sale, voy a practicar». Eso es…",
+     "o": [
+      "mentalidad de crecimiento",
+      "juego sucio",
+      "frustración"
+     ],
+     "ok": 0,
+     "c": "3.1",
+     "nivel": "I",
+     "e": "Confías en mejorar con práctica."
+    },
+    {
+     "p": "¿Quién tiene derecho a jugar en un equipo?",
+     "o": [
+      "Solo los mejores",
+      "Todas las personas, sean como sean",
+      "Solo los chicos"
+     ],
+     "ok": 1,
+     "c": "3.3",
+     "nivel": "L",
+     "e": "Inclusión: juega todo el mundo."
+    },
+    {
+     "p": "Al hacer equipos, siempre eligen al final a las mismas personas. ¿Qué se podría hacer?",
+     "o": [
+      "Nada, es normal",
+      "Hacer equipos equilibrados con otro sistema",
+      "Que esas personas no jueguen"
+     ],
+     "ok": 1,
+     "c": "3.3",
+     "nivel": "I",
+     "e": "Así nadie se siente excluido."
+    },
+    {
+     "p": "¿Qué se hace con el rival al terminar el partido?",
+     "o": [
+      "Ignorarlo",
+      "Darle la mano",
+      "Burlarse si pierde"
+     ],
+     "ok": 1,
+     "c": "3.2",
+     "nivel": "L",
+     "e": "Sin rival no hay partido."
+    },
+    {
+     "p": "Tu equipo pierde y un compañero tira el balón con rabia. ¿Qué le dirías?",
+     "o": [
+      "«¡Bien hecho!»",
+      "«Respira, es normal enfadarse; la próxima lo hacemos mejor»",
+      "Nada, y te ríes"
+     ],
+     "ok": 1,
+     "c": "3.1",
+     "nivel": "C",
+     "e": "Le ayudas a regular su emoción."
+    },
+    {
+     "p": "Un jugador famoso finge una falta y le pitan penalti. ¿Qué opinas?",
+     "o": [
+      "Es listo, forma parte del juego",
+      "Es juego sucio: engaña al árbitro y al rival",
+      "Da igual si gana"
+     ],
+     "ok": 1,
+     "c": "3.2",
+     "nivel": "C",
+     "e": "Ganar engañando no es ganar bien."
+    }
    ]
   },
   {
    "id": "juegos",
-   "ic": "🪀",
-   "t": "Juegos populares y deporte",
-   "crit": ["4.1", "4.2"],
-   "intro": "Los juegos de nuestros abuelos, los de Andalucía y el deporte de nuestro entorno.",
-   "teoria": [
-    { "ic": "👵", "t": "Juegos de toda la vida", "p": ["Los juegos populares se juegan desde hace muchísimos años.", "Pasan de abuelos a padres y de padres a hijos.", "Se juegan en la calle y en el patio, casi sin material."] },
-    { "ic": "🌻", "t": "Juegos de Andalucía", "p": ["El trompo, los boliches (canicas), las chapas, la comba con sus canciones…", "El pañuelo, el escondite, la rayuela, la billarda.", "¡Y el pichi, que tanto jugamos en el cole!"] },
-    { "ic": "🎶", "t": "Canciones y retahílas", "p": ["Muchos juegos tienen canciones para saltar a la comba o para echar a suertes.", "«Pito, pito, gorgorito…» sirve para elegir quién la queda.", "Cada pueblo tiene sus versiones: ¡pregunta en casa!"] },
-    { "ic": "🌍", "t": "Juegos del mundo", "p": ["En otros países hay juegos parecidos a los nuestros con otros nombres.", "Los compañeros que vienen de otros lugares nos pueden enseñar los suyos.", "Jugar a los juegos de otros es una forma de conocernos."] },
-    { "ic": "🏟️", "t": "El deporte federado", "p": ["Un club federado juega en una liga con otros clubes.", "Hay ligas femeninas, masculinas y mixtas: el deporte es de todos.", "En tu barrio o pueblo seguro que hay clubes de fútbol, baloncesto, balonmano, atletismo…"] },
-    { "ic": "🎯", "t": "Lo que tienen en común", "p": ["Reglas que todos aceptan.", "Respeto a los compañeros y a los rivales.", "Y lo más importante: pasarlo bien moviéndonos."] }
+   "ic": "🎯",
+   "t": "Juegos populares, deporte y cultura",
+   "crit": [
+    "4.1",
+    "4.2"
    ],
-   "pensar": "Pregunta en casa a qué jugaban de pequeños. Mañana nos lo cuentas y lo probamos.",
+   "intro": "Juegos populares de Andalucía y de otras culturas, del juego al deporte, igualdad y deporte adaptado.",
+   "antes": {
+    "preg": [
+     "¿A qué jugaban tus padres o tus abuelos cuando eran pequeños?",
+     "¿Qué diferencia hay entre un juego y un deporte?",
+     "¿Conoces a algún deportista con discapacidad o a alguna deportista famosa?"
+    ],
+    "vocab": [
+     [
+      "Juego popular",
+      "Juego que se transmite de generación en generación, normalmente de palabra."
+     ],
+     [
+      "Reglamento",
+      "Conjunto de reglas oficiales de un deporte."
+     ],
+     [
+      "Federación",
+      "Organización que dirige un deporte y sus competiciones."
+     ],
+     [
+      "Estereotipo",
+      "Idea fija y equivocada sobre un grupo de personas (por ejemplo, «el fútbol es de chicos»)."
+     ],
+     [
+      "Deporte adaptado",
+      "Deporte con reglas o material modificados para que puedan practicarlo personas con discapacidad."
+     ]
+    ]
+   },
+   "lectura": {
+    "t": "De la calle al estadio",
+    "tipo": "Texto expositivo + tabla comparativa (texto discontinuo)",
+    "p": [
+     "Antes de que existieran las consolas, las calles y las plazas de Andalucía estaban llenas de juegos: la comba, el trompo, el pañuelo, la rayuela, las chapas o el escondite. Son juegos populares: nadie sabe quién los inventó, se aprendían de los mayores y cambiaban un poco de un pueblo a otro. Con ellos se transmite también la cultura de un lugar, sus canciones y su manera de convivir.",
+     "Muchos deportes nacieron de juegos así. La diferencia es que el deporte tiene un reglamento oficial, igual en todo el mundo, competiciones organizadas y federaciones que lo dirigen. En un juego popular, las reglas se pactan entre los jugadores y pueden cambiar; en un deporte, solo se cambian de forma oficial.",
+     "El deporte es hoy un fenómeno cultural enorme: llena estadios, aparece en la televisión y en las redes y mueve mucho dinero. Pero también arrastra estereotipos. Durante mucho tiempo se pensó que había deportes «de chicos» y «de chicas», y las mujeres deportistas recibían menos atención y menos dinero. Hoy hay grandes futbolistas, ciclistas o jugadoras de balonmano, aunque todavía queda camino por recorrer.",
+     "Algo parecido ocurre con la discapacidad. El deporte adaptado cambia reglas o material para que todo el mundo pueda participar: baloncesto en silla de ruedas, fútbol para personas ciegas con un balón que suena o boccia. En los Juegos Paralímpicos compiten deportistas de altísimo nivel. Mirar con espíritu crítico lo que vemos en el deporte nos ayuda a no repetir esos estereotipos."
+    ],
+    "tabla": {
+     "t": "Juego popular y deporte: diferencias",
+     "cab": [
+      "",
+      "Juego popular",
+      "Deporte"
+     ],
+     "filas": [
+      [
+       "Reglas",
+       "Se pactan entre los jugadores y pueden cambiar",
+       "Reglamento oficial, igual en todo el mundo"
+      ],
+      [
+       "Origen",
+       "Desconocido; pasa de generación en generación",
+       "Conocido, con historia y fechas"
+      ],
+      [
+       "Organización",
+       "Espontánea: calle, patio o plaza",
+       "Federaciones, ligas y competiciones"
+      ],
+      [
+       "Material",
+       "Sencillo o casero (tiza, cuerda, chapas)",
+       "Reglamentario y homologado"
+      ]
+     ]
+    }
+   },
+   "teoria": [
+    {
+     "ic": "🪀",
+     "t": "Los juegos populares",
+     "p": [
+      "Se transmiten de generación en generación.",
+      "Las reglas se pactan y cambian de un lugar a otro.",
+      "Ejemplos: comba, pañuelo, rayuela, trompo, chapas, escondite."
+     ]
+    },
+    {
+     "ic": "🏆",
+     "t": "Del juego al deporte",
+     "p": [
+      "Reglamento oficial, igual en todo el mundo.",
+      "Competiciones y federaciones.",
+      "Tipos: individuales (atletismo), de adversario (tenis, judo) y colectivos (baloncesto, balonmano)."
+     ]
+    },
+    {
+     "ic": "🌍",
+     "t": "Juegos de otras culturas",
+     "p": [
+      "Cada cultura tiene sus juegos tradicionales.",
+      "Muchos se parecen aunque cambie el nombre.",
+      "Jugarlos nos ayuda a conocer y respetar otras culturas."
+     ]
+    },
+    {
+     "ic": "⚖️",
+     "t": "Deporte e igualdad",
+     "p": [
+      "No hay deportes «de chicos» ni «de chicas».",
+      "Las deportistas merecen la misma atención y reconocimiento.",
+      "Mira con espíritu crítico lo que ves en la tele y en las redes."
+     ]
+    },
+    {
+     "ic": "♿",
+     "t": "Deporte adaptado",
+     "p": [
+      "Se cambian reglas o material para que todos participen.",
+      "Ejemplos: baloncesto en silla de ruedas, fútbol para ciegos, boccia.",
+      "Los Juegos Paralímpicos reúnen a deportistas de élite."
+     ]
+    }
+   ],
+   "despues": {
+    "literal": "Según la tabla, ¿quién decide las reglas en un juego popular?",
+    "inferencial": "¿Por qué crees que el balón del fútbol para ciegos hace ruido?",
+    "critica": "En las noticias deportivas, ¿salen igual las mujeres que los hombres? ¿Qué se podría hacer para cambiarlo?"
+   },
+   "pensar": "Debate: «Los juegos de la calle ya no sirven para nada; lo moderno es el deporte de la tele». ¿Estáis de acuerdo?",
    "juegos": [
-    { "tipo": "clasifica", "t": "¿Juego popular o deporte federado?", "cajas": ["🪀 Juego popular", "🏟️ Deporte federado"], "items": [["El trompo", 0], ["Liga de baloncesto", 1], ["La comba", 0], ["El escondite", 0], ["Liga femenina de fútbol", 1], ["Los boliches (canicas)", 0], ["Campeonato de natación", 1], ["El pañuelo", 0], ["Liga de balonmano", 1], ["La rayuela", 0], ["Las chapas", 0], ["Competición de atletismo", 1]] },
-    { "tipo": "vf", "t": "¿Verdadero o falso?", "items": [["Los juegos populares pasan de abuelos a nietos.", true, "Por eso se llaman tradicionales."], ["Los boliches son lo mismo que las canicas.", true, "Así se llaman en muchos sitios de Andalucía."], ["El deporte federado es solo para chicos.", false, "Hay ligas femeninas, masculinas y mixtas."], ["Para jugar a los juegos populares hace falta mucho material caro.", false, "Casi siempre basta con una cuerda, una tiza o una pelota."], ["«Pito, pito, gorgorito» sirve para echar a suertes.", true, "Es una retahíla para elegir."], ["En otros países también hay juegos populares.", true, "¡Y muchos se parecen a los nuestros!"], ["Un club federado juega en una liga con otros clubes.", true, "Así funciona el deporte federado."], ["Los juegos populares no tienen reglas.", false, "Tienen reglas que todos aceptan."]] }
+    {
+     "tipo": "clasifica",
+     "t": "¿Juego popular o deporte?",
+     "cajas": [
+      "🪀 Juego popular",
+      "🏆 Deporte"
+     ],
+     "items": [
+      [
+       "Rayuela",
+       0
+      ],
+      [
+       "Balonmano",
+       1
+      ],
+      [
+       "El pañuelo",
+       0
+      ],
+      [
+       "Judo",
+       1
+      ],
+      [
+       "La comba",
+       0
+      ],
+      [
+       "Baloncesto en silla de ruedas",
+       1
+      ],
+      [
+       "Las chapas",
+       0
+      ],
+      [
+       "Atletismo",
+       1
+      ],
+      [
+       "El escondite",
+       0
+      ],
+      [
+       "Boccia",
+       1
+      ]
+     ]
+    },
+    {
+     "tipo": "clasifica",
+     "t": "¿Individual, de adversario o colectivo?",
+     "cajas": [
+      "🏃 Individual",
+      "🤺 Adversario",
+      "👥 Colectivo"
+     ],
+     "items": [
+      [
+       "Atletismo",
+       0
+      ],
+      [
+       "Tenis",
+       1
+      ],
+      [
+       "Balonmano",
+       2
+      ],
+      [
+       "Natación",
+       0
+      ],
+      [
+       "Judo",
+       1
+      ],
+      [
+       "Voleibol",
+       2
+      ],
+      [
+       "Bádminton",
+       1
+      ],
+      [
+       "Fútbol",
+       2
+      ],
+      [
+       "Gimnasia",
+       0
+      ]
+     ]
+    },
+    {
+     "tipo": "vf",
+     "t": "¿Verdadero o falso?",
+     "items": [
+      [
+       "En un juego popular las reglas pueden cambiar de un pueblo a otro.",
+       true,
+       "Se pactan entre los jugadores."
+      ],
+      [
+       "Un deporte no tiene reglamento oficial.",
+       false,
+       "Tiene un reglamento igual en todo el mundo."
+      ],
+      [
+       "Hay deportes que solo pueden practicar los chicos.",
+       false,
+       "Eso es un estereotipo."
+      ],
+      [
+       "En el fútbol para ciegos se usa un balón que suena.",
+       true,
+       "Así los jugadores lo localizan."
+      ],
+      [
+       "Los Juegos Paralímpicos son una competición de deporte adaptado de alto nivel.",
+       true,
+       "Con deportistas de élite."
+      ]
+     ]
+    }
    ],
    "prueba": [
-    { "p": "¿Cómo se transmiten los juegos populares?", "o": ["Por la tele", "De generación en generación (abuelos, padres, hijos)", "Solo en los libros"], "ok": 1, "c": "4.1", "e": "De abuelos a nietos." },
-    { "p": "¿Cuál es un juego popular?", "o": ["El trompo", "La Liga de fútbol", "Un videojuego"], "ok": 0, "c": "4.1", "e": "El trompo (peonza)." },
-    { "p": "En muchos sitios de Andalucía, las canicas se llaman…", "o": ["Boliches", "Chapas", "Trompos"], "ok": 0, "c": "4.1", "e": "Boliches." },
-    { "p": "«Pito, pito, gorgorito» sirve para…", "o": ["Echar a suertes", "Calentar", "Ganar"], "ok": 0, "c": "4.1", "e": "Es una retahíla para elegir." },
-    { "p": "¿Qué material hace falta para la comba?", "o": ["Una cuerda", "Un balón", "Una raqueta"], "ok": 0, "c": "4.1", "e": "Solo una cuerda (¡y canciones!)." },
-    { "p": "¿Qué es un club federado?", "o": ["Un grupo de amigos en el parque", "Un club que compite en una liga con otros", "Una tienda de deportes"], "ok": 1, "c": "4.2", "e": "Compite en ligas oficiales." },
-    { "p": "¿Para quién es el deporte?", "o": ["Solo para chicos", "Solo para chicas", "Para todos: hay ligas femeninas, masculinas y mixtas"], "ok": 2, "c": "4.2", "e": "El deporte es de todos." },
-    { "p": "Un compañero nuevo nos enseña un juego de su país. Eso sirve para…", "o": ["Conocernos mejor", "Nada", "Perder el tiempo"], "ok": 0, "c": "4.1", "e": "Jugar juntos nos une." },
-    { "p": "¿Qué tienen en común los juegos populares y los deportes?", "o": ["Que tienen reglas que todos aceptan", "Que son carísimos", "Que solo se juegan en la tele"], "ok": 0, "c": "4.1", "e": "Reglas, respeto y diversión." },
-    { "p": "¿Cuál de estos juegos jugamos mucho en el cole?", "o": ["El pichi", "El golf", "El esquí"], "ok": 0, "c": "4.1", "e": "¡El pichi!" }
+    {
+     "p": "¿Qué es un juego popular?",
+     "o": [
+      "Un juego que se transmite de generación en generación",
+      "Un deporte olímpico",
+      "Un videojuego famoso"
+     ],
+     "ok": 0,
+     "c": "4.1",
+     "nivel": "L",
+     "e": "Se aprende de los mayores."
+    },
+    {
+     "p": "¿Cuál de estos es un juego popular?",
+     "o": [
+      "Balonmano",
+      "La rayuela",
+      "Judo"
+     ],
+     "ok": 1,
+     "c": "4.1",
+     "nivel": "L",
+     "e": "La rayuela pasa de generación en generación."
+    },
+    {
+     "p": "¿Qué tiene un deporte que no tiene un juego popular?",
+     "o": [
+      "Reglamento oficial y federaciones",
+      "Jugadores",
+      "Diversión"
+     ],
+     "ok": 0,
+     "c": "4.2",
+     "nivel": "L",
+     "e": "Las reglas son oficiales."
+    },
+    {
+     "p": "¿Por qué un mismo juego popular tiene reglas distintas en dos pueblos?",
+     "o": [
+      "Porque se transmite de palabra y cada lugar lo adapta",
+      "Porque lo dice la federación",
+      "Porque alguien se equivocó"
+     ],
+     "ok": 0,
+     "c": "4.1",
+     "nivel": "I",
+     "e": "No hay reglamento escrito."
+    },
+    {
+     "p": "¿Qué es un estereotipo?",
+     "o": [
+      "Una regla del deporte",
+      "Una idea fija y equivocada sobre un grupo de personas",
+      "Un tipo de balón"
+     ],
+     "ok": 1,
+     "c": "4.2",
+     "nivel": "L",
+     "e": "Por ejemplo, «el fútbol es de chicos»."
+    },
+    {
+     "p": "¿Por qué el balón del fútbol para ciegos hace ruido?",
+     "o": [
+      "Para que los jugadores lo localicen por el sonido",
+      "Para animar al público",
+      "Porque está roto"
+     ],
+     "ok": 0,
+     "c": "4.2",
+     "nivel": "I",
+     "e": "Se adapta el material."
+    },
+    {
+     "p": "¿Qué es el deporte adaptado?",
+     "o": [
+      "Deporte con reglas o material modificados para que todos puedan participar",
+      "Deporte solo para niños",
+      "Deporte sin reglas"
+     ],
+     "ok": 0,
+     "c": "4.2",
+     "nivel": "L",
+     "e": "Ejemplo: baloncesto en silla de ruedas."
+    },
+    {
+     "p": "¿Qué aprendemos al jugar a juegos de otras culturas?",
+     "o": [
+      "A conocer y respetar otras culturas",
+      "Nada útil",
+      "A ganar siempre"
+     ],
+     "ok": 0,
+     "c": "4.1",
+     "nivel": "I",
+     "e": "Los juegos también son cultura."
+    },
+    {
+     "p": "Un compañero dice que el balonmano «no es para chicas». ¿Qué le respondes?",
+     "o": [
+      "Que tiene razón",
+      "Que es un estereotipo: hay grandes jugadoras de balonmano",
+      "No dices nada"
+     ],
+     "ok": 1,
+     "c": "4.2",
+     "nivel": "C",
+     "e": "Todos los deportes son para todas las personas."
+    },
+    {
+     "p": "En un periódico casi todas las noticias son de deporte masculino. ¿Qué piensas?",
+     "o": [
+      "Que es lo normal",
+      "Que es injusto: el deporte femenino merece la misma atención",
+      "Que no importa"
+     ],
+     "ok": 1,
+     "c": "4.2",
+     "nivel": "C",
+     "e": "Mirar con espíritu crítico."
+    }
    ]
   }
  ]
