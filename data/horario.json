@@ -1,5 +1,5 @@
 {
- "_nota": "Horario de Javi en el colegio nuevo (desde diciembre de 2026): solo EF en 5ºA y 6ºA. dia: 1 = lunes … 5 = viernes. PENDIENTE: Javi tiene que pasar sus horas de EF. Si cambia el horario, cambia solo este archivo.",
+ "_nota": "Horario de Javi en el colegio nuevo (desde diciembre de 2026): solo EF. 6ºA lunes, martes y jueves de 10 a 11; 5ºA lunes 12-13, martes 13-14 y jueves 12-13 (Javi, 14/12/2026). dia: 1 = lunes … 5 = viernes. Si cambia, cambia solo este archivo. El recreo todavía no se sabe.",
  "festivos": [
   "2026-12-08"
  ],
@@ -14,29 +14,52 @@
  "franjas": [
   {
    "ini": "09:00",
-   "fin": "09:30",
-   "tipo": "reduccion"
-  },
-  {
-   "ini": "09:30",
-   "fin": "12:00",
-   "tipo": "clases"
-  },
-  {
-   "ini": "12:00",
-   "fin": "12:30",
-   "tipo": "recreo"
-  },
-  {
-   "ini": "12:30",
-   "fin": "13:30",
-   "tipo": "clases"
-  },
-  {
-   "ini": "13:30",
    "fin": "14:00",
-   "tipo": "reduccion"
+   "tipo": "clases"
   }
  ],
- "sesiones": []
+ "sesiones": [
+  {
+   "dia": 1,
+   "ini": "10:00",
+   "fin": "11:00",
+   "grupo": "6ºA",
+   "asig": "EF"
+  },
+  {
+   "dia": 1,
+   "ini": "12:00",
+   "fin": "13:00",
+   "grupo": "5ºA",
+   "asig": "EF"
+  },
+  {
+   "dia": 2,
+   "ini": "10:00",
+   "fin": "11:00",
+   "grupo": "6ºA",
+   "asig": "EF"
+  },
+  {
+   "dia": 2,
+   "ini": "13:00",
+   "fin": "14:00",
+   "grupo": "5ºA",
+   "asig": "EF"
+  },
+  {
+   "dia": 4,
+   "ini": "10:00",
+   "fin": "11:00",
+   "grupo": "6ºA",
+   "asig": "EF"
+  },
+  {
+   "dia": 4,
+   "ini": "12:00",
+   "fin": "13:00",
+   "grupo": "5ºA",
+   "asig": "EF"
+  }
+ ]
 }

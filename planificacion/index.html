@@ -235,9 +235,9 @@ Array.prototype.forEach.call(document.querySelectorAll('.pestanas button'), func
    ============================================================ */
 var q = new URLSearchParams(location.search);
 var lunes = null;
-var FILAS = ['09:30','10:00','10:30','11:00','11:30','RECREO','12:30','13:00'];
+var FILAS = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30'];   /* colegio nuevo: de 9 a 14 (recreo aún sin saber) */
 function filaDe(h){ var i = FILAS.indexOf(h); return i<0 ? null : i+2; }         /* +2: la fila 1 son los días */
-function filaFin(h){ if(h==='12:00') return 7; if(h==='13:30') return 10; var i = FILAS.indexOf(h); return i+2; }
+function filaFin(h){ if(h==='14:00') return FILAS.length+2; var i = FILAS.indexOf(h); return i+2; }
 
 /* modo de la semana (por días / horario) y filtro de asignatura; se recuerdan en este navegador */
 var MODO = 'dias', FILTRO = 'todo';
