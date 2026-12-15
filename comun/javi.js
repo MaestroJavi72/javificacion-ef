@@ -207,6 +207,24 @@ function grupo(g){
   };
 }
 function grupos(){ return BASE_ALUMNOS ? Object.keys(BASE_ALUMNOS) : []; }
+/* NÚMERO DE LISTA (Javi, 15/12/2026): en pantalla cada alumno sale como «nº · apodo».
+   Solo para MOSTRAR: el apodo sigue siendo la clave en la Hoja (no guardar nunca conNum()). */
+var cacheNum = {};
+function numDe(nombre, g){
+  var gs = g ? [g] : grupos(), x = normal(nombre), huella = filasCSV.length+"|"+pendientes.length+"|"+(pendientes.length ? pendientes[pendientes.length-1].id : "");
+  for(var i=0;i<gs.length;i++){
+    var c = cacheNum[gs[i]];
+    if(!c || c.h!==huella){
+      var gc = grupoCompleto(gs[i]); if(!gc) continue;
+      c = cacheNum[gs[i]] = { h:huella, m:{} };
+      gc.todos.forEach(function(a){ if(a.num!=null) c.m[normal(a.n)] = a.num; });
+      for(var v in gc.alias) if(c.m.hasOwnProperty(normal(gc.alias[v])) && !c.m.hasOwnProperty(v)) c.m[v] = c.m[normal(gc.alias[v])];   /* apodos antiguos */
+    }
+    if(c.m.hasOwnProperty(x)) return c.m[x];
+  }
+  return null;
+}
+function conNum(nombre, g){ var k = numDe(nombre, g); return k==null ? String(nombre) : k+" · "+nombre; }
 /* ÁMBITO: los módulos abiertos desde una sección de la portada solo muestran sus clases
    ?ambito=tutoria → 4ºA (la tutoría) · ?ambito=ef → 3ºA, 3ºB y 4ºB */
 var AMBITO = (location.search.match(/[?&]ambito=(tutoria|ef)\b/)||[])[1] || null;
@@ -1114,7 +1132,7 @@ window.JAVI = {
   BASE:BASE, PRUEBA:PRUEBA, PRUEBA_FIJA:PRUEBA_FIJA, DEMO:DEMO, ES_PROFE:ES_PROFE, REGISTRO:REGISTRO, TEMAS:TEMAS,
   pedirCodigo:pedirCodigo, fijarCodigo:fijarCodigo, protegerClase:protegerClase, claseAbierta:claseAbierta, hayCodigo:hayCodigo, bloquear:bloquear, minutosLlave:function(){ var t = llave(); return t ? Math.ceil((t + DURACION_LLAVE - Date.now())/60000) : 0; },
   listo:listo, leerHoja:leerHoja, filas:filas, escribir:escribir, escribirLibre:function(d){ return escribir(d, { libre:true }); }, enviarDeVerdad:enviarDeVerdad, llaveAbierta:function(){ return !!llave() || (PRUEBA_FIJA && !PROBAR_CANDADO); }, horaHoja:function(){ return horaCSV; },
-  grupo:grupo, grupos:grupos, gruposVisibles:gruposVisibles, AMBITO:AMBITO, conAmbito:conAmbito, volver:volver, destinoVolver:destinoVolver, grupoCompleto:grupoCompleto, cambiarAlumno:cambiarAlumno,
+  grupo:grupo, grupos:grupos, numDe:numDe, conNum:conNum, gruposVisibles:gruposVisibles, AMBITO:AMBITO, conAmbito:conAmbito, volver:volver, destinoVolver:destinoVolver, grupoCompleto:grupoCompleto, cambiarAlumno:cambiarAlumno,
   horario:horario, sesionesDelDia:sesionesDelDia, diaSemana:diaSemana, festivos:festivos, sumarDias:sumarDias, lunesDe:lunesDe,
   planDe:planDe, guardarPlan:guardarPlan, fechasConPlan:fechasConPlan, sdas:sdas, guardarSda:guardarSda, repartirSda:repartirSda, sdaDeSesion:sdaDeSesion,
   movimientosDe:movimientosDe, logrosDe:logrosDe, fotoLogros:fotoLogros, logrosNuevos:logrosNuevos, anunciarLogros:anunciarLogros, logrosHTML:logrosHTML, LOGROS:LOGROS,

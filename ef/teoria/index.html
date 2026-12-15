@@ -356,11 +356,13 @@ document.addEventListener('keydown', function(e){
 });
 
 /* ---------- ¿quién responde? (al azar sin repetir, o a mano) ---------- */
+/* en pantalla «nº · apodo» (la clave sigue siendo el apodo) */
+function nn(n){ return n && JAVI.conNum ? JAVI.conNum(n, G) : (n||''); }
 function quien(caja, alElegir, etiqueta){
   var r = JAVI.grupo(G); if(!r){ caja.innerHTML = ''; return; }
-  caja.innerHTML = '<button class="mini" type="button" data-q="azar">🎲 '+esc(etiqueta||'¿Quién responde?')+'</button><span class="nom">'+esc(quien.actual||'')+'</span>'+
-    '<select aria-label="Elegir alumno"><option value="">o elige…</option>'+r.nombres.map(function(n){ return '<option>'+esc(n)+'</option>'; }).join('')+'</select>';
-  function poner(n){ quien.actual = n; caja.querySelector('.nom').textContent = n; if(alElegir) alElegir(n); }
+  caja.innerHTML = '<button class="mini" type="button" data-q="azar">🎲 '+esc(etiqueta||'¿Quién responde?')+'</button><span class="nom">'+esc(nn(quien.actual))+'</span>'+
+    '<select aria-label="Elegir alumno"><option value="">o elige…</option>'+r.nombres.map(function(n){ return '<option value="'+esc(n)+'">'+esc(nn(n))+'</option>'; }).join('')+'</select>';
+  function poner(n){ quien.actual = n; caja.querySelector('.nom').textContent = nn(n); if(alElegir) alElegir(n); }
   caja.querySelector('[data-q]').addEventListener('click', function(){
     if(!JAVI.protegerClase(G, { alAbrir:function(){ caja.querySelector('[data-q]').click(); } })) return;
     if(!quien.cola || !quien.cola.length) quien.cola = mezcla(r.nombres, U.rnd);
@@ -502,11 +504,11 @@ function pintarOral(){
     '<div class="preg">'+esc(q.p)+'</div><div class="ops">'+
     oral.ops.map(function(i, n){ var cl = oral.marcado==null ? '' : (i===q.ok ? ' ok' : ''); return '<button type="button" class="'+cl+'" disabled><b>'+'ABC'.charAt(n)+'</b>'+esc(q.o[i])+'</button>'; }).join('')+'</div>';
   if(oral.marcado==null) h += '<div class="nav"><button class="btn" style="background:#2a8f4a;border-color:#2a8f4a;color:#fff" type="button" data-oral="1">✅ Acierta</button><button class="btn" style="background:#b8323a;border-color:#b8323a;color:#fff" type="button" data-oral="0">❌ Falla</button><button class="btn sec" type="button" data-oral="ver">👁️ Ver la respuesta</button><button class="btn sec" type="button" data-oral="sig">Siguiente ›</button></div>';
-  else h += '<div class="expl '+(oral.marcado ? 'ok' : 'ko')+'">'+(oral.quien ? esc(oral.quien)+': ' : '')+(oral.marcado ? 'acierto ✅' : oral.marcado===0 ? 'fallo ❌' : '')+' '+esc(q.e)+'</div><div class="nav"><button class="btn" type="button" data-oral="sig">Siguiente ›</button></div>';
+  else h += '<div class="expl '+(oral.marcado ? 'ok' : 'ko')+'">'+(oral.quien ? esc(nn(oral.quien))+': ' : '')+(oral.marcado ? 'acierto ✅' : oral.marcado===0 ? 'fallo ❌' : '')+' '+esc(q.e)+'</div><div class="nav"><button class="btn" type="button" data-oral="sig">Siguiente ›</button></div>';
   z.innerHTML = h;
   quien.actual = oral.quien || '';   /* no arrastrar el último lector de la teoría */
   quien($('quienO'), function(n){ oral.quien = n; if(oral.marcado==null) arrancarCrono(); });
-  if(oral.quien) $('quienO').querySelector('.nom').textContent = oral.quien;
+  if(oral.quien) $('quienO').querySelector('.nom').textContent = nn(oral.quien);
   if(oral.marcado==null){ if(oral.cronoDe!==oral.pos){ oral.cronoDe = oral.pos; arrancarCrono(); } else { clearInterval(cronoT); cronoT = setInterval(pintarCrono, 200); pintarCrono(); } }
   else pararCrono();
 }
@@ -595,7 +597,7 @@ function pintarNotas(){
       var a = d.T[n] || {}, sum = 0, cuantos = 0;
       var tds = d.crits.map(function(c){ var x = a[c]; if(!x) return '<td>—</td>'; var nt = x.nota; sum += nt; cuantos++; return '<td class="'+(nt<5 ? 'n-baja' : nt>=8 ? 'n-alta' : '')+'">'+String(nt).replace('.', ',')+'<small>'+(x.mano ? '✍️ a mano' : x.ok+'/'+x.n)+'</small></td>'; }).join('');
       var m = cuantos ? Math.round(10*sum/cuantos)/10 : null;
-      return '<tr><td>'+esc(n)+'</td>'+tds+'<td>'+(m==null ? '—' : '<b>'+String(m).replace('.', ',')+'</b>')+'</td></tr>';
+      return '<tr><td>'+esc(nn(n))+'</td>'+tds+'<td>'+(m==null ? '—' : '<b>'+String(m).replace('.', ',')+'</b>')+'</td></tr>';
     }).join('');
   pintarMano();
   $('nResp').innerHTML = d.rs.slice().reverse().map(function(x){
@@ -698,7 +700,7 @@ function pintarAlumno(){
   }
   if(A.paso==='nombre'){
     var r = JAVI.grupo(G), hechos = resultados(G).filter(function(x){ return x.modo==='tablet' && x.tema.id===T.id; }).map(function(x){ return x.quien; });
-    h = '<div class="paso"><h2>'+T.ic+' '+esc(T.t)+' · Toca tu nombre</h2><div class="nombres">'+(r ? r.nombres : []).map(function(n){ var ya = hechos.indexOf(n)>=0 || leer('teoria-hecha|'+G+'|'+T.id+'|'+n); return '<button type="button" data-an="'+esc(n)+'"'+(ya ? ' disabled title="Ya la has hecho"' : '')+'>'+esc(n)+(ya ? ' ✔' : '')+'</button>'; }).join('')+'</div><button class="btn sec" type="button" data-a="tema">‹ Cambiar de tema</button></div>';
+    h = '<div class="paso"><h2>'+T.ic+' '+esc(T.t)+' · Toca tu nombre</h2><div class="nombres">'+(r ? r.nombres : []).map(function(n){ var ya = hechos.indexOf(n)>=0 || leer('teoria-hecha|'+G+'|'+T.id+'|'+n); return '<button type="button" data-an="'+esc(n)+'"'+(ya ? ' disabled title="Ya la has hecho"' : '')+'>'+esc(nn(n))+(ya ? ' ✔' : '')+'</button>'; }).join('')+'</div><button class="btn sec" type="button" data-a="tema">‹ Cambiar de tema</button></div>';
   }
   if(A.paso==='codigo'){
     h = '<div class="paso"><h2>Hola, '+esc(A.n)+'. Escribe el código de la prueba</h2><p class="estado" style="text-align:center">Está en la pizarra.</p><input id="aCod" inputmode="numeric" maxlength="4" autocomplete="off"><div class="nav"><button class="btn sec" type="button" data-a="nombre">‹ No soy '+esc(A.n)+'</button><button class="btn" type="button" data-a="entrar">Empezar ›</button></div><p class="expl ko" id="aErr"></p></div>';

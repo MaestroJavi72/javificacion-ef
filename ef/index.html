@@ -963,6 +963,8 @@ function multiplicadorHoy(nombre){
 
 /* ---------- pintar ---------- */
 var vista = (/^#(coev|clase|merc)$/.exec(location.hash)||[])[1] || 'coev';   /* pestaña directa con #coev, #clase o #merc */
+/* en pantalla «nº · apodo» (la clave sigue siendo el apodo) */
+function nn(n){ return window.JAVI && JAVI.conNum ? JAVI.conNum(n, grupo) : n; }
 function tarjeta(n, cs, extra){
   var c = cs[n], nv = nivelDe(c.acum), huevo = c.acum<0;
   var b = document.createElement('button'); b.type = 'button'; b.className = 'cam'; b.style.setProperty('--c', nv.c);
@@ -970,7 +972,7 @@ function tarjeta(n, cs, extra){
     b.innerHTML = (extra||'')+'<span class="avatar">'+personajeSVG(aspectoDe(n), 0, false)+'</span><span class="nom"></span><span class="sub">Hogwarts</span>';
   else
   b.innerHTML = '<span class="puntos'+(c.saldo<0?' neg':'')+'">'+c.saldo+'</span>'+(extra||'')+'<span class="avatar">'+avatar(n, cs)+'</span><span class="nom"></span><span class="sub">'+(huevo ? 'Nv. 0' : 'Nv. '+(nv.i+1))+'</span>';
-  b.querySelector('.nom').textContent = n;
+  b.querySelector('.nom').textContent = nn(n);
   return b;
 }
 function pintarCoev(){
@@ -1130,7 +1132,7 @@ function pintarTodos(){
   $('tAviso').textContent = van.length+' de '+todos.length+' reciben los puntos. Toca a quien no ha venido para quitarlo.';
   var fb = $('tFaltan'); fb.innerHTML = '';
   todos.forEach(function(n){
-    var b = document.createElement('button'), f = fl.indexOf(n)>=0; b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', String(f));
+    var b = document.createElement('button'), f = fl.indexOf(n)>=0; b.type = 'button'; b.textContent = nn(n); b.setAttribute('aria-pressed', String(f));
     b.title = f ? 'Falta hoy: toca si ha venido' : 'Toca si no ha venido';
     b.addEventListener('click', function(){ var l = faltanHoy(), i = l.indexOf(n); if(i>=0) l.splice(i, 1); else l.push(n); try{ localStorage.setItem(claveFaltan(), JSON.stringify(l)); }catch(e){} pintarTodos(); });
     fb.appendChild(b);
@@ -1509,7 +1511,7 @@ function abrirCompra(c){
   compraCarta = c;
   compraPrecio = precio(c); $('bTit').textContent = c.n+' · '+compraPrecio+' '+MON;
   var cs = cuentas();
-  $('bAlumno').innerHTML = '<option value="">— Elige el alumno/a —</option>'+CONFIG.alumnos.map(function(n){ return '<option value="'+n+'">'+n+' ('+cs[n].saldo+')</option>'; }).join('');
+  $('bAlumno').innerHTML = '<option value="">— Elige el alumno/a —</option>'+CONFIG.alumnos.map(function(n){ return '<option value="'+n+'">'+nn(n)+' ('+cs[n].saldo+')</option>'; }).join('');
   revisar(); $('mCompra').hidden = false;
 }
 function revisar(){

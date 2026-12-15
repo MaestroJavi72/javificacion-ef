@@ -191,12 +191,12 @@ function pintarLista(){
   if(!c){ ul.innerHTML = '<li>No se ha podido leer la lista de alumnos.</li>'; return; }
   var activos = c.todos.filter(function(a){ return a.activo; }).length, bajas = c.todos.length - activos;
   $('bajasBox').hidden = !bajas; $('bajasT').textContent = 'Dados de baja ('+bajas+')';
-  c.todos.slice().sort(function(a,b){ return (b.activo-a.activo) || a.n.localeCompare(b.n, 'es'); }).forEach(function(a){
+  c.todos.slice().sort(function(a,b){ return (b.activo-a.activo) || ((a.num||99)-(b.num||99)) || a.n.localeCompare(b.n, 'es'); }).forEach(function(a){
     var li = document.createElement('li'); li.className = 'alu'+(a.activo ? '' : ' baja');
     li.innerHTML = '<span class="nom"></span><span class="etq"></span>'+
       (a.activo ? '<button class="mini" data-a="editar" type="button">✏️ Editar</button><button class="mini rojo" data-a="baja" type="button">Dar de baja</button>'
                 : '<button class="mini" data-a="vuelve" type="button">↩ Volver a dar de alta</button>');
-    li.querySelector('.nom').textContent = a.n;
+    li.querySelector('.nom').textContent = (a.num!=null ? a.num+' · ' : '')+a.n;
     li.querySelector('.etq').textContent = (a.chica ? 'chica' : 'chico')+(a.activo ? '' : ' · de baja');
     li.addEventListener('click', function(e){
       var acc = e.target.dataset && e.target.dataset.a; if(!acc) return;

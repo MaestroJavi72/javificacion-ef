@@ -119,13 +119,13 @@ function montarTurno(s, cod, d, nav){
     }
     var h = '<button type="button" class="dp" data-a="punto" aria-pressed="'+dp+'" title="Toca para cambiarlo">'+(dp ? '⭐ Da punto' : '☆ No da punto')+'</button>'+
       '<button type="button" data-a="azar">🎲 Al azar</button>'+
-      '<select data-a="elegir" aria-label="Elegir alumno"><option value="">o elige…</option>'+pres.map(function(n){ return '<option>'+esc(n)+'</option>'; }).join('')+'</select>'+
-      '<span class="quien" id="jvQuien">'+(quien ? '🙋 '+esc(quien) : '¿Quién responde?')+'</span>';
+      '<select data-a="elegir" aria-label="Elegir alumno"><option value="">o elige…</option>'+pres.map(function(n){ return '<option value="'+esc(n)+'">'+esc(JAVI.conNum(n, g))+'</option>'; }).join('')+'</select>'+
+      '<span class="quien" id="jvQuien">'+(quien ? '🙋 '+esc(JAVI.conNum(quien, g)) : '¿Quién responde?')+'</span>';
     if(quien && dp) h += mov ? '<span class="hecho">✓ +1 '+esc(moneda)+'</span><button type="button" data-a="deshacer">↶ Deshacer</button>'
                              : '<button type="button" class="ok" data-a="ok">✅ +1</button><button type="button" class="no" data-a="mal">❌</button>';
     var f = leer(kFaltan, []);
     h += '<details><summary>🙋 Quién falta hoy'+(f.length ? ' ('+f.length+')' : '')+'</summary><div class="faltan">'+
-      r.nombres.map(function(n){ return '<button type="button" data-falta="'+esc(n)+'" aria-pressed="'+(f.indexOf(n)>=0)+'">'+esc(n)+'</button>'; }).join('')+'</div></details>';
+      r.nombres.map(function(n){ return '<button type="button" data-falta="'+esc(n)+'" aria-pressed="'+(f.indexOf(n)>=0)+'">'+esc(JAVI.conNum(n, g))+'</button>'; }).join('')+'</div></details>';
     var abierto = box.querySelector('details') && box.querySelector('details').open;
     box.innerHTML = h;
     if(abierto) box.querySelector('details').open = true;
@@ -140,7 +140,7 @@ function montarTurno(s, cod, d, nav){
     var fin = sacar(), el = box.querySelector('#jvQuien'), n = 0, vueltas = 12+Math.floor(JAVI.util.rnd()*6);
     el.classList.add('gira');
     (function paso(){
-      n++; el.textContent = '🙋 '+(n>=vueltas ? fin : pres[Math.floor(JAVI.util.rnd()*pres.length)]);
+      n++; el.textContent = '🙋 '+JAVI.conNum(n>=vueltas ? fin : pres[Math.floor(JAVI.util.rnd()*pres.length)], g);
       if(n<vueltas){ setTimeout(paso, 40+n*12); return; }
       el.classList.remove('gira'); quien = fin; mov = null; pintar();
     })();

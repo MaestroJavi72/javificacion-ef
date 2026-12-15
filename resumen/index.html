@@ -115,12 +115,12 @@ function pintarClase(g, dias){
   var nom = Object.keys(tot);
   var mas = nom.filter(function(n){ return tot[n].pos>0; }).sort(function(a, b){ return tot[b].pos-tot[a].pos; }).slice(0, 5);
   var menos = nom.filter(function(n){ return tot[n].neg<0; }).sort(function(a, b){ return tot[a].neg-tot[b].neg; }).slice(0, 5);
-  h += '<div class="dos"><div><h4>⬆️ Más puntos</h4><ul>'+(mas.length ? mas.map(function(n){ return '<li>'+esc(n)+' <b class="pos">+'+tot[n].pos+'</b></li>'; }).join('') : '<li class="vacio">Nadie esta semana.</li>')+'</ul></div>'+
-       '<div><h4>⬇️ Más negativos</h4><ul>'+(menos.length ? menos.map(function(n){ return '<li>'+esc(n)+' <b class="neg">−'+(-tot[n].neg)+'</b></li>'; }).join('') : '<li class="vacio">Ninguno. ¡Bien!</li>')+'</ul></div></div>';
+  h += '<div class="dos"><div><h4>⬆️ Más puntos</h4><ul>'+(mas.length ? mas.map(function(n){ return '<li>'+esc(JAVI.conNum(n, g))+' <b class="pos">+'+tot[n].pos+'</b></li>'; }).join('') : '<li class="vacio">Nadie esta semana.</li>')+'</ul></div>'+
+       '<div><h4>⬇️ Más negativos</h4><ul>'+(menos.length ? menos.map(function(n){ return '<li>'+esc(JAVI.conNum(n, g))+' <b class="neg">−'+(-tot[n].neg)+'</b></li>'; }).join('') : '<li class="vacio">Ninguno. ¡Bien!</li>')+'</ul></div></div>';
   var fl = faltasDe(g, dias), fn = Object.keys(fl).sort(function(a, b){ return fl[b].length-fl[a].length || a.localeCompare(b); });
-  h += '<div><h4>🚪 Faltas</h4><ul>'+(fn.length ? fn.map(function(n){ return '<li>'+esc(n)+' · '+fl[n].length+' día'+(fl[n].length>1 ? 's' : '')+' <small>('+fl[n].map(fc).join(', ')+')</small></li>'; }).join('') : '<li class="vacio">Ninguna apuntada en este aparato.</li>')+'</ul></div>';
+  h += '<div><h4>🚪 Faltas</h4><ul>'+(fn.length ? fn.map(function(n){ return '<li>'+esc(JAVI.conNum(n, g))+' · '+fl[n].length+' día'+(fl[n].length>1 ? 's' : '')+' <small>('+fl[n].map(fc).join(', ')+')</small></li>'; }).join('') : '<li class="vacio">Ninguna apuntada en este aparato.</li>')+'</ul></div>';
   var lg = []; try{ var L = JAVI.logrosDe(g); Object.keys(L).forEach(function(n){ L[n].forEach(function(o){ if(o.ok && o.fecha>=dias[0] && o.fecha<=viernes) lg.push({ n:n, o:o }); }); }); }catch(e){}
-  h += '<div><h4>🏅 Logros conseguidos</h4>'+(lg.length ? '<div class="lgs">'+lg.map(function(x){ return '<span title="'+esc(x.o.d)+'">'+x.o.ic+' '+esc(x.n)+' · '+esc(x.o.n)+'</span>'; }).join('')+'</div>' : '<p class="vacio">Ninguno esta semana.</p>')+'</div>';
+  h += '<div><h4>🏅 Logros conseguidos</h4>'+(lg.length ? '<div class="lgs">'+lg.map(function(x){ return '<span title="'+esc(x.o.d)+'">'+x.o.ic+' '+esc(JAVI.conNum(x.n, g))+' · '+esc(x.o.n)+'</span>'; }).join('')+'</div>' : '<p class="vacio">Ninguno esta semana.</p>')+'</div>';
   return h+'</article>';
 }
 function pintar(){

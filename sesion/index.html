@@ -411,7 +411,7 @@ function pintarFaltan(){
   $('nFaltan').hidden = !fs.length; $('nFaltan').textContent = fs.length;
   var r = JAVI.grupo(grupo); if(!r) return;
   r.nombres.forEach(function(n){
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = nn(n);
     b.setAttribute('aria-pressed', fs.indexOf(n)>=0 ? 'true' : 'false');
     b.addEventListener('click', function(){
       var l = faltan(), i = l.indexOf(n); if(i>=0) l.splice(i,1); else l.push(n);
@@ -483,7 +483,7 @@ function pintarRuleta(){
   /* pregunta en juego (turno normal o rebote) */
   var quien = a.rebote ? a.rebote.nombre : a.nombre;
   var h = '<div class="etiqueta">'+(a.rebote ? '↪ Rebote para' : '🎯 Le toca a')+'</div>'+
-    '<div class="carrete sale">'+esc_(quien)+'</div>';
+    '<div class="carrete sale">'+esc_(nn(quien))+'</div>';
   if(P) h += '<div class="pregunta">'+esc_(P.p)+'</div>'+(P.r ? '<div class="respuesta" id="resp" hidden>'+esc_(P.r)+'</div>' : '');
   else h += '<div class="pregunta" style="opacity:.8">Pregunta del profe</div>';
   var resuelto = a.rebote ? a.rebote.res : a.res;
@@ -513,10 +513,12 @@ function pintarRuleta(){
   if($('bNadie')) $('bNadie').addEventListener('click', cerrarPregunta);
   if($('bSig')) $('bSig').addEventListener('click', cerrarPregunta);
 }
+/* en pantalla «nº · apodo» (la clave sigue siendo el apodo) */
+function nn(n){ return JAVI.conNum ? JAVI.conNum(n, grupo) : n; }
 function esc_(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
 function selectAlumnos(id, excluir){
   var s = '<select id="'+id+'"><option value="">— alumno —</option>';
-  presentes().forEach(function(n){ if(n!==excluir) s += '<option>'+esc_(n)+'</option>'; });
+  presentes().forEach(function(n){ if(n!==excluir) s += '<option value="'+esc_(n)+'">'+esc_(nn(n))+'</option>'; });
   return s+'</select>';
 }
 function puntosFase(){ return Math.max(1, +fase.puntos||1); }
@@ -538,8 +540,8 @@ function animarCarrete(nombre, fin){
   var pres = presentes(), pasos = 18 + Math.floor(U.rnd()*6), k = 0;
   (function paso(){
     k++;
-    if(k>=pasos){ c.textContent = nombre; c.classList.remove('gira'); girando = false; ding(); setTimeout(fin, 450); return; }
-    c.textContent = pres[Math.floor(U.rnd()*pres.length)]; tic();
+    if(k>=pasos){ c.textContent = nn(nombre); c.classList.remove('gira'); girando = false; ding(); setTimeout(fin, 450); return; }
+    c.textContent = nn(pres[Math.floor(U.rnd()*pres.length)]); tic();
     setTimeout(paso, 40 + k*k*0.6);
   })();
 }
@@ -589,7 +591,7 @@ function puntosPorAlumno(){
 function pintarMarcador(){
   var ol = $('marcador'), r = puntosPorAlumno(); ol.innerHTML = '';
   if(!r.length){ ol.innerHTML = '<li class="vacio">Todavía nadie ha sumado.</li>'; return; }
-  r.forEach(function(x){ var li = document.createElement('li'); li.innerHTML = '<span></span><b></b>'; li.firstChild.textContent = x[0]; li.lastChild.textContent = '+'+x[1]+' '+moneda(); ol.appendChild(li); });
+  r.forEach(function(x){ var li = document.createElement('li'); li.innerHTML = '<span></span><b></b>'; li.firstChild.textContent = nn(x[0]); li.lastChild.textContent = '+'+x[1]+' '+moneda(); ol.appendChild(li); });
 }
 function pintarFin(){
   var r = puntosPorAlumno(), aciertos = 0;

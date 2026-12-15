@@ -5,7 +5,7 @@ Javi es maestro especialista de Educación Física. Desde diciembre de 2026 est�
 Cada módulo es una carpeta con su `index.html` autocontenido, sin build, que carga `comun/javi.js`. Para cambiar algo: editar, probar en local (launch config «javificacion-ef», puerto 8766, en `Desktop/CLAUDE/.claude/launch.json`; en localhost no se envía nada a la Hoja) y subir a `main` **solo cuando Javi lo diga**.
 
 ## Privacidad (decisión de Javi, 14/12/2026)
-- Los alumnos van por **apodo** (y número de lista en `num`), nunca por su nombre real. La web y la Hoja son públicas.
+- Los alumnos van por **apodo** (y número de lista en `num`), nunca por su nombre real. En pantalla salen como «nº · apodo» con `JAVI.conNum(nombre, grupo)` (15/12/2026); es solo para mostrar: en la Hoja, localStorage y los `value` de los select va siempre el apodo. La web y la Hoja son públicas.
 - El apodo es la clave en la Hoja: no cambiarlo cuando ya tenga puntos (el panel del profe guarda el nombre anterior en `antes`).
 - No poner el nombre del colegio ni apellidos.
 
